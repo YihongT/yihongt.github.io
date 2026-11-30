@@ -1,0 +1,2199 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Polyphonic Agents and Agent Stave: multi-agent automated discovery with directive divergence and selective convergence.">
+      
+      
+      
+        <link rel="canonical" href="https://yihongt.github.io/polyphonic-agents/docs/guides/ingest-an-orchestration/">
+      
+      
+        <link rel="prev" href="../ingest-a-method/">
+      
+      
+        <link rel="next" href="../../reference/cli/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/brand/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Ingest an orchestration - Polyphonic Agents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/fonts.css">
+    
+      <link rel="stylesheet" href="../../assets/stave.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="stave-light" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ingest-an-orchestration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Polyphonic Agents" class="md-header__button md-logo" aria-label="Polyphonic Agents" data-md-component="logo">
+      <img class="stave-logo-light" src="../../assets/brand/symbol-small-light.svg" alt="Polyphonic Agents">
+<img class="stave-logo-dark" src="../../assets/brand/symbol-small-dark.svg" alt="Polyphonic Agents">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Polyphonic Agents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ingest an orchestration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="stave-light" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="stave-dark" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/installation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../concepts/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../polyphonic/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Polyphonic Agents
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../kernel/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/cli/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../citation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Paper
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Polyphonic Agents" class="md-nav__button md-logo" aria-label="Polyphonic Agents" data-md-component="logo">
+      <img class="stave-logo-light" src="../../assets/brand/symbol-small-light.svg" alt="Polyphonic Agents">
+<img class="stave-logo-dark" src="../../assets/brand/symbol-small-dark.svg" alt="Polyphonic Agents">
+    </a>
+    Polyphonic Agents
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/reading-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent harnesses: Codex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../claude-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent harnesses: Claude Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../concepts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context, Proposal and Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/budget/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared budget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/event-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event log, pause, resume and fork
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/ingestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ingestion and verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../polyphonic/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polyphonic Agents
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Polyphonic Agents
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../polyphonic/directive-divergence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Directive divergence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../polyphonic/selective-convergence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selective convergence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../polyphonic/monophonic-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monophonic Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../polyphonic/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings and presets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Polyphonic Agents on the kernel task
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fork/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fork and resume
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../write-an-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write a task environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ingest-an-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ingest a task environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ingest-a-method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ingest a method
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ingest an orchestration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ingest an orchestration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-toy-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The toy framework
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-the-scripted-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up the scripted agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ingest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-decomposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The decomposition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verify-against-the-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify against the framework
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-planted-fault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A planted fault
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compare-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare live
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-it-with-another-search-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it with another search method
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported agents and models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/compositions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compositions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event log schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/multi-agent-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-agent replay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Paper
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-toy-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The toy framework
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-the-scripted-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up the scripted agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ingest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-decomposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The decomposition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verify-against-the-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify against the framework
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-planted-fault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A planted fault
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compare-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare live
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-it-with-another-search-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it with another search method
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ingest-an-orchestration">Ingest an orchestration<a class="headerlink" href="#ingest-an-orchestration" title="Permanent link">#</a></h1>
+<p>Ingesting an orchestration turns a multi-agent framework's source code into an orchestration whose workers each run
+one of the framework's agents, checked against the framework itself. This guide runs every step on a toy framework
+with a scripted agent, in about three minutes and with no model.
+<a href="../../concepts/ingestion/#ingesting-a-multi-agent-orchestration">Ingestion and verification</a> explains what each
+check shows.</p>
+<figure class="figure">
+  <a href="../../assets/figures/ingest-orchestration.svg"><img alt="The orchestration ingestion pipeline. The framework's source code is pinned and copied once, for the orchestration and its search method. One coding-agent session analyzes the agents, the shared state and the flows between agents, splits every part between the orchestration, the search method and the environment, and writes the orchestration module, the method's member mode and its workspace binding. When every phase is done, the tools check the copy against the original with its tests, the rendered prompts and a turnstile replay. A failed check returns to the session to refine. The accepted orchestration is compared live in three arms, native, whole and decomposed, and the catalog holds it with its search method and the verdict." src="../../assets/figures/ingest-orchestration.svg" /></a>
+<br />
+<figcaption><strong>Ingesting an orchestration.</strong> One coding-agent session analyzes the framework's agents,
+  shared state and flows, splits every part between the orchestration, its search method and the environment, and writes
+  the modules. The tools and a live comparison check that native&nbsp;≡&nbsp;whole&nbsp;≡&nbsp;decomposed.</figcaption>
+</figure>
+<h2 id="the-toy-framework">The toy framework<a class="headerlink" href="#the-toy-framework" title="Permanent link">#</a></h2>
+<p><code>examples/ingest-team</code> in the repository holds a small multi-agent framework and the scripted agent that ingests it:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>toy-team/</code></td>
+<td>the framework: N coding agents improve one candidate at the same time and share their attempts, notes and a periodic summary of the best attempt on a board</td>
+</tr>
+<tr>
+<td><code>agent/scenario.py</code></td>
+<td>the scripted agent: what a coding agent does in each session</td>
+</tr>
+<tr>
+<td><code>agent/method/</code>, <code>agent/orchestration/</code>, <code>agent/member/</code></td>
+<td>the method's records, the orchestration, and the method's member mode, workspace binding and adapter it writes</td>
+</tr>
+</tbody>
+</table>
+<p>The framework has the flows an orchestration must keep: each agent reads its peers' attempts and notes whenever it
+chooses (continuous read), its prompt shows its own last attempts and the agents' names (boundary), a summary of the
+best attempt is rewritten every few attempts (periodic), and the agents stop after their attempts in total, a failed
+session running again first.</p>
+<h2 id="set-up-the-scripted-agent">Set up the scripted agent<a class="headerlink" href="#set-up-the-scripted-agent" title="Permanent link">#</a></h2>
+<p>Install the fake agent CLIs into <code>bin/</code>, point them at the scenario by its absolute path, and put them first on
+<code>PATH</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>agentstave.harness.fake<span class="w"> </span>install<span class="w"> </span>bin
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'{"log": null, "scenario": "'</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span><span class="s1">'/examples/ingest-team/agent/scenario.py"}'</span><span class="w"> </span>&gt;<span class="w"> </span>bin/fake-agent.json
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/bin:</span><span class="nv">$PATH</span><span class="s2">"</span><span class="w"> </span><span class="nv">STAVE_CODEX_MODEL</span><span class="o">=</span>scripted
+</code></pre></div>
+<p>Run the commands below from the repository root. They write <code>methods/toy-team</code> beside <code>methods/monophonic</code> and
+<code>orchestrations/toy-team</code> beside <code>orchestrations/polyphonic</code>, the records of the Monophonic Agent and of Polyphonic
+Agents, which have the same form (<a href="../../concepts/ingestion/#records">Records</a>). They also write session records under
+<code>runs/_sessions/</code>. toy-team's own tests and the orchestration's unit tests use pytest, which their commands provide with
+uv (<code>uv run --with pytest</code>, the unit tests over Agent Stave's interpreter), so they need no test packages beside Agent
+Stave. The first run needs uv on <code>PATH</code> and the network to fetch pytest. With a real agent, skip this step and give each
+command <code>--harness codex</code> or <code>--harness claude</code> and <code>--model</code>, for example <code>stave orchestration ingest toy-team --name
+toy-team --harness codex --model &lt;model&gt; --effort max</code>. Both sessions, the method's and the orchestration's, and their
+refine rounds run at <code>max</code> effort unless <code>--effort</code> says otherwise; <code>--resume</code> continues on the agent the session last
+ran on. Run it outside this repository, with the package installed (not editable) and only
+<code>examples/ingest-team/toy-team</code> copied into an empty directory: the agent reads Agent Stave's code for its interfaces,
+and in a checkout it would find the scripted agent's records beside it.</p>
+<h2 id="ingest">Ingest<a class="headerlink" href="#ingest" title="Permanent link">#</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">$ </span>stave<span class="w"> </span>orchestration<span class="w"> </span>ingest<span class="w"> </span>examples/ingest-team/toy-team<span class="w"> </span>--name<span class="w"> </span>toy-team
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">toy-team: ingesting the whole framework as the method toy-team first</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go">ingesting examples/ingest-team/toy-team at 27522a439254 as toy-team (session &lt;session&gt;)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="go">accepted: methods/toy-team (review: &lt;repository&gt;/runs/_sessions/&lt;session&gt;/review.md)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="go">toy-team: live check not run</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="go">decomposing examples/ingest-team/toy-team at 27522a439254 as the orchestration toy-team (session &lt;session&gt;)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="go">accepted: orchestrations/toy-team and methods/toy-team (review: &lt;repository&gt;/runs/_sessions/&lt;session&gt;/review.md)</span>
+</code></pre></div>
+<p>The framework is ingested twice from one pinned commit:</p>
+<ol>
+<li><strong>Whole</strong>: the framework with its agents is one method, <code>methods/toy-team</code>, ingested as in
+   <a href="../ingest-a-method/">Ingest a method</a>. Its agents run inside one worker.</li>
+<li><strong>Decomposed</strong>: a coding agent follows <code>ORCHESTRATE.md</code>. It traces the framework's multi-agent run path, assigns
+   each file, each span of text an agent reads and each branch that depends on the number of agents to the
+   orchestration or to the method, and writes <code>orchestrations/toy-team</code>. It gives the method a <em>member mode</em>, in
+   which a worker runs one agent of the framework, and a <em>workspace binding</em>, which writes the framework's board from
+   the workers' shared workspace.</li>
+</ol>
+<p>The tools then review both as they will be installed, copies outside the session's workspace: the orchestration's
+validator and comparisons, and the method's own review. A failed review returns its findings to the agent for up to two
+refine rounds (<code>--fixes</code>). With <code>--method &lt;name&gt;</code>, an orchestration reuses a method already ingested from the same
+commit. A session that stops before its last phase is continued in its own workspace with <code>stave orchestration ingest
+--resume &lt;session&gt;</code>, which the message names.</p>
+<h2 id="the-decomposition">The decomposition<a class="headerlink" href="#the-decomposition" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>In toy-team</th>
+<th>In the orchestration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N agents named <code>agent-1</code> to <code>agent-N</code></td>
+<td>a worker role of N workers; member mode names the k-th worker of the workspace <code>agent-&lt;k&gt;</code></td>
+</tr>
+<tr>
+<td>the board every agent reads and writes</td>
+<td>one workspace with a feed; the mirror writes the board with the framework's own code, and each agent's notes go to its inbox</td>
+</tr>
+<tr>
+<td>the summary of the best attempt, every few attempts</td>
+<td>the mirror writes it with the framework's own code at the same count</td>
+</tr>
+<tr>
+<td>the attempts of all agents, claimed before each session</td>
+<td>a program orchestrator starts a worker for one attempt while attempts remain</td>
+</tr>
+<tr>
+<td>each agent continues from its own best attempt</td>
+<td>the program starts each worker from that attempt</td>
+</tr>
+<tr>
+<td>a failed session runs again, at most twice</td>
+<td>member mode runs the framework's own session code</td>
+</tr>
+</tbody>
+</table>
+<p>Every text an agent reads is rendered by the framework's own code. <code>ORCHESTRATION.md</code> maps each flow and trigger to
+what hosts it, and <code>DEVIATIONS.md</code> lists what differs, such as a peer's attempt reaching the board after the run
+has logged it.</p>
+<h2 id="verify-against-the-framework">Verify against the framework<a class="headerlink" href="#verify-against-the-framework" title="Permanent link">#</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">$ </span>stave<span class="w"> </span>orchestration<span class="w"> </span><span class="nb">test</span><span class="w"> </span>toy-team
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="go">...</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="go">[round-robin] native vs whole: 4 calls identical after normalization</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="go">[round-robin] native vs decomposed: 4 calls identical after normalization</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="go">[round-robin] whole vs decomposed: 4 calls identical after normalization</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="go">[round-robin] PASS</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="go">...</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="go">== summary</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="go">validation     PASS</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="go">original       PASS</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="go">render         PASS</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="go">replay         PASS</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="go">units          PASS</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>What it compares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>validation</td>
+<td>the records against the copied code: one pin, an owner for every file, text span and agent-count branch, a mapping and a replay case for every flow and every timing class, no agent-read text outside the source; then a dry run of every replay case with its scripted agents, in which each side must run to its end, the whole and decomposed sides through <code>stave run</code>, and the decomposed run must start its workers; and a dry run of the live comparison's native arm with the fake agents</td>
+</tr>
+<tr>
+<td>original</td>
+<td>the framework's test suite, on the original code and on the copy</td>
+</tr>
+<tr>
+<td>render</td>
+<td>the first prompt of agent k of N, for N = 1, 2, 3 and every k, natively and through member mode</td>
+</tr>
+<tr>
+<td>replay</td>
+<td>the native framework, the whole method and the decomposed run, with scripted agents taking turns: each agent's calls and prompts, what it reads on the board, the board after every turn and the stop</td>
+</tr>
+<tr>
+<td>units</td>
+<td>the mirror against the framework's own board, the copying of notes and the program's rules</td>
+</tr>
+</tbody>
+</table>
+<p>The replay cases each fix a schedule of agent turns:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Schedule</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>round-robin</code></td>
+<td>1, 2, 1, 2</td>
+<td>calls, prompts, boards and notes agree turn by turn</td>
+</tr>
+<tr>
+<td><code>skewed</code></td>
+<td>1, 1, 1, 2</td>
+<td>agent 2's prompt was rendered on an empty board, yet at its turn it reads agent 1's three attempts</td>
+</tr>
+<tr>
+<td><code>sync</code></td>
+<td>1, 2, ...</td>
+<td>the summary written every two attempts reaches the next prompts</td>
+</tr>
+<tr>
+<td><code>stop-restart</code></td>
+<td>1, 2, 1, 1</td>
+<td>agent 1's second session fails and runs again, agent 2 waits for the last attempt, and the run stops</td>
+</tr>
+</tbody>
+</table>
+<p>The whole and decomposed sides run through <code>stave run</code> on toy-team's own sine task as a task environment, which
+<code>orchestration.yaml</code> declares under <code>task_env</code>: its seed, its statement and its evaluator, so that both sides score
+candidates as toy-team does. toy-team's method copies the sine task already, for its tests. When a method's copy leaves
+out every task the framework ships, the orchestration's copy plan adds the smallest one as <code>task</code> patterns, the only
+files in which the two copies of the pin may differ. <code>stave-tool task-env launch</code> writes their launches, and
+<code>tests.timing</code> names the cases that show each timing class: <code>skewed</code> the continuous read, <code>round-robin</code> the boundary
+flows, <code>sync</code> the periodic summary. Each agent call of those runs must pass through the run's wrappers, the agent CLI
+first on their <code>PATH</code>: a call the run's ledger never saw fails the case, since the run would neither count it nor give
+it its settings.</p>
+<p><code>--case &lt;name&gt;</code> runs one case, <code>--aa N</code> runs the native side N more times to show that a case is deterministic, and
+<code>--free</code> also runs the agents without turns.</p>
+<h2 id="a-planted-fault">A planted fault<a class="headerlink" href="#a-planted-fault" title="Permanent link">#</a></h2>
+<p>Make the mirror lose the content of the other agents' notes, and test again:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gp">$ </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/dest.write_text(src.read_text())/dest.write_text("")/'</span><span class="w"> </span>methods/toy-team/env/workspace/mirror.py
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="gp">$ </span>stave<span class="w"> </span>orchestration<span class="w"> </span><span class="nb">test</span><span class="w"> </span>toy-team<span class="w"> </span>--case<span class="w"> </span>round-robin
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="go">...</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="go">[round-robin] native vs decomposed DIFFER:</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="go">agent 2 call 0 probe notes:</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="go">...</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="go">replay         FAIL</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="go">units          FAIL</span>
+</code></pre></div>
+<p>Agent 2 reads agent 1's note on the board at its first turn in the native run, and an empty file in the decomposed
+one. The difference names the agent, the call and what it read.</p>
+<h2 id="compare-live">Compare live<a class="headerlink" href="#compare-live" title="Permanent link">#</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gp">$ </span>stave-tool<span class="w"> </span>task-env<span class="w"> </span>build<span class="w"> </span>orchestrations/toy-team<span class="w"> </span>environments/toy-team-task
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="gp">$ </span>stave<span class="w"> </span>env<span class="w"> </span>check<span class="w"> </span>environments/toy-team-task<span class="w"> </span>--runner<span class="w"> </span>host
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="gp">$ </span>stave<span class="w"> </span>orchestration<span class="w"> </span>realtest<span class="w"> </span>toy-team<span class="w"> </span>--env<span class="w"> </span>environments/toy-team-task<span class="w"> </span>--agents<span class="w"> </span><span class="m">2</span><span class="w"> </span>--runs<span class="w"> </span><span class="m">3</span><span class="w"> </span>--harness<span class="w"> </span>codex<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span>--model<span class="w"> </span>&lt;model&gt;<span class="w"> </span>--effort<span class="w"> </span>low<span class="w"> </span>--max-evaluations<span class="w"> </span><span class="m">20</span><span class="w"> </span>--max-seconds<span class="w"> </span><span class="m">3600</span>
+</code></pre></div>
+<p><code>stave orchestration realtest</code> runs the native framework, the whole method and the decomposed run with real agents
+on one task environment, here toy-team's own task with its own evaluator, with the same model, effort, budget and
+wall-clock limit, and writes <code>orchestrations/toy-team/FIDELITY.md</code>:
+each run's score, the model and effort its calls ran at, the calls, evaluations and tokens per agent, the share of
+attempts that build on another agent's candidate, and the criterion. Its agents are an experiment's, not a session's:
+their effort is <code>--effort</code>, else <code>STAVE_&lt;HARNESS&gt;_EFFORT</code>, else <code>high</code>. The native framework runs under a supervisor
+of its own, like a run: its agents' calls pass through the same harness wrappers as the other arms' (the same Codex
+sandbox switch and run-local homes) and are counted in the arm's ledger, and its supervisor stops it at
+<code>--max-seconds</code> as <code>stave run</code> stops the other arms. A run whose calls asked for another model or effort than the
+comparison's (a native command that sets its agents' own) is not a sample of its arm. The validator's dry run of the
+native arm already refuses such a command. Nor is a run whose <code>live.records</code> reads more scored attempts than its
+environment server evaluated, or no agent stream when the run made model calls. The decomposed mean score must lie
+within the pooled run-to-run spread of the reference, and each agent's work, ranked, within 20% of it. A run that fails
+makes the verdict not assessable. One run per arm has no spread, so <code>--runs</code> is at least 2; <code>--allow-one-run</code> runs a
+pilot whose score check is reported as not assessable.
+<code>stave orchestration list</code> shows each orchestration with its source, its method and the criterion's verdict:
+<code>toy-team</code> with its upstream and commit, Polyphonic Agents as <code>authored (polyphonic.orchestration)</code>, and the built-in
+<code>single</code> and <code>independent</code>.</p>
+<h2 id="run-it-with-another-search-method">Run it with another search method<a class="headerlink" href="#run-it-with-another-search-method" title="Permanent link">#</a></h2>
+<p>An ingested orchestration runs with any search method as its worker:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gp">$ </span>stave<span class="w"> </span>run<span class="w"> </span>--orchestration<span class="w"> </span>toy-team:native<span class="w"> </span>--worker<span class="w"> </span>monophonic<span class="w"> </span>--env<span class="w"> </span>toy-sine<span class="w"> </span>--max-evaluations<span class="w"> </span><span class="m">20</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="go">[run] composition: monophonic: has no member mode: each worker runs the method's own search, without the framework's per-agent text and naming (requires member)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="go">[run] composition: monophonic: reads the workspace by instruction, not through a mirror of the framework's shared store (requires workspace)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="go">...</span>
+</code></pre></div>
+<p>What the orchestration requires of a worker method is <code>requires</code> in <code>orchestration.yaml</code>, each requirement with its
+class and a one-line reason (<code>why</code>): <code>mechanism</code> when the framework's coordination cannot happen at all without it (a
+file of the orchestration reads what only that part produces, and the reason names the file), <code>quality</code> when every step
+of the coordination still happens and a flow or a text is carried less faithfully. <code>stave run</code> refuses a worker method
+that lacks a <code>mechanism</code> requirement, with its reason; a missing <code>quality</code> one is a composition deviation, which the run
+prints when it starts and keeps in its manifest (<code>composition</code>). toy-team's are both <code>quality</code>: its program counts the
+attempts in the run's log, whatever writes them, and the agents' attempts and notes reach every worker through the run's
+workspace. The Monophonic Agent has no member mode and no workspace binding, so each worker runs its own search and
+reads the agents' attempts and notes from the run's workspace, as its instruction describes it, not from toy-team's
+board.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../ingest-a-method/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Ingest a method">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Ingest a method
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../reference/cli/" class="md-footer__link md-footer__link--next" aria-label="Next: CLI">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                CLI
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+<div class="stave-footer">
+  <span class="stave-footer-mark">
+    <img class="stave-logo-light" src="../../assets/brand/symbol-small-light.svg" alt="">
+    <img class="stave-logo-dark" src="../../assets/brand/symbol-small-dark.svg" alt="">
+    <span class="stave-footer-name">Polyphonic Agents</span>
+  </span>
+  <a href="https://github.com/ServiceNow/polyphonic-agents">GitHub</a>
+  <a href="https://yihongt.github.io/polyphonic-agents/">Project page</a>
+  <a href="https://creativecommons.org/licenses/by/4.0/">Docs CC BY 4.0</a>
+  <a href="https://www.apache.org/licenses/LICENSE-2.0">Code Apache-2.0</a>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.instant", "toc.follow", "content.code.copy", "content.code.annotate", "content.tabs.link", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

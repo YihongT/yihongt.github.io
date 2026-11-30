@@ -1,0 +1,4645 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Polyphonic Agents and Agent Stave: multi-agent automated discovery with directive divergence and selective convergence.">
+      
+      
+      
+        <link rel="canonical" href="https://yihongt.github.io/polyphonic-agents/docs/reference/cli/">
+      
+      
+        <link rel="prev" href="../../guides/ingest-an-orchestration/">
+      
+      
+        <link rel="next" href="../models/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/brand/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>CLI - Polyphonic Agents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/fonts.css">
+    
+      <link rel="stylesheet" href="../../assets/stave.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="stave-light" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cli" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Polyphonic Agents" class="md-header__button md-logo" aria-label="Polyphonic Agents" data-md-component="logo">
+      <img class="stave-logo-light" src="../../assets/brand/symbol-small-light.svg" alt="Polyphonic Agents">
+<img class="stave-logo-dark" src="../../assets/brand/symbol-small-dark.svg" alt="Polyphonic Agents">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Polyphonic Agents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CLI
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="stave-light" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="stave-dark" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/installation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../concepts/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../polyphonic/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Polyphonic Agents
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/kernel/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../citation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Paper
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Polyphonic Agents" class="md-nav__button md-logo" aria-label="Polyphonic Agents" data-md-component="logo">
+      <img class="stave-logo-light" src="../../assets/brand/symbol-small-light.svg" alt="Polyphonic Agents">
+<img class="stave-logo-dark" src="../../assets/brand/symbol-small-dark.svg" alt="Polyphonic Agents">
+    </a>
+    Polyphonic Agents
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/reading-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/codex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent harnesses: Codex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/claude-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent harnesses: Claude Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../concepts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context, Proposal and Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/budget/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared budget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/event-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event log, pause, resume and fork
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/ingestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ingestion and verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../polyphonic/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polyphonic Agents
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Polyphonic Agents
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../polyphonic/directive-divergence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Directive divergence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../polyphonic/selective-convergence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selective convergence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../polyphonic/monophonic-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monophonic Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../polyphonic/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings and presets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Polyphonic Agents on the kernel task
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/fork/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fork and resume
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/write-an-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write a task environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/ingest-an-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ingest a task environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/ingest-a-method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ingest a method
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/ingest-an-orchestration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ingest an orchestration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#stave-doctor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave doctor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="stave env">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-info" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env info
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-fetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env fetch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-eval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env eval
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env serve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-ingest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env ingest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env review
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="stave method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stave-method-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-method-ingest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method ingest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-method-adapt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method adapt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-method-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-method-realtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method realtest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-method-fetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method fetch
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-orchestration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave orchestration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="stave orchestration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stave-orchestration-ingest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave orchestration ingest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-orchestration-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave orchestration test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-orchestration-realtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave orchestration realtest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-orchestration-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave orchestration list
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave compose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="stave compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stave-compose-make" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave compose make
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-compose-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave compose test
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-pause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave pause
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave stop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave resume
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-fork" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave fork
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-best" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave best
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-candidate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave candidate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave audit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-accounting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave accounting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave export
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave pair
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="stave pair">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stave-pair-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave pair list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-pair-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave pair show
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-pair-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave pair check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave-tool
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported agents and models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compositions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compositions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event log schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-agent-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-agent replay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Paper
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#stave-doctor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave doctor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="stave env">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-info" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env info
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-fetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env fetch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-eval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env eval
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env serve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-ingest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env ingest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-env-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave env review
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="stave method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stave-method-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-method-ingest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method ingest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-method-adapt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method adapt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-method-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-method-realtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method realtest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-method-fetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave method fetch
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-orchestration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave orchestration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="stave orchestration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stave-orchestration-ingest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave orchestration ingest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-orchestration-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave orchestration test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-orchestration-realtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave orchestration realtest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-orchestration-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave orchestration list
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave compose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="stave compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stave-compose-make" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave compose make
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-compose-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave compose test
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-pause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave pause
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave stop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave resume
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-fork" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave fork
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-best" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave best
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-candidate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave candidate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave audit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-accounting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave accounting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave export
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave pair
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="stave pair">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stave-pair-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave pair list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-pair-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave pair show
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stave-pair-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave pair check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stave-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stave-tool
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cli">CLI<a class="headerlink" href="#cli" title="Permanent link">#</a></h1>
+<p><code>stave</code> is the command of Agent Stave: it checks a machine, ingests and verifies task environments, methods and orchestrations, composes methods, and starts, inspects, pauses, resumes and forks runs. <a href="#stave-tool"><code>stave-tool</code></a> holds the tools of an ingest session. This page is generated from the code by <code>scripts/gen_reference.py</code>. Do not edit it by hand. <code>stave &lt;command&gt; --help</code> prints the same text.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#stave-doctor"><code>stave doctor</code></a></td>
+<td>Check what this machine has for a run: Python, git, uv, Docker, the harness CLIs, logins and disks.</td>
+</tr>
+<tr>
+<td><a href="#stave-env"><code>stave env</code></a></td>
+<td>Task environments: list, info, fetch, check, eval, serve, ingest, review.</td>
+</tr>
+<tr>
+<td><a href="#stave-env-list"><code>stave env list</code></a></td>
+<td>List the task environments on the search path and whether each is ready here.</td>
+</tr>
+<tr>
+<td><a href="#stave-env-info"><code>stave env info</code></a></td>
+<td>Show a task environment's objective, candidate, metric, splits and budget.</td>
+</tr>
+<tr>
+<td><a href="#stave-env-fetch"><code>stave env fetch</code></a></td>
+<td>Download an environment's pinned upstream files, verify them and build its tasks.</td>
+</tr>
+<tr>
+<td><a href="#stave-env-check"><code>stave env check</code></a></td>
+<td>Check a task environment against the contract and record the result for this machine.</td>
+</tr>
+<tr>
+<td><a href="#stave-env-eval"><code>stave env eval</code></a></td>
+<td>Evaluate a candidate on a split of a task environment.</td>
+</tr>
+<tr>
+<td><a href="#stave-env-serve"><code>stave env serve</code></a></td>
+<td>Serve a task environment over HTTP, as a run's agents reach it, until interrupted.</td>
+</tr>
+<tr>
+<td><a href="#stave-env-ingest"><code>stave env ingest</code></a></td>
+<td>Ingest a task environment from its source with a coding-agent session that wraps the source's own evaluator, then the acceptance check and an independent review.</td>
+</tr>
+<tr>
+<td><a href="#stave-env-review"><code>stave env review</code></a></td>
+<td>Check an ingested task environment against a checkout of its source, then review it independently.</td>
+</tr>
+<tr>
+<td><a href="#stave-method"><code>stave method</code></a></td>
+<td>Methods: list, ingest, adapt, test, realtest, fetch.</td>
+</tr>
+<tr>
+<td><a href="#stave-method-list"><code>stave method list</code></a></td>
+<td>List the methods, authored and ingested.</td>
+</tr>
+<tr>
+<td><a href="#stave-method-ingest"><code>stave method ingest</code></a></td>
+<td>Ingest a method from its source code with a coding-agent session, review and accept it, then check it live with a real coding agent.</td>
+</tr>
+<tr>
+<td><a href="#stave-method-adapt"><code>stave method adapt</code></a></td>
+<td>Write and test a method's environment adapter with a coding-agent session.</td>
+</tr>
+<tr>
+<td><a href="#stave-method-test"><code>stave method test</code></a></td>
+<td>Check a method against its records and, for an ingested method, its original: validation, its own tests, render and replay, and with <code>--live</code> a run of its smoke task with a real coding agent. An authored method is validated.</td>
+</tr>
+<tr>
+<td><a href="#stave-method-realtest"><code>stave method realtest</code></a></td>
+<td>Test a method with a real coding agent on its smoke task.</td>
+</tr>
+<tr>
+<td><a href="#stave-method-fetch"><code>stave method fetch</code></a></td>
+<td>Fetch a method's source again from its upstream at the pinned commit, and verify it.</td>
+</tr>
+<tr>
+<td><a href="#stave-orchestration"><code>stave orchestration</code></a></td>
+<td>Orchestrations: ingest, test, realtest, list.</td>
+</tr>
+<tr>
+<td><a href="#stave-orchestration-ingest"><code>stave orchestration ingest</code></a></td>
+<td>Ingest a multi-agent framework from its source code: its whole run as a method (unless <code>--method</code> names one), then its decomposition into an orchestration and the method's member mode, reviewed and accepted.</td>
+</tr>
+<tr>
+<td><a href="#stave-orchestration-test"><code>stave orchestration test</code></a></td>
+<td>Check an orchestration against its records and, for an ingested orchestration, its framework: validation, the framework's own tests, render, multi-agent replay (the native, whole and decomposed runs) and the binding's units. An authored orchestration is validated.</td>
+</tr>
+<tr>
+<td><a href="#stave-orchestration-realtest"><code>stave orchestration realtest</code></a></td>
+<td>Compare the native framework, its whole method and its decomposition live, with real agents on a task environment, and write FIDELITY.md.</td>
+</tr>
+<tr>
+<td><a href="#stave-orchestration-list"><code>stave orchestration list</code></a></td>
+<td>List the orchestrations: authored, ingested and built in.</td>
+</tr>
+<tr>
+<td><a href="#stave-compose"><code>stave compose</code></a></td>
+<td>Compositions: make, test.</td>
+</tr>
+<tr>
+<td><a href="#stave-compose-make"><code>stave compose make</code></a></td>
+<td>Make a composition from the Loop, Proposal and Context of ingested methods with a coding-agent session.</td>
+</tr>
+<tr>
+<td><a href="#stave-compose-test"><code>stave compose test</code></a></td>
+<td>Check a composition: validation, and the render and replay cases it declares.</td>
+</tr>
+<tr>
+<td><a href="#stave-run"><code>stave run</code></a></td>
+<td>Start a run on a task environment with an orchestration method, a worker method and a shared budget.</td>
+</tr>
+<tr>
+<td><a href="#stave-pause"><code>stave pause</code></a></td>
+<td>Pause a run: its workers stop within the stop grace, and no final is scored (resume continues it).</td>
+</tr>
+<tr>
+<td><a href="#stave-stop"><code>stave stop</code></a></td>
+<td>Stop a run: its workers stop within the stop grace, and its final is scored.</td>
+</tr>
+<tr>
+<td><a href="#stave-resume"><code>stave resume</code></a></td>
+<td>Resume a paused or stopped run in its next segment. Limits given here are totals.</td>
+</tr>
+<tr>
+<td><a href="#stave-fork"><code>stave fork</code></a></td>
+<td>Fork a run at an event sequence number into a new run (resume the new run to run it).</td>
+</tr>
+<tr>
+<td><a href="#stave-check"><code>stave check</code></a></td>
+<td>Check a run's records without changing them: the log, the ledger, the projections and the views.</td>
+</tr>
+<tr>
+<td><a href="#stave-status"><code>stave status</code></a></td>
+<td>Show the status of one run or of every run.</td>
+</tr>
+<tr>
+<td><a href="#stave-list"><code>stave list</code></a></td>
+<td>List runs with their scores and budgets.</td>
+</tr>
+<tr>
+<td><a href="#stave-view"><code>stave view</code></a></td>
+<td>Render a built-in or orchestration view of a run.</td>
+</tr>
+<tr>
+<td><a href="#stave-best"><code>stave best</code></a></td>
+<td>Show a run's best candidate and its score.</td>
+</tr>
+<tr>
+<td><a href="#stave-candidate"><code>stave candidate</code></a></td>
+<td>Show one candidate of a run: its scores, files and last feedback.</td>
+</tr>
+<tr>
+<td><a href="#stave-log"><code>stave log</code></a></td>
+<td>Print a run's events, one line each.</td>
+</tr>
+<tr>
+<td><a href="#stave-audit"><code>stave audit</code></a></td>
+<td>Audit the files a run's agents reached outside the run.</td>
+</tr>
+<tr>
+<td><a href="#stave-accounting"><code>stave accounting</code></a></td>
+<td>Show a run's observed and estimated tokens.</td>
+</tr>
+<tr>
+<td><a href="#stave-export"><code>stave export</code></a></td>
+<td>Export a run's result record (never written inside the run).</td>
+</tr>
+<tr>
+<td><a href="#stave-pair"><code>stave pair</code></a></td>
+<td>Verified method and environment pairs: list, show, check.</td>
+</tr>
+<tr>
+<td><a href="#stave-pair-list"><code>stave pair list</code></a></td>
+<td>List the verified pairs stored on this machine.</td>
+</tr>
+<tr>
+<td><a href="#stave-pair-show"><code>stave pair show</code></a></td>
+<td>Show the stored pairs of a method and an environment: identity, preparation and bridge evidence.</td>
+</tr>
+<tr>
+<td><a href="#stave-pair-check"><code>stave pair check</code></a></td>
+<td>Verify the pair of a method and an environment: a bridge check, reused when a verified pair of the same identity is stored. Without arguments, check that every stored pair still matches its method and environment.</td>
+</tr>
+</tbody>
+</table>
+<p><code>E</code> names a task environment: its directory, or its name on the search path (<code>STAVE_ENV_PATH</code>, then <code>./environments</code>). A run is named by <code>--name</code> and kept under <code>STAVE_HOME</code> (default <code>./runs</code>).</p>
+<p><code>STAVE_HARNESS=fake</code> runs every role on the fake agent: a <code>codex</code> that answers each call at once, makes no model call and appends a comment to each Python file of its working directory. It is for trying the commands and for CI.</p>
+<h2 id="stave-doctor">stave doctor<a class="headerlink" href="#stave-doctor" title="Permanent link">#</a></h2>
+<p>Check what this machine has for a run: Python, git, uv, Docker, the harness CLIs, logins and disks.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>stave doctor [--harness {codex,claude}] [--json]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--harness {codex,claude}</code></td>
+<td>check this harness only, as required (default: <code>STAVE_HARNESS</code>, else both, one of them required)</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>print the checks as JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-env">stave env<a class="headerlink" href="#stave-env" title="Permanent link">#</a></h2>
+<p>Task environments: list, info, fetch, check, eval, serve, ingest, review.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>stave env &lt;command&gt;
+</code></pre></div>
+<h3 id="stave-env-list">stave env list<a class="headerlink" href="#stave-env-list" title="Permanent link">#</a></h3>
+<p>List the task environments on the search path and whether each is ready here.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>stave env list
+</code></pre></div>
+<h3 id="stave-env-info">stave env info<a class="headerlink" href="#stave-env-info" title="Permanent link">#</a></h3>
+<p>Show a task environment's objective, candidate, metric, splits and budget.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>stave env info E [--json]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E</code></td>
+<td>an environment directory, or a name on the search path</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>print env.yaml and the environment's state as JSON</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-env-fetch">stave env fetch<a class="headerlink" href="#stave-env-fetch" title="Permanent link">#</a></h3>
+<p>Download an environment's pinned upstream files, verify them and build its tasks.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>stave env fetch E [--from DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E</code></td>
+<td>an environment directory, or a name on the search path</td>
+</tr>
+<tr>
+<td><code>--from DIR</code></td>
+<td>a local copy of the upstream repository at the locked commit (nothing is downloaded)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-env-check">stave env check<a class="headerlink" href="#stave-env-check" title="Permanent link">#</a></h3>
+<p>Check a task environment against the contract and record the result for this machine.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>stave env check E [--runner {host,container}] [--seed-runs N] [--sample N] [--json]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E</code></td>
+<td>an environment directory, or a name on the search path</td>
+</tr>
+<tr>
+<td><code>--runner {host,container}</code></td>
+<td>where evaluations run (default: host when the environment declares it, else container)</td>
+</tr>
+<tr>
+<td><code>--seed-runs N</code></td>
+<td>runs of the initial candidate per instance</td>
+</tr>
+<tr>
+<td><code>--sample N</code></td>
+<td>check only the first N instances of each split</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>print the whole report as JSON</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-env-eval">stave env eval<a class="headerlink" href="#stave-env-eval" title="Permanent link">#</a></h3>
+<p>Evaluate a candidate on a split of a task environment.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>stave env eval E candidate [--split {train,val}] [--ids IDS] [--trials N] [--runner {host,container}] [--json]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E</code></td>
+<td>an environment directory, or a name on the search path</td>
+</tr>
+<tr>
+<td><code>candidate</code></td>
+<td>a candidate directory or file, relative to here or to the environment</td>
+</tr>
+<tr>
+<td><code>--split {train,val}</code></td>
+<td>the public split (default train)</td>
+</tr>
+<tr>
+<td><code>--ids IDS</code></td>
+<td>comma-separated instance ids instead of a split</td>
+</tr>
+<tr>
+<td><code>--trials N</code></td>
+<td>evaluations of each instance (default 1)</td>
+</tr>
+<tr>
+<td><code>--runner {host,container}</code></td>
+<td>where evaluations run (default: host when the environment declares it, else container)</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>print the whole result as JSON</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-env-serve">stave env serve<a class="headerlink" href="#stave-env-serve" title="Permanent link">#</a></h3>
+<p>Serve a task environment over HTTP, as a run's agents reach it, until interrupted.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>stave env serve E [--budget N] [--port PORT] [--log-dir DIR] [--runner {host,container}]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E</code></td>
+<td>an environment directory, or a name on the search path</td>
+</tr>
+<tr>
+<td><code>--budget N</code></td>
+<td>instance evaluations (default: the environment's budget)</td>
+</tr>
+<tr>
+<td><code>--port PORT</code></td>
+<td>the port on 127.0.0.1 (default: a free one)</td>
+</tr>
+<tr>
+<td><code>--log-dir DIR</code></td>
+<td>where evaluations are recorded (default: a new one)</td>
+</tr>
+<tr>
+<td><code>--runner {host,container}</code></td>
+<td>where evaluations run (default: host when the environment declares it, else container)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-env-ingest">stave env ingest<a class="headerlink" href="#stave-env-ingest" title="Permanent link">#</a></h3>
+<p>Ingest a task environment from its source with a coding-agent session that wraps the source's own evaluator, then the acceptance check and an independent review.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>stave env ingest source --name NAME [--commit COMMIT] [--rounds N] [--into DIR] [--examples DIR] [--seed-runs N] [--sample N] [--runner {host,container}] [--harness {codex,claude}] [--model MODEL] [--effort EFFORT] [--timeout-min N] [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source</code></td>
+<td>a git URL, a git repository or a directory holding the task</td>
+</tr>
+<tr>
+<td><code>--name NAME</code></td>
+<td>the environment's name (required)</td>
+</tr>
+<tr>
+<td><code>--commit COMMIT</code></td>
+<td>the commit to ingest (default: the source's HEAD)</td>
+</tr>
+<tr>
+<td><code>--rounds N</code></td>
+<td>coding-agent rounds, the first included (default 3)</td>
+</tr>
+<tr>
+<td><code>--into DIR</code></td>
+<td>where an accepted environment goes (default ./environments)</td>
+</tr>
+<tr>
+<td><code>--examples DIR</code></td>
+<td>a finished environment the agent sees for its conventions, repeatable (default: the search path's)</td>
+</tr>
+<tr>
+<td><code>--seed-runs N</code></td>
+<td>runs of the initial candidate per instance</td>
+</tr>
+<tr>
+<td><code>--sample N</code></td>
+<td>check only the first N instances of each split</td>
+</tr>
+<tr>
+<td><code>--runner {host,container}</code></td>
+<td>where the acceptance check's evaluations run (default: host when the environment declares it, else container)</td>
+</tr>
+<tr>
+<td><code>--harness {codex,claude}</code></td>
+<td>the session agent's harness (default: <code>STAVE_HARNESS</code>, else codex)</td>
+</tr>
+<tr>
+<td><code>--model MODEL</code></td>
+<td>the session agent's model (default: <code>STAVE_&lt;HARNESS&gt;_MODEL</code>, which must then be set)</td>
+</tr>
+<tr>
+<td><code>--effort EFFORT</code></td>
+<td>the session agent's reasoning effort (default max: a session writes records, so it and its refine rounds run at the highest effort)</td>
+</tr>
+<tr>
+<td><code>--timeout-min N</code></td>
+<td>a bound on the session in minutes (default none)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>where session records go: <code>&lt;home&gt;/_sessions/</code> (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-env-review">stave env review<a class="headerlink" href="#stave-env-review" title="Permanent link">#</a></h3>
+<p>Check an ingested task environment against a checkout of its source, then review it independently.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>stave env review E [--source DIR] [--seed-runs N] [--sample N] [--runner {host,container}] [--harness {codex,claude}] [--model MODEL] [--effort EFFORT] [--timeout-min N] [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E</code></td>
+<td>an environment directory, or a name on the search path</td>
+</tr>
+<tr>
+<td><code>--source DIR</code></td>
+<td>a local git repository that holds the environment's commit (for an environment ingested from a plain directory: that directory, whose files make the commit), default: a clone of SOURCE.json's url</td>
+</tr>
+<tr>
+<td><code>--seed-runs N</code></td>
+<td>runs of the initial candidate per instance</td>
+</tr>
+<tr>
+<td><code>--sample N</code></td>
+<td>check only the first N instances of each split</td>
+</tr>
+<tr>
+<td><code>--runner {host,container}</code></td>
+<td>where the acceptance check's evaluations run (default: host when the environment declares it, else container)</td>
+</tr>
+<tr>
+<td><code>--harness {codex,claude}</code></td>
+<td>the session agent's harness (default: <code>STAVE_HARNESS</code>, else codex)</td>
+</tr>
+<tr>
+<td><code>--model MODEL</code></td>
+<td>the session agent's model (default: <code>STAVE_&lt;HARNESS&gt;_MODEL</code>, which must then be set)</td>
+</tr>
+<tr>
+<td><code>--effort EFFORT</code></td>
+<td>the session agent's reasoning effort (default max: a session writes records, so it and its refine rounds run at the highest effort)</td>
+</tr>
+<tr>
+<td><code>--timeout-min N</code></td>
+<td>a bound on the session in minutes (default none)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>where session records go: <code>&lt;home&gt;/_sessions/</code> (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-method">stave method<a class="headerlink" href="#stave-method" title="Permanent link">#</a></h2>
+<p>Methods: list, ingest, adapt, test, realtest, fetch.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>stave method &lt;command&gt;
+</code></pre></div>
+<h3 id="stave-method-list">stave method list<a class="headerlink" href="#stave-method-list" title="Permanent link">#</a></h3>
+<p>List the methods, authored and ingested.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>stave method list [--methods DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--methods DIR</code></td>
+<td>a directory to look a method's name up in before the methods search path</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-method-ingest">stave method ingest<a class="headerlink" href="#stave-method-ingest" title="Permanent link">#</a></h3>
+<p>Ingest a method from its source code with a coding-agent session, review and accept it, then check it live with a real coding agent.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>stave method ingest [source] [--name NAME] [--commit COMMIT] [--phases PHASES] [--scope SCOPE] [--fixes N] [--live-rounds N] [--resume SESSION] [--methods DIR] [--harness {codex,claude}] [--model MODEL] [--effort EFFORT] [--timeout-min N] [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[source]</code></td>
+<td>a git URL, a git repository or a directory holding the method's code</td>
+</tr>
+<tr>
+<td><code>--name NAME</code></td>
+<td>the method's name (default: from the source)</td>
+</tr>
+<tr>
+<td><code>--commit COMMIT</code></td>
+<td>the commit to ingest (default: the source's HEAD)</td>
+</tr>
+<tr>
+<td><code>--phases PHASES</code></td>
+<td>the ingest phases to run (default 0-7, or the resumed session's)</td>
+</tr>
+<tr>
+<td><code>--scope SCOPE</code></td>
+<td>which variants of the framework to ingest (INGEST.md, Phase 0)</td>
+</tr>
+<tr>
+<td><code>--fixes N</code></td>
+<td>refine rounds after a failed review (default 2)</td>
+</tr>
+<tr>
+<td><code>--live-rounds N</code></td>
+<td>real tests of the accepted method, each after a refine with the last one's findings (default 3; 0 skips the live check)</td>
+</tr>
+<tr>
+<td><code>--resume SESSION</code></td>
+<td>continue an ingest session that stopped, in its workspace</td>
+</tr>
+<tr>
+<td><code>--methods DIR</code></td>
+<td>where methods are written (default ./methods)</td>
+</tr>
+<tr>
+<td><code>--harness {codex,claude}</code></td>
+<td>the session agent's harness (default: <code>STAVE_HARNESS</code>, else codex)</td>
+</tr>
+<tr>
+<td><code>--model MODEL</code></td>
+<td>the session agent's model (default: <code>STAVE_&lt;HARNESS&gt;_MODEL</code>, which must then be set)</td>
+</tr>
+<tr>
+<td><code>--effort EFFORT</code></td>
+<td>the session agent's reasoning effort (default max: a session writes records, so it and its refine rounds run at the highest effort)</td>
+</tr>
+<tr>
+<td><code>--timeout-min N</code></td>
+<td>a bound on the session in minutes (default none)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>where session records go: <code>&lt;home&gt;/_sessions/</code> (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-method-adapt">stave method adapt<a class="headerlink" href="#stave-method-adapt" title="Permanent link">#</a></h3>
+<p>Write and test a method's environment adapter with a coding-agent session.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>stave method adapt method [--env ENV] [--runner {host,container}] [--rounds N] [--methods DIR] [--harness {codex,claude}] [--model MODEL] [--effort EFFORT] [--timeout-min N] [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>method</code></td>
+<td>a method name or a method directory</td>
+</tr>
+<tr>
+<td><code>--env ENV</code></td>
+<td>an environment to test on, repeatable (default toy-sine)</td>
+</tr>
+<tr>
+<td><code>--runner {host,container}</code></td>
+<td>where the bridges' evaluations run (default: host when the environment declares it, else container)</td>
+</tr>
+<tr>
+<td><code>--rounds N</code></td>
+<td>session rounds, the first included (default 3)</td>
+</tr>
+<tr>
+<td><code>--methods DIR</code></td>
+<td>a directory to look a method's name up in before the methods search path</td>
+</tr>
+<tr>
+<td><code>--harness {codex,claude}</code></td>
+<td>the session agent's harness (default: <code>STAVE_HARNESS</code>, else codex)</td>
+</tr>
+<tr>
+<td><code>--model MODEL</code></td>
+<td>the session agent's model (default: <code>STAVE_&lt;HARNESS&gt;_MODEL</code>, which must then be set)</td>
+</tr>
+<tr>
+<td><code>--effort EFFORT</code></td>
+<td>the session agent's reasoning effort (default max: a session writes records, so it and its refine rounds run at the highest effort)</td>
+</tr>
+<tr>
+<td><code>--timeout-min N</code></td>
+<td>a bound on the session in minutes (default none)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>where session records go: <code>&lt;home&gt;/_sessions/</code> (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-method-test">stave method test<a class="headerlink" href="#stave-method-test" title="Permanent link">#</a></h3>
+<p>Check a method against its records and, for an ingested method, its original: validation, its own tests, render and replay, and with <code>--live</code> a run of its smoke task with a real coding agent. An authored method is validated.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>stave method test method [--quick] [--aa N] [--live] [--methods DIR] [--harness {codex,claude}] [--model MODEL] [--effort EFFORT] [--timeout-min N] [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>method</code></td>
+<td>a method name or a method directory</td>
+</tr>
+<tr>
+<td><code>--quick</code></td>
+<td>leave out the method's own test suite</td>
+</tr>
+<tr>
+<td><code>--aa N</code></td>
+<td>extra upstream replays for an A/A check</td>
+</tr>
+<tr>
+<td><code>--live</code></td>
+<td>also run the live check (a real-agent session), for an ingested method</td>
+</tr>
+<tr>
+<td><code>--methods DIR</code></td>
+<td>a directory to look a method's name up in before the methods search path</td>
+</tr>
+<tr>
+<td><code>--harness {codex,claude}</code></td>
+<td>the session agent's harness (default: <code>STAVE_HARNESS</code>, else codex)</td>
+</tr>
+<tr>
+<td><code>--model MODEL</code></td>
+<td>the session agent's model (default: <code>STAVE_&lt;HARNESS&gt;_MODEL</code>, which must then be set)</td>
+</tr>
+<tr>
+<td><code>--effort EFFORT</code></td>
+<td>the session agent's reasoning effort (default max: a session writes records, so it and its refine rounds run at the highest effort)</td>
+</tr>
+<tr>
+<td><code>--timeout-min N</code></td>
+<td>a bound on the session in minutes (default none)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>where session records go: <code>&lt;home&gt;/_sessions/</code> (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-method-realtest">stave method realtest<a class="headerlink" href="#stave-method-realtest" title="Permanent link">#</a></h3>
+<p>Test a method with a real coding agent on its smoke task.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>stave method realtest method [--methods DIR] [--harness {codex,claude}] [--model MODEL] [--effort EFFORT] [--timeout-min N] [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>method</code></td>
+<td>a method or composition directory, or a method name</td>
+</tr>
+<tr>
+<td><code>--methods DIR</code></td>
+<td>a directory to look a method's name up in before the methods search path</td>
+</tr>
+<tr>
+<td><code>--harness {codex,claude}</code></td>
+<td>the session agent's harness (default: <code>STAVE_HARNESS</code>, else codex)</td>
+</tr>
+<tr>
+<td><code>--model MODEL</code></td>
+<td>the session agent's model (default: <code>STAVE_&lt;HARNESS&gt;_MODEL</code>, which must then be set)</td>
+</tr>
+<tr>
+<td><code>--effort EFFORT</code></td>
+<td>the session agent's reasoning effort (default max: a session writes records, so it and its refine rounds run at the highest effort)</td>
+</tr>
+<tr>
+<td><code>--timeout-min N</code></td>
+<td>a bound on the session in minutes (default none)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>where session records go: <code>&lt;home&gt;/_sessions/</code> (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-method-fetch">stave method fetch<a class="headerlink" href="#stave-method-fetch" title="Permanent link">#</a></h3>
+<p>Fetch a method's source again from its upstream at the pinned commit, and verify it.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>stave method fetch method [method ...] [--methods DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>method [method ...]</code></td>
+<td>method directories or names</td>
+</tr>
+<tr>
+<td><code>--methods DIR</code></td>
+<td>a directory to look a method's name up in before the methods search path</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-orchestration">stave orchestration<a class="headerlink" href="#stave-orchestration" title="Permanent link">#</a></h2>
+<p>Orchestrations: ingest, test, realtest, list.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>stave orchestration &lt;command&gt;
+</code></pre></div>
+<h3 id="stave-orchestration-ingest">stave orchestration ingest<a class="headerlink" href="#stave-orchestration-ingest" title="Permanent link">#</a></h3>
+<p>Ingest a multi-agent framework from its source code: its whole run as a method (unless <code>--method</code> names one), then its decomposition into an orchestration and the method's member mode, reviewed and accepted.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>stave orchestration ingest [source] [--name NAME] [--commit COMMIT] [--method METHOD] [--fixes N] [--resume SESSION] [--orchestrations DIR] [--methods DIR] [--harness {codex,claude}] [--model MODEL] [--effort EFFORT] [--timeout-min N] [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[source]</code></td>
+<td>a git URL, a git repository or a directory holding the framework's code (with <code>--name</code>, or give <code>--resume</code>)</td>
+</tr>
+<tr>
+<td><code>--name NAME</code></td>
+<td>the orchestration's name (required with a source)</td>
+</tr>
+<tr>
+<td><code>--commit COMMIT</code></td>
+<td>the commit to ingest (default: the source's HEAD, or the method's)</td>
+</tr>
+<tr>
+<td><code>--method METHOD</code></td>
+<td>the framework's method, ingested already from the same commit (default: ingest it)</td>
+</tr>
+<tr>
+<td><code>--fixes N</code></td>
+<td>refine rounds after a failed review (default 2)</td>
+</tr>
+<tr>
+<td><code>--resume SESSION</code></td>
+<td>continue an orchestrate session that stopped, in its workspace</td>
+</tr>
+<tr>
+<td><code>--orchestrations DIR</code></td>
+<td>where orchestrations are written (default ./orchestrations)</td>
+</tr>
+<tr>
+<td><code>--methods DIR</code></td>
+<td>where methods are written (default ./methods)</td>
+</tr>
+<tr>
+<td><code>--harness {codex,claude}</code></td>
+<td>the session agent's harness (default: <code>STAVE_HARNESS</code>, else codex)</td>
+</tr>
+<tr>
+<td><code>--model MODEL</code></td>
+<td>the session agent's model (default: <code>STAVE_&lt;HARNESS&gt;_MODEL</code>, which must then be set)</td>
+</tr>
+<tr>
+<td><code>--effort EFFORT</code></td>
+<td>the session agent's reasoning effort (default max: a session writes records, so it and its refine rounds run at the highest effort)</td>
+</tr>
+<tr>
+<td><code>--timeout-min N</code></td>
+<td>a bound on the session in minutes (default none)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>where session records go: <code>&lt;home&gt;/_sessions/</code> (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-orchestration-test">stave orchestration test<a class="headerlink" href="#stave-orchestration-test" title="Permanent link">#</a></h3>
+<p>Check an orchestration against its records and, for an ingested orchestration, its framework: validation, the framework's own tests, render, multi-agent replay (the native, whole and decomposed runs) and the binding's units. An authored orchestration is validated.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>stave orchestration test orchestration [--case CASE] [--aa N] [--free] [--orchestrations DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orchestration</code></td>
+<td>an orchestration name or an orchestration directory</td>
+</tr>
+<tr>
+<td><code>--case CASE</code></td>
+<td>one render or replay case</td>
+</tr>
+<tr>
+<td><code>--aa N</code></td>
+<td>more runs of each replay's native side, for an A/A check</td>
+</tr>
+<tr>
+<td><code>--free</code></td>
+<td>also replay without turns (each agent's calls as a multiset)</td>
+</tr>
+<tr>
+<td><code>--orchestrations DIR</code></td>
+<td>a directory to look an orchestration's name up in before the orchestrations search path</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-orchestration-realtest">stave orchestration realtest<a class="headerlink" href="#stave-orchestration-realtest" title="Permanent link">#</a></h3>
+<p>Compare the native framework, its whole method and its decomposition live, with real agents on a task environment, and write FIDELITY.md.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>stave orchestration realtest orchestration --env ENV --agents N --runs N --max-seconds S [--allow-one-run] [--arms ARMS] [--max-evaluations N] [--runner {host,container}] [--orchestrations DIR] [--harness {codex,claude}] [--model MODEL] [--effort EFFORT] [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orchestration</code></td>
+<td>an orchestration name or an orchestration directory</td>
+</tr>
+<tr>
+<td><code>--env ENV</code></td>
+<td>the task environment (required)</td>
+</tr>
+<tr>
+<td><code>--agents N</code></td>
+<td>the number of agents, N, in every arm (required)</td>
+</tr>
+<tr>
+<td><code>--runs N</code></td>
+<td>runs per arm (at least 2: the score check needs a spread) (required)</td>
+</tr>
+<tr>
+<td><code>--max-seconds S</code></td>
+<td>each run's wall-clock limit, in every arm (required)</td>
+</tr>
+<tr>
+<td><code>--allow-one-run</code></td>
+<td>allow <code>--runs</code> 1, a pilot: the score check is then reported as not assessable</td>
+</tr>
+<tr>
+<td><code>--arms ARMS</code></td>
+<td>the arms, comma-separated (default native,whole,decomposed)</td>
+</tr>
+<tr>
+<td><code>--max-evaluations N</code></td>
+<td>each run's evaluation budget (default: the environment's)</td>
+</tr>
+<tr>
+<td><code>--runner {host,container}</code></td>
+<td>where evaluations run</td>
+</tr>
+<tr>
+<td><code>--orchestrations DIR</code></td>
+<td>a directory to look an orchestration's name up in before the orchestrations search path</td>
+</tr>
+<tr>
+<td><code>--harness {codex,claude}</code></td>
+<td>the arms' agent's harness (default: <code>STAVE_HARNESS</code>, else codex)</td>
+</tr>
+<tr>
+<td><code>--model MODEL</code></td>
+<td>the arms' agent's model (default: <code>STAVE_&lt;HARNESS&gt;_MODEL</code>, which must then be set)</td>
+</tr>
+<tr>
+<td><code>--effort EFFORT</code></td>
+<td>the arms' agent's reasoning effort (default: <code>STAVE_&lt;HARNESS&gt;_EFFORT</code>, else high)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>where the arms' runs go: <code>&lt;home&gt;/_sessions/</code> (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-orchestration-list">stave orchestration list<a class="headerlink" href="#stave-orchestration-list" title="Permanent link">#</a></h3>
+<p>List the orchestrations: authored, ingested and built in.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>stave orchestration list [--orchestrations DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--orchestrations DIR</code></td>
+<td>a directory to look an orchestration's name up in before the orchestrations search path</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-compose">stave compose<a class="headerlink" href="#stave-compose" title="Permanent link">#</a></h2>
+<p>Compositions: make, test.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>stave compose &lt;command&gt;
+</code></pre></div>
+<h3 id="stave-compose-make">stave compose make<a class="headerlink" href="#stave-compose-make" title="Permanent link">#</a></h3>
+<p>Make a composition from the Loop, Proposal and Context of ingested methods with a coding-agent session.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>stave compose make --loop LOOP --proposal PROPOSAL [--context CONTEXT] [--name NAME] [--task TASK] [--root DIR] [--methods DIR] [--harness {codex,claude}] [--model MODEL] [--effort EFFORT] [--timeout-min N] [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--loop LOOP</code></td>
+<td>the method whose Loop is the skeleton (its code runs) (required)</td>
+</tr>
+<tr>
+<td><code>--proposal PROPOSAL</code></td>
+<td>the method whose Proposal module is used (required)</td>
+</tr>
+<tr>
+<td><code>--context CONTEXT</code></td>
+<td>the method whose Context module is used (default: the Loop's)</td>
+</tr>
+<tr>
+<td><code>--name NAME</code></td>
+<td>the composition's name (default: from the methods)</td>
+</tr>
+<tr>
+<td><code>--task TASK</code></td>
+<td>what the composition is made for (default: the skeleton's smoke task)</td>
+</tr>
+<tr>
+<td><code>--root DIR</code></td>
+<td>where compositions/ and methods/ are kept (default: here)</td>
+</tr>
+<tr>
+<td><code>--methods DIR</code></td>
+<td>a directory to look a method's name up in before the methods search path</td>
+</tr>
+<tr>
+<td><code>--harness {codex,claude}</code></td>
+<td>the session agent's harness (default: <code>STAVE_HARNESS</code>, else codex)</td>
+</tr>
+<tr>
+<td><code>--model MODEL</code></td>
+<td>the session agent's model (default: <code>STAVE_&lt;HARNESS&gt;_MODEL</code>, which must then be set)</td>
+</tr>
+<tr>
+<td><code>--effort EFFORT</code></td>
+<td>the session agent's reasoning effort (default max: a session writes records, so it and its refine rounds run at the highest effort)</td>
+</tr>
+<tr>
+<td><code>--timeout-min N</code></td>
+<td>a bound on the session in minutes (default none)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>where session records go: <code>&lt;home&gt;/_sessions/</code> (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-compose-test">stave compose test<a class="headerlink" href="#stave-compose-test" title="Permanent link">#</a></h3>
+<p>Check a composition: validation, and the render and replay cases it declares.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>stave compose test composition [--aa N] [--root DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>composition</code></td>
+<td>a composition directory, or a name under compositions/ of <code>--root</code></td>
+</tr>
+<tr>
+<td><code>--aa N</code></td>
+<td>extra upstream replays for an A/A check (a self-assembly)</td>
+</tr>
+<tr>
+<td><code>--root DIR</code></td>
+<td>where compositions/ is kept, as for <code>compose make</code> (default: here)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-run">stave run<a class="headerlink" href="#stave-run" title="Permanent link">#</a></h2>
+<p>Start a run on a task environment with an orchestration method, a worker method and a shared budget. Before the first assignment, each worker method is verified on the environment once (its pair: a bridge check on the harness's cheapest model, stored on this machine and reused by later runs).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>stave run --env E [--orchestration O[:PRESET]] [--worker W] [--name NAME] [--home DIR] [--count N] [--max-evaluations N] [--max-tokens N] [--max-seconds S] [--max-cost-usd USD] [--soft-token-stop N] [--config RUN.YAML] [--harness {codex,claude}] [--model MODEL] [--effort EFFORT] [--worker-model MODEL] [--worker-effort EFFORT] [--setting KEY=VALUE] [--runner {host,container}] [--method-config PATH] [--prepare] [--score-tolerance X] [--max-wakes N] [--stop-after-no-improvement K] [--stop-grace S] [--orchestrator-timeout S] [--stop-after-agent-failures N] [--stop-after-start-failures N] [--no-baseline] [--web {off,on}] [--isolation {standard,off}] [--native-resume] [--bg]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--env E</code></td>
+<td>a task environment directory, or a name on the search path (required)</td>
+</tr>
+<tr>
+<td><code>--orchestration O[:PRESET]</code></td>
+<td>an orchestration method: a name (single, independent, polyphonic), a directory, and an optional preset after a colon (polyphonic:main)</td>
+</tr>
+<tr>
+<td><code>--worker W</code></td>
+<td>the worker method: a name (monophonic) or a method directory</td>
+</tr>
+<tr>
+<td><code>--name NAME</code></td>
+<td>the run's name (default: a time stamp with the environment and orchestration)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+<tr>
+<td><code>--count N</code></td>
+<td>the number of workers of each worker role, in place of the orchestration's</td>
+</tr>
+<tr>
+<td><code>--max-evaluations N</code></td>
+<td>instance evaluations</td>
+</tr>
+<tr>
+<td><code>--max-tokens N</code></td>
+<td>input plus output tokens over every worker and orchestrator</td>
+</tr>
+<tr>
+<td><code>--max-seconds S</code></td>
+<td>elapsed search seconds</td>
+</tr>
+<tr>
+<td><code>--max-cost-usd USD</code></td>
+<td>US dollars of model usage (priced by the price table)</td>
+</tr>
+<tr>
+<td><code>--soft-token-stop N</code></td>
+<td>end the run at a trial boundary once its tokens reach N: the trials in flight finish, and <code>--max-tokens</code> stays the hard cap</td>
+</tr>
+<tr>
+<td><code>--config RUN.YAML</code></td>
+<td>a run configuration: the harness and each role's model</td>
+</tr>
+<tr>
+<td><code>--harness {codex,claude}</code></td>
+<td>the harness every role runs on (default <code>STAVE_HARNESS</code>, else codex)</td>
+</tr>
+<tr>
+<td><code>--model MODEL</code></td>
+<td>the orchestrators' model (default <code>STAVE_&lt;HARNESS&gt;_MODEL</code>)</td>
+</tr>
+<tr>
+<td><code>--effort EFFORT</code></td>
+<td>the orchestrators' reasoning effort (default <code>STAVE_&lt;HARNESS&gt;_EFFORT</code>, else high)</td>
+</tr>
+<tr>
+<td><code>--worker-model MODEL</code></td>
+<td>the workers' model (default: <code>--model</code>)</td>
+</tr>
+<tr>
+<td><code>--worker-effort EFFORT</code></td>
+<td>the workers' reasoning effort (default: <code>--effort</code>)</td>
+</tr>
+<tr>
+<td><code>--setting KEY=VALUE</code></td>
+<td>one orchestration setting over the preset's, its value read as YAML (repeat for several)</td>
+</tr>
+<tr>
+<td><code>--runner {host,container}</code></td>
+<td>where evaluations run (default: host when the environment declares it, else container)</td>
+</tr>
+<tr>
+<td><code>--method-config PATH</code></td>
+<td>the worker method's configuration file</td>
+</tr>
+<tr>
+<td><code>--prepare</code></td>
+<td>let a model session write the task instruction of a worker method whose adapter asks for one (without it, such a method's first run is refused)</td>
+</tr>
+<tr>
+<td><code>--score-tolerance X</code></td>
+<td>the margin a result must beat to improve</td>
+</tr>
+<tr>
+<td><code>--max-wakes N</code></td>
+<td>stop waking orchestrators after this many wakes</td>
+</tr>
+<tr>
+<td><code>--stop-after-no-improvement K</code></td>
+<td>stop after K evaluations without a new best</td>
+</tr>
+<tr>
+<td><code>--stop-grace S</code></td>
+<td>seconds a stopped method has to finish</td>
+</tr>
+<tr>
+<td><code>--orchestrator-timeout S</code></td>
+<td>seconds one orchestrator wake may take</td>
+</tr>
+<tr>
+<td><code>--stop-after-agent-failures N</code></td>
+<td>pause after N failed wakes in a row</td>
+</tr>
+<tr>
+<td><code>--stop-after-start-failures N</code></td>
+<td>pause after N assignments in a row fail to start</td>
+</tr>
+<tr>
+<td><code>--no-baseline</code></td>
+<td>do not score the initial candidate at the end</td>
+</tr>
+<tr>
+<td><code>--web {off,on}</code></td>
+<td>web search of the run's agents (default off)</td>
+</tr>
+<tr>
+<td><code>--isolation {standard,off}</code></td>
+<td>standard (default): a private temporary directory per agent, a paragraph naming it in each instruction and an audit of the agents' commands. off: none of these.</td>
+</tr>
+<tr>
+<td><code>--native-resume</code></td>
+<td>a trial re-issued after an interruption continues the cut trial's native state, where its method can</td>
+</tr>
+<tr>
+<td><code>--bg</code></td>
+<td>run detached, with its output in <code>&lt;home&gt;/&lt;name&gt;.log</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-pause">stave pause<a class="headerlink" href="#stave-pause" title="Permanent link">#</a></h2>
+<p>Pause a run: its workers stop within the stop grace, and no final is scored (resume continues it).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>stave pause name [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>the run's name</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-stop">stave stop<a class="headerlink" href="#stave-stop" title="Permanent link">#</a></h2>
+<p>Stop a run: its workers stop within the stop grace, and its final is scored.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>stave stop name [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>the run's name</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-resume">stave resume<a class="headerlink" href="#stave-resume" title="Permanent link">#</a></h2>
+<p>Resume a paused or stopped run in its next segment. Limits given here are totals.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>stave resume name [--home DIR] [--max-evaluations N] [--max-tokens N] [--max-seconds S] [--max-cost-usd USD] [--stop-after-no-improvement K|none] [--max-wakes N|none] [--orchestrator-timeout S|none] [--stop-grace S] [--soft-token-stop N|none] [--stop-after-agent-failures N] [--stop-after-start-failures N] [--native-resume] [--bg] [--setting KEY=VALUE] [--accept-changed-code] [--accept-changed-execution]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>the run's name</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+<tr>
+<td><code>--max-evaluations N</code></td>
+<td>a new total of instance evaluations</td>
+</tr>
+<tr>
+<td><code>--max-tokens N</code></td>
+<td>a new total of input plus output tokens over every worker and orchestrator</td>
+</tr>
+<tr>
+<td><code>--max-seconds S</code></td>
+<td>a new total of elapsed search seconds</td>
+</tr>
+<tr>
+<td><code>--max-cost-usd USD</code></td>
+<td>a new total of US dollars of model usage (priced by the price table)</td>
+</tr>
+<tr>
+<td><code>--stop-after-no-improvement K|none</code></td>
+<td>stop after K evaluations without a new best (none: off)</td>
+</tr>
+<tr>
+<td><code>--max-wakes N|none</code></td>
+<td>a new total of orchestrator wakes (none: off)</td>
+</tr>
+<tr>
+<td><code>--orchestrator-timeout S|none</code></td>
+<td>seconds one orchestrator wake may take (none: off)</td>
+</tr>
+<tr>
+<td><code>--stop-grace S</code></td>
+<td>seconds a stopped method has to finish</td>
+</tr>
+<tr>
+<td><code>--soft-token-stop N|none</code></td>
+<td>end the run at a trial boundary once its tokens reach N (none: off)</td>
+</tr>
+<tr>
+<td><code>--stop-after-agent-failures N</code></td>
+<td>pause after N failed wakes in a row</td>
+</tr>
+<tr>
+<td><code>--stop-after-start-failures N</code></td>
+<td>pause after N assignments in a row fail to start</td>
+</tr>
+<tr>
+<td><code>--native-resume</code></td>
+<td>a trial re-issued after an interruption continues the cut trial's native state, where its method can</td>
+</tr>
+<tr>
+<td><code>--bg</code></td>
+<td>resume detached, with its output added to <code>&lt;home&gt;/&lt;name&gt;.log</code></td>
+</tr>
+<tr>
+<td><code>--setting KEY=VALUE</code></td>
+<td>a setting the orchestration lets a resume change</td>
+</tr>
+<tr>
+<td><code>--accept-changed-code</code></td>
+<td>continue with changed orchestration or code</td>
+</tr>
+<tr>
+<td><code>--accept-changed-execution</code></td>
+<td>run with this shell's harness settings, recorded</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-fork">stave fork<a class="headerlink" href="#stave-fork" title="Permanent link">#</a></h2>
+<p>Fork a run at an event sequence number into a new run (resume the new run to run it).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>stave fork name (--at SEQ | --after-round D) --name NEW [--home DIR] [--orchestration O[:PRESET]] [--max-evaluations N] [--max-tokens N] [--max-seconds S] [--max-cost-usd USD] [--stop-after-no-improvement K|none] [--soft-token-stop N] [--setting KEY=VALUE] [--cut-trials] [--accept-changed-execution]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>the origin run's name</td>
+</tr>
+<tr>
+<td><code>--at SEQ</code></td>
+<td>the log position: events 1..SEQ are kept (one of <code>--at</code> or <code>--after-round</code> is required)</td>
+</tr>
+<tr>
+<td><code>--after-round D</code></td>
+<td>the first position after every agent track has finished its own D-th round (cuts its running trials) (one of <code>--at</code> or <code>--after-round</code> is required)</td>
+</tr>
+<tr>
+<td><code>--name NEW</code></td>
+<td>the new run's name (required)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+<tr>
+<td><code>--orchestration O[:PRESET]</code></td>
+<td>continue under another orchestration (its worker roles must match)</td>
+</tr>
+<tr>
+<td><code>--max-evaluations N</code></td>
+<td>instance evaluations</td>
+</tr>
+<tr>
+<td><code>--max-tokens N</code></td>
+<td>input plus output tokens over every worker and orchestrator</td>
+</tr>
+<tr>
+<td><code>--max-seconds S</code></td>
+<td>elapsed search seconds</td>
+</tr>
+<tr>
+<td><code>--max-cost-usd USD</code></td>
+<td>US dollars of model usage (priced by the price table)</td>
+</tr>
+<tr>
+<td><code>--stop-after-no-improvement K|none</code></td>
+<td>stop after K evaluations without a new best (none: off)</td>
+</tr>
+<tr>
+<td><code>--soft-token-stop N</code></td>
+<td>end the fork at a trial boundary once its tokens reach N</td>
+</tr>
+<tr>
+<td><code>--setting KEY=VALUE</code></td>
+<td>a setting the orchestration lets a fork change, its value read as YAML (repeat for several)</td>
+</tr>
+<tr>
+<td><code>--cut-trials</code></td>
+<td>the position may cut running trials (re-issued)</td>
+</tr>
+<tr>
+<td><code>--accept-changed-execution</code></td>
+<td>fork with this shell's harness settings</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-check">stave check<a class="headerlink" href="#stave-check" title="Permanent link">#</a></h2>
+<p>Check a run's records without changing them: the log, the ledger, the projections and the views.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>stave check name [--home DIR] [--no-replay]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>the run's name</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+<tr>
+<td><code>--no-replay</code></td>
+<td>skip the view replay (the slow part on a long run)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-status">stave status<a class="headerlink" href="#stave-status" title="Permanent link">#</a></h2>
+<p>Show the status of one run or of every run.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>stave status [name] [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[name]</code></td>
+<td>the run's name (default: the latest)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-list">stave list<a class="headerlink" href="#stave-list" title="Permanent link">#</a></h2>
+<p>List runs with their scores and budgets.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>stave list [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-view">stave view<a class="headerlink" href="#stave-view" title="Permanent link">#</a></h2>
+<p>Render a built-in or orchestration view of a run.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>stave view name [--home DIR] view [--orchestrator NAME]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>the run's name</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+<tr>
+<td><code>view</code></td>
+<td>a built-in view (log, best, workers, directions, candidate, search, budget, repository) or one of the run's orchestration (Polyphonic Agents: tracks)</td>
+</tr>
+<tr>
+<td><code>--orchestrator NAME</code></td>
+<td>render the view for this orchestrator (its own workers)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-best">stave best<a class="headerlink" href="#stave-best" title="Permanent link">#</a></h2>
+<p>Show a run's best candidate and its score.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>stave best [name] [--home DIR]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[name]</code></td>
+<td>the run's name (default: the latest)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-candidate">stave candidate<a class="headerlink" href="#stave-candidate" title="Permanent link">#</a></h2>
+<p>Show one candidate of a run: its scores, files and last feedback.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>stave candidate name [--home DIR] candidate
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>the run's name</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+<tr>
+<td><code>candidate</code></td>
+<td>a candidate id (a prefix of its hash) or a c&lt;N&gt; alias</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-log">stave log<a class="headerlink" href="#stave-log" title="Permanent link">#</a></h2>
+<p>Print a run's events, one line each.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>stave log [name] [--home DIR] [--limit N] [--since SEQ]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[name]</code></td>
+<td>the run's name (default: the latest)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+<tr>
+<td><code>--limit N</code></td>
+<td>the last N events (default 50)</td>
+</tr>
+<tr>
+<td><code>--since SEQ</code></td>
+<td>events after this sequence number</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-audit">stave audit<a class="headerlink" href="#stave-audit" title="Permanent link">#</a></h2>
+<p>Audit the files a run's agents reached outside the run.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>stave audit [name] [--home DIR] [--json]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[name]</code></td>
+<td>the run's name (default: the latest)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>the audit as JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-accounting">stave accounting<a class="headerlink" href="#stave-accounting" title="Permanent link">#</a></h2>
+<p>Show a run's observed and estimated tokens.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>stave accounting [name] [--home DIR] [--json]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[name]</code></td>
+<td>the run's name (default: the latest)</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>the accounting as JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-export">stave export<a class="headerlink" href="#stave-export" title="Permanent link">#</a></h2>
+<p>Export a run's result record (never written inside the run).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>stave export name [--home DIR] [--out FILE] [--suite SUITE] [--tag TAGS] [--operator OPERATOR] [--archive-url ARCHIVE_URL] [--final {skip,auto,force}]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>the run's name</td>
+</tr>
+<tr>
+<td><code>--home DIR</code></td>
+<td>the directory that holds the runs (default: <code>$STAVE_HOME</code>, else <code>./runs</code>)</td>
+</tr>
+<tr>
+<td><code>--out FILE</code></td>
+<td>the record's file (default: print it)</td>
+</tr>
+<tr>
+<td><code>--suite SUITE</code></td>
+<td>the suite the record belongs to</td>
+</tr>
+<tr>
+<td><code>--tag TAGS</code></td>
+<td>a tag (repeat for several)</td>
+</tr>
+<tr>
+<td><code>--operator OPERATOR</code></td>
+<td>who ran it (recorded only when given)</td>
+</tr>
+<tr>
+<td><code>--archive-url ARCHIVE_URL</code></td>
+<td>where the run's directory is archived</td>
+</tr>
+<tr>
+<td><code>--final {skip,auto,force}</code></td>
+<td>score the final by the environment's rule: skip (read a stored score), auto (when none is stored), force</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-pair">stave pair<a class="headerlink" href="#stave-pair" title="Permanent link">#</a></h2>
+<p>Verified method and environment pairs: list, show, check.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>stave pair &lt;command&gt;
+</code></pre></div>
+<h3 id="stave-pair-list">stave pair list<a class="headerlink" href="#stave-pair-list" title="Permanent link">#</a></h3>
+<p>List the verified pairs stored on this machine.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>stave pair list
+</code></pre></div>
+<h3 id="stave-pair-show">stave pair show<a class="headerlink" href="#stave-pair-show" title="Permanent link">#</a></h3>
+<p>Show the stored pairs of a method and an environment: identity, preparation and bridge evidence.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>stave pair show method env
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>method</code></td>
+<td>a method name, as the pair records it</td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td>an environment name</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stave-pair-check">stave pair check<a class="headerlink" href="#stave-pair-check" title="Permanent link">#</a></h3>
+<p>Verify the pair of a method and an environment: a bridge check, reused when a verified pair of the same identity is stored. Without arguments, check that every stored pair still matches its method and environment.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>stave pair check [method] [env] [--prepare] [--refresh] [--runner {host,container}] [--method-config PATH] [--harness {codex,claude}] [--bridge-model MODEL] [--bridge-effort EFFORT] [--model MODEL] [--effort EFFORT]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument or option</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[method]</code></td>
+<td>a method name or a method directory</td>
+</tr>
+<tr>
+<td><code>[env]</code></td>
+<td>an environment directory, or a name on the search path</td>
+</tr>
+<tr>
+<td><code>--prepare</code></td>
+<td>let a model session write a pair's task instruction</td>
+</tr>
+<tr>
+<td><code>--refresh</code></td>
+<td>bridge again even when a verified pair is stored</td>
+</tr>
+<tr>
+<td><code>--runner {host,container}</code></td>
+<td>where the bridge's evaluations run (default: host when the environment declares it, else container)</td>
+</tr>
+<tr>
+<td><code>--method-config PATH</code></td>
+<td>the method configuration file the pair is verified with</td>
+</tr>
+<tr>
+<td><code>--harness {codex,claude}</code></td>
+<td>the bridge's harness (default: <code>STAVE_HARNESS</code>, else codex)</td>
+</tr>
+<tr>
+<td><code>--bridge-model MODEL</code></td>
+<td>the bridge's model (default: <code>STAVE_&lt;HARNESS&gt;_BRIDGE_MODEL</code>, else the harness's cheapest)</td>
+</tr>
+<tr>
+<td><code>--bridge-effort EFFORT</code></td>
+<td>the bridge's effort (default: <code>STAVE_&lt;HARNESS&gt;_BRIDGE_EFFORT</code>, else low)</td>
+</tr>
+<tr>
+<td><code>--model MODEL</code></td>
+<td>with <code>--prepare</code>: the preparing session's model (default: <code>STAVE_&lt;HARNESS&gt;_MODEL</code>)</td>
+</tr>
+<tr>
+<td><code>--effort EFFORT</code></td>
+<td>with <code>--prepare</code>: the preparing session's effort (default: <code>STAVE_&lt;HARNESS&gt;_EFFORT</code>, else high)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stave-tool">stave-tool<a class="headerlink" href="#stave-tool" title="Permanent link">#</a></h2>
+<p><code>stave-tool</code> holds the tools that an ingest session's coding agent runs, and that the ingest commands run after it. <code>stave-tool &lt;tool&gt; --help</code> prints a tool's arguments.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stave-tool copy-source</code></td>
+<td>copy the planned upstream files into source/ and write SOURCE.json</td>
+</tr>
+<tr>
+<td><code>stave-tool inventory</code></td>
+<td>write inventory.json, the mechanism inventory of the runtime code</td>
+</tr>
+<tr>
+<td><code>stave-tool spans</code></td>
+<td>cut, locate and show byte spans of agent-facing text</td>
+</tr>
+<tr>
+<td><code>stave-tool validate</code></td>
+<td>check a method (or a composition) phase by phase</td>
+</tr>
+<tr>
+<td><code>stave-tool materialize</code></td>
+<td>copy source/ into a work directory with the method's overlays (or clone the upstream)</td>
+</tr>
+<tr>
+<td><code>stave-tool test-original</code></td>
+<td>the method's own tests on the upstream checkout and the faithful copy</td>
+</tr>
+<tr>
+<td><code>stave-tool test-render</code></td>
+<td>the agent-facing texts the method renders, on both</td>
+</tr>
+<tr>
+<td><code>stave-tool test-replay</code></td>
+<td>end-to-end replays with the recording fake agent, on both</td>
+</tr>
+<tr>
+<td><code>stave-tool scaffold</code></td>
+<td>the skeleton of a composition's plan.json</td>
+</tr>
+<tr>
+<td><code>stave-tool subagent</code></td>
+<td>run a subagent definition as a new agent session</td>
+</tr>
+<tr>
+<td><code>stave-tool fake-agent</code></td>
+<td>install the recording fake agent CLIs into a directory</td>
+</tr>
+<tr>
+<td><code>stave-tool llm</code></td>
+<td>a model endpoint served by a coding-agent CLI (<code>serve</code>, <code>features</code>)</td>
+</tr>
+<tr>
+<td><code>stave-tool env-accept</code></td>
+<td>the acceptance check of an ingested task environment against its pinned source</td>
+</tr>
+<tr>
+<td><code>stave-tool agent-branches</code></td>
+<td>the branches of a framework that depend on its number of agents or an agent's identity</td>
+</tr>
+<tr>
+<td><code>stave-tool orchestration-validate</code></td>
+<td>check an ingested orchestration phase by phase</td>
+</tr>
+<tr>
+<td><code>stave-tool orchestration-test</code></td>
+<td>an orchestration's comparisons with its framework: original, render, replay, units</td>
+</tr>
+<tr>
+<td><code>stave-tool task-env</code></td>
+<td>the framework's own task as a task environment, and a replay case's whole and decomposed launches</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../guides/ingest-an-orchestration/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Ingest an orchestration">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Ingest an orchestration
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../models/" class="md-footer__link md-footer__link--next" aria-label="Next: Supported agents and models">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Supported agents and models
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+<div class="stave-footer">
+  <span class="stave-footer-mark">
+    <img class="stave-logo-light" src="../../assets/brand/symbol-small-light.svg" alt="">
+    <img class="stave-logo-dark" src="../../assets/brand/symbol-small-dark.svg" alt="">
+    <span class="stave-footer-name">Polyphonic Agents</span>
+  </span>
+  <a href="https://github.com/ServiceNow/polyphonic-agents">GitHub</a>
+  <a href="https://yihongt.github.io/polyphonic-agents/">Project page</a>
+  <a href="https://creativecommons.org/licenses/by/4.0/">Docs CC BY 4.0</a>
+  <a href="https://www.apache.org/licenses/LICENSE-2.0">Code Apache-2.0</a>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.instant", "toc.follow", "content.code.copy", "content.code.annotate", "content.tabs.link", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

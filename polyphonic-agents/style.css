@@ -548,8 +548,3 @@ table.results {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
-
-/* Until the documentation is published: the documentation cards read as coming soon, dimmed and not clickable. */
-.start[aria-disabled="true"] { opacity: .55; cursor: default; }
-.start[aria-disabled="true"]:hover, .surface .start[aria-disabled="true"]:hover { border-color: transparent; }
-.start-title small { font-weight: 400; font-size: .72em; opacity: .8; margin-left: .35em; }
