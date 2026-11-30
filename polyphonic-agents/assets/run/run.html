@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Run animation</title>
+<style>
+  @font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url(../fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 400; src: url(../fonts/ibm-plex-sans-latin-400-italic.woff2) format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-weight: 400; src: url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "IBM Plex Serif"; font-style: italic; font-weight: 400; src: url(../fonts/ibm-plex-serif-latin-400-italic.woff2) format("woff2"); }
+  html, body { margin: 0; }
+  canvas { display: block; width: 100%; aspect-ratio: 1200 / 675; }
+</style>
+</head>
+<body>
+<canvas id="run"></canvas>
+<script src="run.js"></script>
+<script>
+// The harness of run.js. Opened as it is, the animation plays in the palette of the system's theme and follows it.
+// With ?theme=light or ?theme=dark it keeps that palette. With ?t=12.5 it shows the frame at 12.5 s.
+// brand/build_run.py renders the README GIFs and the posters through frame(t, width, theme) once `ready` resolves.
+const canvas = document.getElementById('run'), run = PolyphonicRun, query = new URLSearchParams(location.search);
+const ready = Promise.all(['400 16px "IBM Plex Sans"', '500 16px "IBM Plex Sans"', 'italic 400 16px "IBM Plex Sans"', '16px "IBM Plex Mono"', 'italic 400 16px "IBM Plex Serif"'].map((f) => document.fonts.load(f)));
+const theme = query.get('theme');
+if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+function ground() { document.documentElement.style.background = run.GROUND[run.theme(canvas)]; }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ground);
+ground();
+function frame(t, width, palette) {
+  canvas.width = width; canvas.height = Math.round(width * run.H / run.W);
+  run.draw(canvas.getContext('2d'), t, width / run.W, palette || run.theme(canvas));
+  return canvas.toDataURL('image/png');
+}
+const t = query.get('t');
+ready.then(() => (t === null ? run.mount(canvas) : frame(Number(t), Math.round(canvas.clientWidth * devicePixelRatio))));
+</script>
+</body>
+</html>
