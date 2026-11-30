@@ -95,9 +95,16 @@
   --third: calc((100% - 2 * var(--gutter)) / 3);
   --radius: 6px;
   --run-ground: #ffffff;   /* PolyphonicRun.GROUND.light */
+  /* What changes with the theme beyond colour: which of a logo's two files shows, the ServiceNow logo's height
+     (its reversed file keeps a margin inside its canvas) and the theme button's icon. */
+  --light-only: block;
+  --dark-only: none;
+  --org-logo-h: 15px;
 }
+/* The dark theme follows the system unless the theme button chose light. The button's choice of dark sets the
+   same values on the root. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg: #101828;
     --surface: #1d2939;
@@ -123,8 +130,42 @@
     --sheet-pad: 20px;
     --veil: rgba(16, 24, 40, .08);
     --run-ground: #0b1220;   /* PolyphonicRun.GROUND.dark */
+    --light-only: none;
+    --dark-only: block;
+    --org-logo-h: 16px;
   }
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101828;
+  --surface: #1d2939;
+  --rule: #344054;
+  --ink: #f2f4f7;
+  --muted: #98a2b3;
+  --arrow: #98a2b3;
+  --teal: #4aa68f;
+  --teal-deep: #86c3b1;
+  --teal-tint: rgba(19, 128, 106, .14);
+  --teal-chip: rgba(19, 128, 106, .24);
+  --indigo: #828adf;
+  --indigo-deep: #a4abee;
+  --indigo-tint: rgba(79, 86, 201, .16);
+  --ochre-tint: rgba(176, 115, 26, .14);
+  --ours-row: #112933;
+  --track-1: #4aa68f;
+  --track-2: #86c3b1;
+  --track-3: #828adf;
+  --track-4: #a4abee;
+  --barline: #98a2b3;
+  --hover: #d0d5dd;
+  --sheet-pad: 20px;
+  --veil: rgba(16, 24, 40, .08);
+  --run-ground: #0b1220;   /* PolyphonicRun.GROUND.dark */
+  --light-only: none;
+  --dark-only: block;
+  --org-logo-h: 16px;
+}
+:root[data-theme="light"] { color-scheme: light; }
 
 /* ---- base ---- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -166,7 +207,9 @@ code { font-family: var(--mono); font-size: .92em; }
 .bar-inner { display: flex; align-items: center; gap: 20px; height: 100%; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 1rem; white-space: nowrap; }
 .brand:hover { text-decoration: none; }
-.brand picture, .foot-brand picture { display: block; flex: none; }
+.brand img, .foot-brand img { flex: none; }
+.light-only { display: var(--light-only); }
+.dark-only { display: var(--dark-only); }
 .bar-gh { margin-left: auto; color: var(--ink); font: 500 .875rem/1.4 var(--sans); white-space: nowrap; }
 .bar-gh:hover { color: var(--teal); text-decoration: none; }
 /* The ServiceNow logo, the company's own artwork as published: the black wordmark on the light page, the reversed
@@ -174,8 +217,16 @@ code { font-family: var(--mono); font-size: .92em; }
    wordmarks have one size. A hairline stands between it and the GitHub link. */
 .bar-org { position: relative; display: block; flex: none; margin-left: 20px; }
 .bar-org::before { content: ""; position: absolute; left: -20px; top: -3px; bottom: -3px; width: 1px; background: var(--rule); }
-.bar-org img { display: block; height: 15px; width: auto; }
-@media (prefers-color-scheme: dark) { .bar-org img { height: 16px; } }
+.bar-org img { height: var(--org-logo-h); width: auto; }
+/* The theme button stands between GitHub and the logo: a moon on the light page, a sun on the dark one. */
+.bar-theme {
+  display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin: 0 -6px;
+  padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--ink); cursor: pointer;
+}
+.bar-theme:hover { color: var(--teal); }
+.bar-theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.bar-theme .moon { display: var(--light-only); }
+.bar-theme .sun { display: var(--dark-only); }
 
 /* The section index. The script at the end of the page sets aria-current on the link of the section in view, and
    that link carries a candidate dot. The bar itself is the same at every width: the name, GitHub and the logo.
@@ -534,12 +585,16 @@ table.results {
   .links { grid-auto-columns: minmax(0, 104px); gap: var(--s-2); }
 }
 @media (max-width: 640px) and (prefers-color-scheme: dark) {
-  :root { --sheet-pad: 8px; }
+  :root:not([data-theme="light"]) { --sheet-pad: 8px; }
+}
+@media (max-width: 640px) {
+  :root[data-theme="dark"] { --sheet-pad: 8px; }
 }
 @media (max-width: 480px) {
   /* The bar keeps the name and the logo. The Code button of the hero leads to the same repository. */
   .bar-gh { display: none; }
-  .bar-org { margin-left: auto; }
+  .bar-theme { margin-left: auto; }
+  .bar-org { margin-left: 0; }
   .bar-org::before { content: none; }
 }
 @media (max-width: 360px) {
