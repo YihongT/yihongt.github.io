@@ -17,10 +17,10 @@
 <meta property="og:image:alt" content="Polyphonic Agents: Scaling Multi-Agent Automated Discovery with Directive Divergence and Selective Convergence. 906 cycles on Anthropic’s kernel task, 99.1% mean density on polyomino packing.">
 <meta property="og:url" content="https://yihongt.github.io/polyphonic-agents/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon.svg?v=dc5a61d7bb" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=daa74c72ba" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png?v=ff7ad8f8ea" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4d21435df9">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -29,20 +29,20 @@
     (function (t) { if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); })(localStorage.getItem("polyphonic-agents-theme"));
   } catch (e) {}
 </script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=eab4223d7f">
 </head>
 <body>
 <a class="skip" href="#abstract">Skip to the abstract</a>
 
 <header class="bar">
   <div class="wrap bar-inner">
-    <a class="brand" href="#top" aria-label="Polyphonic Agents, back to top"><img class="light-only" src="assets/symbol-small-light.svg" alt="" width="24" height="24"><img class="dark-only" src="assets/symbol-small-dark.svg" alt="" width="24" height="24"><span>Polyphonic Agents</span></a>
+    <a class="brand" href="#top" aria-label="Polyphonic Agents, back to top"><img class="light-only" src="assets/symbol-small-light.svg?v=6a26c2a952" alt="" width="24" height="24"><img class="dark-only" src="assets/symbol-small-dark.svg?v=90538585bc" alt="" width="24" height="24"><span>Polyphonic Agents</span></a>
     <nav aria-label="Sections">
       <a href="#stave">Agent Stave</a><a href="#findings">Findings</a><a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a href="#start">Get started</a><a href="#cite">Cite</a>
     </nav>
     <a class="bar-gh" href="https://github.com/ServiceNow/polyphonic-agents" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
     <button class="bar-theme" type="button" aria-label="Switch to the dark theme" title="Switch to the dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
-    <a class="bar-org" href="https://www.servicenow.com/" target="_blank" rel="noopener"><img class="light-only" src="assets/servicenow-logo.svg" alt="ServiceNow" width="103" height="15"><img class="dark-only" src="assets/servicenow-logo-white.svg" alt="ServiceNow" width="103" height="15"></a>
+    <a class="bar-org" href="https://www.servicenow.com/" target="_blank" rel="noopener"><img class="light-only" src="assets/servicenow-logo.svg?v=d0ee982e6a" alt="ServiceNow" width="103" height="15"><img class="dark-only" src="assets/servicenow-logo-white.svg?v=9cde7dfd39" alt="ServiceNow" width="103" height="15"></a>
   </div>
 </header>
 
@@ -150,7 +150,7 @@
 <div class="wrap run-wrap">
   <figure class="fig run-fig" id="run">
     <div class="run-card">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/run/poster-dark.png"><img src="assets/run/poster-light.png" width="1200" height="675" loading="lazy" decoding="async" alt="Animation of one run of Polyphonic Agents. It opens on a title card: the name between two staves, with the paper's title under it. A top orchestrator gives each of three group orchestrators a direction, and each group orchestrator gives each of its three agent tracks a direction. The nine agent tracks search in isolation, as rows of candidates along the shared budget. At migrations within a group and across groups, each agent track receives the best candidates of other agent tracks and ignores, combines or adopts each of them. The best candidate across all agent tracks is marked. The run then scales in width, to 27 agent tracks under one more level of orchestrators, and in depth, to more rounds per agent track. Finally, the run becomes one of three groups under a new top orchestrator, with 81 agent tracks. The animation ends on the title card."></picture>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/run/poster-dark.png?v=ff79529a2f"><img src="assets/run/poster-light.png?v=4e9285e058" width="1200" height="675" loading="lazy" decoding="async" alt="Animation of one run of Polyphonic Agents. It opens on a title card: the name between two staves, with the paper's title under it. A top orchestrator gives each of three group orchestrators a direction, and each group orchestrator gives each of its three agent tracks a direction. The nine agent tracks search in isolation, as rows of candidates along the shared budget. At migrations within a group and across groups, each agent track receives the best candidates of other agent tracks and ignores, combines or adopts each of them. The best candidate across all agent tracks is marked. The run then scales in width, to 27 agent tracks under one more level of orchestrators, and in depth, to more rounds per agent track. Finally, the run becomes one of three groups under a new top orchestrator, with 81 agent tracks. The animation ends on the title card."></picture>
     </div>
     <figcaption><b>Animation.</b> An illustration of one run of Polyphonic Agents in the glyphs of Figure&nbsp;4, with the directions of a run on martin. The run then scales in width and in depth. Finally, the run becomes one group of a hierarchy with one more level.</figcaption>
   </figure>
@@ -159,11 +159,11 @@
 <section class="teaser" aria-label="Figure 1">
   <div class="wrap">
     <figure class="fig">
-      <a class="fig-card" href="assets/figures/teaser.pdf" title="Open the figure as PDF">
+      <a class="fig-card" href="assets/figures/teaser.pdf?v=2d628da499" title="Open the figure as PDF">
         <picture>
-          <source media="(max-width: 640px)" srcset="assets/figures/teaser-column.svg" type="image/svg+xml" width="1052" height="1269">
-          <source srcset="assets/figures/teaser.svg" type="image/svg+xml" width="1052" height="411">
-          <img src="assets/figures/teaser.png" width="1052" height="411" decoding="async" alt="Figure 1. (a) Kernel cycles against observed tokens on a log scale: Polyphonic Agents reach 906 cycles at 1B tokens, below CORAL at 966, SwarmResearch at 995 and the published results of Opus 4.5, Stateless Language Agents and CORAL. (b) A polyomino packing and mean densities: Polyphonic Agents with Sonnet 5.5 reach 99.08%, above Sonnet 5.5 (max) at 98.43, Opus 5.5 at 97.17 and GPT-6 Astra at 94.83.">
+          <source media="(max-width: 640px)" srcset="assets/figures/teaser-column.svg?v=173231a0b3" type="image/svg+xml" width="1052" height="1269">
+          <source srcset="assets/figures/teaser.svg?v=9a0fde0436" type="image/svg+xml" width="1052" height="411">
+          <img src="assets/figures/teaser.png?v=cd7f65a3b7" width="1052" height="411" decoding="async" alt="Figure 1. (a) Kernel cycles against observed tokens on a log scale: Polyphonic Agents reach 906 cycles at 1B tokens, below CORAL at 966, SwarmResearch at 995 and the published results of Opus 4.5, Stateless Language Agents and CORAL. (b) A polyomino packing and mean densities: Polyphonic Agents with Sonnet 5.5 reach 99.08%, above Sonnet 5.5 (max) at 98.43, Opus 5.5 at 97.17 and GPT-6 Astra at 94.83.">
         </picture>
       </a>
       <figcaption><b>Figure 1.</b> Polyphonic Agents set the best reported results on two challenges. (a)&nbsp;Anthropic’s kernel task (Codex, gpt-6.1-sol): 906 cycles. (b)&nbsp;Polyomino packing (Claude Code, Claude Sonnet 5.5): 99.1% mean density on the official instances.</figcaption>
@@ -185,8 +185,8 @@
       <p class="lede">Agent Stave faithfully ingests task environments, single-agent search, and multi-agent orchestration methods from their source code. It then composes these designs and evaluates them under identical settings.</p>
     </div>
     <figure class="fig">
-      <a class="fig-card" href="assets/figures/agent-stave-full.pdf" title="Open the figure as PDF">
-        <picture><source srcset="assets/figures/agent-stave-full.svg" type="image/svg+xml"><img src="assets/figures/agent-stave-full.png" width="1600" height="921" loading="lazy" decoding="async" alt="Figure 2. Left: the three layers (orchestration, search, environment), each ingested from its source. Center: one execution, in which an orchestration method sends assignments to W workers running a search method with Context, Proposal and Loop modules on an environment with an evaluator and a held-out test. Right: the runtime with its event log, lifecycle, and a budget of tokens, cost, time and evaluations."></picture>
+      <a class="fig-card" href="assets/figures/agent-stave-full.pdf?v=6266bcae40" title="Open the figure as PDF">
+        <picture><source srcset="assets/figures/agent-stave-full.svg?v=ac61961ded" type="image/svg+xml"><img src="assets/figures/agent-stave-full.png?v=b33499eee0" width="1600" height="921" loading="lazy" decoding="async" alt="Figure 2. Left: the three layers (orchestration, search, environment), each ingested from its source. Center: one execution, in which an orchestration method sends assignments to W workers running a search method with Context, Proposal and Loop modules on an environment with an evaluator and a held-out test. Right: the runtime with its event log, lifecycle, and a budget of tokens, cost, time and evaluations."></picture>
       </a>
       <figcaption><b>Figure 2.</b> Architecture of Agent Stave. Multi-agent orchestration, single-agent search, and a task environment are faithfully ingested from source code as decoupled layers. A shared runtime connects these layers, logs every action, and enforces a single budget across all agents.</figcaption>
     </figure>
@@ -222,8 +222,8 @@
         <p>On cs45, a graph partitioning task from FrontierCS, replacing any single module of CORAL or SwarmResearch with a lightweight version changes the mean score by at most 0.023. The Monophonic Agent, in which all three modules are lightweight, reaches 0.464 and outperforms both full methods. Across four methods and nine tasks, run scores are positively associated with the number of evaluated candidates (rank correlation 0.35).</p>
       </div>
       <figure class="fig">
-        <a class="fig-card" href="assets/figures/module-ablation.pdf" title="Open the figure as PDF">
-          <picture><source srcset="assets/figures/module-ablation.svg" type="image/svg+xml"><img src="assets/figures/module-ablation.png" width="640" height="216" loading="lazy" decoding="async" alt="Figure 10, from the appendix. (a, b) Scores on cs45 when one module of CORAL or SwarmResearch is replaced by its lightweight version, each within 0.023 of the full method, with the Monophonic Agent dashed at a higher score. (c) Normalized run score against candidates evaluated on a log scale, rising with the number of candidates."></picture>
+        <a class="fig-card" href="assets/figures/module-ablation.pdf?v=83f97243a4" title="Open the figure as PDF">
+          <picture><source srcset="assets/figures/module-ablation.svg?v=f1501698db" type="image/svg+xml"><img src="assets/figures/module-ablation.png?v=2b52298546" width="640" height="216" loading="lazy" decoding="async" alt="Figure 10, from the appendix. (a, b) Scores on cs45 when one module of CORAL or SwarmResearch is replaced by its lightweight version, each within 0.023 of the full method, with the Monophonic Agent dashed at a higher score. (c) Normalized run score against candidates evaluated on a log scale, rising with the number of candidates."></picture>
         </a>
         <figcaption><b>Figure 10</b> (appendix). (a, b)&nbsp;Replacing one module of CORAL or SwarmResearch with its lightweight version changes the mean score on cs45 by at most 0.023. Dashed: Monophonic Agent. (c)&nbsp;Across four methods and nine tasks, the normalized score of a run is positively associated with the number of candidates it evaluates (rank correlation 0.35).</figcaption>
       </figure>
@@ -236,8 +236,8 @@
         <p>With the single-agent search method held fixed, three CORAL agents change the score of single-agent CORAL by −39% to +31% across eight tasks. Fork-and-Flush over four Monophonic Agents changes the score of the Monophonic Agent alone by −14% to +13%.</p>
       </div>
       <figure class="fig">
-        <a class="fig-card" href="assets/figures/multi-agent.pdf" title="Open the figure as PDF">
-          <picture><source srcset="assets/figures/multi-agent.svg" type="image/svg+xml"><img src="assets/figures/multi-agent.png" width="1052" height="305" loading="lazy" decoding="async" alt="Figure 3. (a) Gain over one agent for CORAL and Fork-and-Flush on cs0, cs45 and cs46, positive on some tasks and negative on others. (b) Fork-and-Flush score against tokens per fork: the best fork continues and three other forks with different changes are discarded. (c) Three CORAL agents sharing a workspace: after 2% of the budget, all build on agent 1's candidate."></picture>
+        <a class="fig-card" href="assets/figures/multi-agent.pdf?v=fe3083529e" title="Open the figure as PDF">
+          <picture><source srcset="assets/figures/multi-agent.svg?v=f3c7154d9c" type="image/svg+xml"><img src="assets/figures/multi-agent.png?v=a9eded6bc0" width="1052" height="305" loading="lazy" decoding="async" alt="Figure 3. (a) Gain over one agent for CORAL and Fork-and-Flush on cs0, cs45 and cs46, positive on some tasks and negative on others. (b) Fork-and-Flush score against tokens per fork: the best fork continues and three other forks with different changes are discarded. (c) Three CORAL agents sharing a workspace: after 2% of the budget, all build on agent 1's candidate."></picture>
         </a>
         <figcaption><b>Figure 3.</b> (a)&nbsp;On three tasks, adding agents helps on some and hurts on others (±: standard deviation). (b)&nbsp;Fork-and-Flush keeps the best fork and discards the different changes of the others. (c)&nbsp;In a shared workspace, all CORAL agents build on one candidate after 2% of the budget, and the other approaches stop developing.</figcaption>
       </figure>
@@ -264,8 +264,8 @@
     </div>
     <div class="exhibit">
       <figure class="fig">
-        <a class="fig-card" href="assets/figures/polyphonic-agents.pdf" title="Open the figure as PDF">
-          <picture><source srcset="assets/figures/polyphonic-agents.svg" type="image/svg+xml"><img src="assets/figures/polyphonic-agents.png" width="1052" height="412" loading="lazy" decoding="async" alt="Figure 4. (a) A hierarchy of directions: the top orchestrator splits the task into route-first construction and conflict-focused search, and each group orchestrator splits its direction into two agent track directions. (b) Four agent tracks as rows of candidate dots. At migrations within a group and across groups, one agent track ignores a migrant, one combines with a migrant from the other group, and one adopts a migrant."></picture>
+        <a class="fig-card" href="assets/figures/polyphonic-agents.pdf?v=c9bdfd71ad" title="Open the figure as PDF">
+          <picture><source srcset="assets/figures/polyphonic-agents.svg?v=947248a93d" type="image/svg+xml"><img src="assets/figures/polyphonic-agents.png?v=dca4892571" width="1052" height="412" loading="lazy" decoding="async" alt="Figure 4. (a) A hierarchy of directions: the top orchestrator splits the task into route-first construction and conflict-focused search, and each group orchestrator splits its direction into two agent track directions. (b) Four agent tracks as rows of candidate dots. At migrations within a group and across groups, one agent track ignores a migrant, one combines with a migrant from the other group, and one adopts a migrant."></picture>
         </a>
         <figcaption><b>Figure 4.</b> Polyphonic Agents. (a)&nbsp;Upper orchestrators assign directions hierarchically, first to groups and then to agent tracks. (b)&nbsp;Each row is an agent track and each dot a candidate. At a migration, each agent track orchestrator ignores, combines or adopts each migrant based on its agent track’s direction.</figcaption>
       </figure>
@@ -370,8 +370,8 @@
         <p>Directions increase the number of distinct approaches on cs0, cs46, and martin. On martin, all four agent tracks without directions anneal the order of ships, whereas four with directions develop three distinct types of algorithms. Migration raises the score by 10.7% on average with assigned directions, compared with 1.4% without them (Figure 5b).</p>
       </div>
       <figure class="fig">
-        <a class="fig-card" href="assets/figures/diversity-ablation.pdf" title="Open the figure as PDF">
-          <picture><source srcset="assets/figures/diversity-ablation.svg" type="image/svg+xml"><img src="assets/figures/diversity-ablation.png" width="1052" height="340" loading="lazy" decoding="async" alt="Figure 5. (a) Approaches pursued over one run on martin: Polyphonic Agents hold long bars per approach, SwarmResearch short scattered ones. (b) Gain of migration without and with directions on all eight tasks, for example +4.0% and +32.8% on wu. (c) Score change when migrants are taken by score, from −2.6% on cs45 to −24.1% on roberti."></picture>
+        <a class="fig-card" href="assets/figures/diversity-ablation.pdf?v=0122fc69bd" title="Open the figure as PDF">
+          <picture><source srcset="assets/figures/diversity-ablation.svg?v=bf758b9a96" type="image/svg+xml"><img src="assets/figures/diversity-ablation.png?v=3d9c6bb8aa" width="1052" height="340" loading="lazy" decoding="async" alt="Figure 5. (a) Approaches pursued over one run on martin: Polyphonic Agents hold long bars per approach, SwarmResearch short scattered ones. (b) Gain of migration without and with directions on all eight tasks, for example +4.0% and +32.8% on wu. (c) Score change when migrants are taken by score, from −2.6% on cs45 to −24.1% on roberti."></picture>
         </a>
         <figcaption><b>Figure 5.</b> (a)&nbsp;On martin, the agent tracks of Polyphonic Agents sustain one approach across long stretches, while SwarmResearch repeatedly picks up and drops approaches. (b)&nbsp;Migration yields larger gains with directions than without. (c)&nbsp;Without selective convergence, when every migrant joins the agent track, the score falls on all eight tasks.</figcaption>
       </figure>
@@ -385,8 +385,8 @@
         <p>A median of 13 rounds after migration starts, all four agent tracks build on one candidate from the leader, the agent track that led when migration started. On martin, each agent track then extends it along its own direction: agent track 2 corrects an annealing move (0.60 to 0.75), agent track 3 adds a repair for two-ship conflicts (0.75 to 0.82), and agent track 4 adds rebuilding of connected routes (0.82 to 0.87). The run ends at 0.89, compared with 0.59 without migration. Convergence on a shared candidate therefore does not mean convergence in search strategy.</p>
       </div>
       <figure class="fig">
-        <a class="fig-card" href="assets/figures/martin-case.pdf" title="Open the figure as PDF">
-          <picture><source srcset="assets/figures/martin-case.svg" type="image/svg+xml"><img src="assets/figures/martin-case.png" width="1052" height="374" loading="lazy" decoding="async" alt="Figure 6. Best score against round on martin. After migration starts at round 25, all four agent tracks hold agent track 2's candidate by round 38. Improvements A, B and C raise the run's best score to 0.89 with migration, compared with 0.59 without migration. A strip at the bottom shows which agent track holds the best score."></picture>
+        <a class="fig-card" href="assets/figures/martin-case.pdf?v=cd1bbc9e0a" title="Open the figure as PDF">
+          <picture><source srcset="assets/figures/martin-case.svg?v=9caefa4f93" type="image/svg+xml"><img src="assets/figures/martin-case.png?v=19c8391ebb" width="1052" height="374" loading="lazy" decoding="async" alt="Figure 6. Best score against round on martin. After migration starts at round 25, all four agent tracks hold agent track 2's candidate by round 38. Improvements A, B and C raise the run's best score to 0.89 with migration, compared with 0.59 without migration. A strip at the bottom shows which agent track holds the best score."></picture>
         </a>
         <figcaption><b>Figure 6.</b> A run on martin with migration from round 25. Thin curves: best score of each agent track. Thick curve: best score of the run, colored by the agent track that holds it. Gray: its control without migration. A to C: added improvements.</figcaption>
       </figure>
@@ -399,8 +399,8 @@
         <p>Under a fixed budget, Polyphonic Agents can run more agent tracks (width <i>W</i>) or more rounds per agent track (depth <i>D</i>). Four agent tracks of 25 rounds each reach 0.657 on martin, compared with 0.467 for one agent track of 100 rounds. Using too few agent tracks loses 5% to 20% of the best score on martin and cs46, whereas using too many loses only about 1% on cs0 and cs45.</p>
       </div>
       <figure class="fig">
-        <a class="fig-card" href="assets/figures/width-depth-persist.pdf" title="Open the figure as PDF">
-          <picture><source srcset="assets/figures/width-depth-persist.svg" type="image/svg+xml"><img src="assets/figures/width-depth-persist.png" width="1052" height="307" loading="lazy" decoding="async" alt="Figure 7. (a, b) Mean best score for 1, 4, 9 and 16 agent tracks against 10 to 100 rounds per agent track: on martin from 0.310 to 1.080, on cs45 from 0.401 to 0.467. (c) Gain of four agent tracks over one without migration, after 100 evaluations and at the end, for the eight tasks."></picture>
+        <a class="fig-card" href="assets/figures/width-depth-persist.pdf?v=00e13e6b86" title="Open the figure as PDF">
+          <picture><source srcset="assets/figures/width-depth-persist.svg?v=9b587043cf" type="image/svg+xml"><img src="assets/figures/width-depth-persist.png?v=767b07414f" width="1052" height="307" loading="lazy" decoding="async" alt="Figure 7. (a, b) Mean best score for 1, 4, 9 and 16 agent tracks against 10 to 100 rounds per agent track: on martin from 0.310 to 1.080, on cs45 from 0.401 to 0.467. (c) Gain of four agent tracks over one without migration, after 100 evaluations and at the end, for the eight tasks."></picture>
         </a>
         <figcaption><b>Figure 7.</b> Width and depth. (a)&nbsp;martin, (b)&nbsp;cs45: mean best score. Dashed: equal total tokens. (c)&nbsp;Gain of four agent tracks over one without migration, after 100 evaluations and at the end, across all eight tasks. Dashed: equal gains. Gray: within 3%.</figcaption>
       </figure>
@@ -463,7 +463,7 @@
 
 <footer class="foot">
   <div class="wrap foot-inner">
-    <p class="foot-brand"><img class="light-only" src="assets/symbol-small-light.svg" alt="" width="20" height="20"><img class="dark-only" src="assets/symbol-small-dark.svg" alt="" width="20" height="20"><span>Polyphonic Agents</span></p>
+    <p class="foot-brand"><img class="light-only" src="assets/symbol-small-light.svg?v=6a26c2a952" alt="" width="20" height="20"><img class="dark-only" src="assets/symbol-small-dark.svg?v=90538585bc" alt="" width="20" height="20"><span>Polyphonic Agents</span></p>
     <p>McGill University · Mila – Quebec AI Institute · ServiceNow AI Research</p>
     <p class="foot-small">© 2026 ServiceNow, Inc. Page content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache-2.0</a>. Fonts: IBM Plex (<a href="assets/fonts/OFL.txt">SIL Open Font License 1.1</a>).</p>
   </div>
@@ -494,7 +494,7 @@
   show();
 })();
 </script>
-<script src="assets/run/run.js"></script>
+<script src="assets/run/run.js?v=4c94517b7e"></script>
 <script>
 (function () {
   // The run animation replaces its poster. It plays while it is in view and follows the page's theme. Under reduced
