@@ -1,6 +1,6 @@
 ---
 title:          "MobEvolve: An Agentic Self-Evolving Heuristic System for Interpretable Human Mobility Generation"
-date:           2026-06-02 00:01:00 +0800
+date:           2026-12-08 00:01:00 +0800
 selected:       true
 pub:            "AAAI Conference on Artificial Intelligence (AAAI)"
 # pub_pre:        "Submitted to "

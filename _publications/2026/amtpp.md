@@ -5,6 +5,8 @@ selected:       false
 pub:            "Transportation Research Part C: Emerging Technologies (TRC)"
 pub_date:       "2026"
 
+cover:          /assets/images/covers/amtpp_cover.png
+
 authors:
   - Yihong Tang
   - Yuankai Wu
