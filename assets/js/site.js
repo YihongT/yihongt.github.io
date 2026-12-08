@@ -82,6 +82,14 @@ $$('.stars[data-repo]').forEach(s=>{const n=s.querySelector('.n'),repo=s.dataset
  try{const c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&Date.now()-c.t<6e5){set(fmt(c.v));return;}}catch(e){}
  fetch('https://api.github.com/repos/'+repo).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(typeof d.stargazers_count==='number'){set(fmt(d.stargazers_count));try{sessionStorage.setItem(key,JSON.stringify({v:d.stargazers_count,t:Date.now()}));}catch(e){}}}).catch(()=>{});});
 
+/* ---------- visitor count: the counting widget sits off screen; show its two lines of text in the footer, in the page's own type ---------- */
+const vsrc=$('.visitors-src'),visits=$('#visits');
+if(vsrc&&visits){const tidy=t=>(t||'').replace(/\s+/g,' ').trim();
+ const read=()=>{const n=vsrc.querySelector('.mapmyvisitors-visitors'),d=vsrc.querySelector('.mapmyvisitors-date'),count=tidy(n&&n.textContent);if(!/\d/.test(count))return;
+  const range=tidy(d&&d.textContent).replace(/\./g,'').replace(/\b0?(\d{1,2})(st|nd|rd|th)\b/g,'$1').replace(/\s+-\s+/,' – ');   /* "Nov. 08th - Dec. 08th" -> "Nov 8 – Dec 8" */
+  visits.textContent=count.replace(/Pageviews?/,m=>m.toLowerCase())+(range?' · '+range:'');visits.hidden=false;};
+ new MutationObserver(read).observe(vsrc,{childList:true,subtree:true,characterData:true});read();}
+
 /* ---------- the sailing game: its 3D library and code load only when the visitor is about a screen away ---------- */
 const sail=$('#sail'),cfg=window.SAIL;
 if(sail&&cfg&&'IntersectionObserver' in window){

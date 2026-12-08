@@ -255,10 +255,9 @@ section.sub{padding-top:40px}
   }
 }
 
-footer{margin-top:80px;padding:22px 0 calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:16.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-start}
-.visitors{width:150px;max-width:40vw;border-radius:8px;overflow:hidden;opacity:.9}
-.visitors img{display:block;width:100%;height:auto}
-:root[data-theme="dark"] .visitors{filter:invert(.92) hue-rotate(180deg)}
+footer{margin-top:80px;padding:22px 0 calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:16.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
+.visits{color:inherit}
+.visitors-src{position:absolute;left:-9999px;top:0;width:300px;height:160px;overflow:hidden;opacity:0;pointer-events:none}   /* the counting widget, kept off screen */
 
 /* figure lightbox */
 .sheet{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:20px;background:rgba(10,10,10,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fade .2s both;cursor:zoom-out}

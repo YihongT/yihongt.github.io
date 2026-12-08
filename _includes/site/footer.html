@@ -1,6 +1,11 @@
 <footer>
   <span>© {{ site.time | date: "%Y" }} {{ site.data.profile.primary_name }}</span>
   {%- if site.data.display.homepage.show_visitor_statistics %}
-  <span class="visitors" title="Visitors"><script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=zSaA8N6sEoG5w8GdhVRbSVofIApE_Kr-SmK4fQ17BxI&cl=ffffff&w=a"></script></span>
+  {%- comment -%}
+    Visitor count. The MapMyVisitors widget still loads (it is what does the counting) but sits off screen;
+    site.js copies its two lines of text ("387 Pageviews", "Nov. 08th - Dec. 08th") into #visits as plain text.
+  {%- endcomment %}
+  <a class="visits" id="visits" href="https://mapmyvisitors.com/" target="_blank" rel="noopener" hidden></a>
+  <span class="visitors-src" aria-hidden="true" inert><script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=zSaA8N6sEoG5w8GdhVRbSVofIApE_Kr-SmK4fQ17BxI&cl=ffffff&w=a"></script></span>
   {%- endif %}
 </footer>
