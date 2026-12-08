@@ -1,153 +1,166 @@
 ---
-layout: default
+layout: site
 title: Yihong Tang
 navbar_title: Home
 ---
-<div class="side-nav-left d-none d-lg-block">
-  <div class="nav nav-pills flex-column text-center" id="side-nav">
-    <a class="nav-link d-block" href="#section-profile">Profile</a>
-    {% if site.data.display.homepage.show_news %}
-      <a class="nav-link d-block" href="#section-news">News</a>
-    {% endif %}
-    {% if site.data.display.homepage.show_experience %}
-      <a class="nav-link d-block" href="#section-experience">Experience</a>
-    {% endif %}
-    {% if site.data.display.homepage.show_selected_projects %}
-      <a class="nav-link d-block" href="#section-projects">Projects</a>
-    {% endif %}
-    {% if site.data.display.homepage.show_selected_publications %}
-      <a class="nav-link d-block" href="#section-publications">Publications</a>
-    {% endif %}
-    {% if site.data.display.homepage.show_visitor_statistics %}
-      <!-- Stats entry removed from side nav -->
-    {% endif %}
-  </div>
-</div>
+{%- assign P = site.data.profile -%}
+{%- assign show = site.data.display.homepage -%}
+{%- assign news = site.news | sort: "date" | reverse -%}
+{%- assign num_news = show.num_news | default: 4 -%}
+{%- assign pubs = site.publications | sort: "date" | reverse | where: "selected", true -%}
+{%- assign pubs_url = '/publications' | relative_url -%}
 
-<div class="row">
-  <div class="col-12">
-    <div id="section-profile">
-      {% include widgets/profile_card.html %}
+<header class="dock">
+  <nav aria-label="Sections" data-spy>
+    <span class="ind"></span>
+    <a href="#top">Profile</a>
+    {% if show.show_news and news.size > 0 %}<a href="#news">News</a>{% endif %}
+    {% if show.show_experience %}<a href="#experience">Experience</a>{% endif %}
+    {% if show.show_selected_projects and site.data.projects %}<a href="#projects">Projects</a>{% endif %}
+    {% if show.show_selected_publications %}<a href="#publications">Publications</a>{% endif %}
+  </nav>
+  {% include site/theme_button.html %}
+</header>
+
+<main class="page">
+  <header class="hd" id="top">
+    {% if P.portrait_url %}<span class="ph"><img class="me" src="{{ P.portrait_url | relative_url }}" alt="Portrait of {{ P.primary_name }}"></span>{% endif %}
+    <div class="who">
+      <h1>{{ P.primary_name }}</h1>
+      <p class="pos">
+        {%- for position in P.positions %}
+        <span>{% if position.logo %}<img class="lg" src="{{ position.logo | relative_url }}" alt="">{% endif %}{{ position.name }}</span>
+        {%- endfor %}
+      </p>
     </div>
+    <div class="bio">{{ P.short_bio }}</div>
+    <ul class="contact">
+      <li><a href="mailto:{{ P.email | encode_email }}" data-copy-email>Email</a></li>
+      {% if P.gscholar %}<li><a href="https://scholar.google.com/citations?user={{ P.gscholar }}&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>{% endif %}
+      {% if P.researchgate %}<li><a href="https://www.researchgate.net/profile/{{ P.researchgate }}" target="_blank" rel="noopener">ResearchGate</a></li>{% endif %}
+      {% if P.github %}<li><a href="https://github.com/{{ P.github }}" target="_blank" rel="noopener">GitHub</a></li>{% endif %}
+      {% if P.linkedin %}<li><a href="https://www.linkedin.com/in/{{ P.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>{% endif %}
+      {% if P.twitter %}<li><a href="https://x.com/{{ P.twitter }}" target="_blank" rel="noopener">X</a></li>{% endif %}
+      {% if P.wechat_qrcode %}<li><button class="lk" type="button" data-qr="{{ P.wechat_qrcode | relative_url }}" data-qr-name="WeChat"{% if P.wechat_prompt %} data-qr-note="wechat-note"{% endif %}>WeChat</button></li>{% endif %}
+      {% if P.rednote_qr %}<li><button class="lk" type="button" data-qr="{{ P.rednote_qr | relative_url }}" data-qr-name="RedNote"{% if P.rednote %} data-qr-href="{{ P.rednote }}"{% endif %}>RedNote</button></li>
+      {% elsif P.rednote %}<li><a href="{{ P.rednote }}" target="_blank" rel="noopener">RedNote</a></li>{% endif %}
+      {% if P.orcid %}<li><a href="https://orcid.org/{{ P.orcid }}" target="_blank" rel="noopener">ORCID</a></li>{% endif %}
+      {% if P.cv_link %}<li><a href="{{ P.cv_link | relative_url }}" target="_blank" rel="noopener">Curriculum Vitae</a></li>{% endif %}
+    </ul>
+    {% if P.wechat_prompt %}<template id="wechat-note">{{ P.wechat_prompt }}</template>{% endif %}
+  </header>
 
-    {% include widgets/debug_repo_name.html %}
+  {% if show.show_news and news.size > 0 %}
+  <section id="news">
+    <h2>News <small>{{ news.size }} updates since {{ news.last.date | date: "%Y" }}</small></h2>
+    <dl class="cv" id="newsList" data-open="false">
+      {%- for item in news %}
+      {%- if forloop.index > num_news %}{% assign x = ' class="x"' %}{% else %}{% assign x = '' %}{% endif %}
+      <dt{{ x }}><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d, %Y" }}</time></dt>
+      <dd{{ x }}>{{ item.title | remove: '<i class="fas fa-angle-double-right"></i>' | strip }}</dd>
+      {%- endfor %}
+    </dl>
+    {% if news.size > num_news %}<button class="morebtn" id="moreBtn" type="button" aria-expanded="false" aria-controls="newsList" data-more="Show all {{ news.size }} updates" data-less="Show fewer"><span>Show all {{ news.size }} updates</span>{% include site/icon.html name="chev" %}</button>{% endif %}
+  </section>
+  {% endif %}
 
-    {% include widgets/debug_url.html %}
-
-    {% if site.data.display.homepage.show_news %}
-        {% assign count_news = site.news | size %}
-        {% if count_news > 0 %}
-            <div id="section-news">
-              {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-            </div>
-        {% endif %}
+  {% if show.show_experience %}
+  <div id="experience">
+    {% if P.education %}
+    <section>
+      <h2>Education</h2>
+      <ul class="tbl">{% for item in P.education %}{% include site/place.html item=item %}{% endfor %}</ul>
+    </section>
     {% endif %}
-
-    {% if site.data.display.homepage.show_experience %}
-        <div id="section-experience">
-          {% include widgets/experience_card.html %}
-        </div>
+    {% if P.experience %}
+    <section class="sub">
+      <h2>Experience</h2>
+      <ul class="tbl">{% for item in P.experience %}{% include site/place.html item=item %}{% endfor %}</ul>
+    </section>
     {% endif %}
-
-    {% if site.data.display.homepage.show_selected_projects %}
-        <div id="section-projects">
-          {% include widgets/projects_card.html anchor_id="selected-projects" %}
-        </div>
-    {% endif %}
-
-    {% if site.data.display.homepage.show_selected_publications %}
-        {% assign show_pub_tags = site.data.profile.show_publication_tags | default: true %}
-        {% if show_pub_tags == false or show_pub_tags == 'false' %}
-            {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-        {% else %}
-            {% assign pubs = site.publications | sort: "date" | reverse %}
-        {% endif %}
-        <div id="section-publications">
-          {% 
-              include widgets/publication_card.html 
-              publications=pubs
-              title='<i class="fas fa-star"></i> Selected Publications'
-              anchor_id="selected-publications"
-          %}
-        </div>
-    {% endif %}
-
-
-    {% if site.data.display.homepage.show_visitor_statistics %}
-        <div id="section-stats">
-          {% include widgets/visitor_stats.html %}
-        </div>
+    {% if P.awards %}
+    <section class="sub" id="awards">
+      <h2>Selected Awards</h2>
+      <ul class="tbl plain">{% for item in P.awards %}<li><span>{{ item.name }}</span><time>{{ item.date }}</time></li>{% endfor %}</ul>
+    </section>
     {% endif %}
   </div>
-</div>
+  {% endif %}
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  if (location.hash === "#section-profile") {
-    history.replaceState(null, "", location.pathname + location.search);
-  }
-  const nav = document.getElementById("side-nav");
-  if (!nav) {
-    return;
-  }
-  const links = Array.from(nav.querySelectorAll("a[href^='#section-']"));
-  const targets = links
-    .map(link => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
+  {% if show.show_selected_projects and site.data.projects %}
+  <section id="projects">
+    <h2>Selected Projects{% if site.data.github_stars.updated %} <small>GitHub stars as of {{ site.data.github_stars.updated | date: "%b %-d, %Y" }}</small>{% endif %}</h2>
+    <div class="cards">
+      {%- for p in site.data.projects %}
+      {%- assign key = p.owner | append: "/" | append: p.repo %}
+      {%- assign star = site.data.github_stars[key] %}
+      <a class="card rv" href="https://github.com/{{ key }}" target="_blank" rel="noopener">
+        <span class="ctop">
+          {%- if p.icon %}<span class="pico">{% if p.icon_tint %}<span class="tint" style="--m:url('{{ p.icon | relative_url }}')" role="img" aria-label="{{ p.name }} logo"></span>{% else %}<img src="{{ p.icon | relative_url }}" alt="{{ p.name }} logo">{% endif %}</span>{% endif -%}
+          <span class="pn">{{ p.name }}</span>
+          <span class="stars" data-repo="{{ key }}">{% include site/icon.html name="star" %}<span class="n">{% if star %}{{ star.display }}{% else %}–{% endif %}</span></span>
+        </span>
+        <span class="tagrow">{% if p.role and p.role != "" %}<span class="tag">{{ p.role }}</span>{% endif %}{% if p.trending %}<span class="tag hot">Trending on GitHub</span>{% endif %}</span>
+        <p>{{ p.description }}</p>
+        <span class="repo">{{ key }}{% include site/icon.html name="arrow" %}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+  {% endif %}
 
-  const setActive = (id) => {
-    links.forEach(link => {
-      const isActive = link.getAttribute("href") === `#${id}`;
-      link.classList.toggle("active", isActive);
-    });
-  };
+  {% if show.show_selected_publications %}
+  <section id="publications">
+    <h2>Selected Publications <small><a href="{{ pubs_url }}">view all</a> · * equal contribution · # corresponding author</small></h2>
+    <ol class="pubs" id="selected-publications">
+      {%- for item in pubs %}{% if forloop.index > 2 %}{% include site/pub.html item=item lazy=true %}{% else %}{% include site/pub.html item=item %}{% endif %}{% endfor %}
+    </ol>
+    <p class="after"><a class="chip" href="{{ pubs_url }}">View all {{ site.publications | size }} publications{% include site/icon.html name="right" %}</a></p>
+  </section>
+  {% endif %}
 
-  let scrollTicking = false;
-  const updateActiveFromScroll = () => {
-    const scrollTop = window.scrollY || 0;
-    const anchorOffset = 140;
-    let activeId = targets[0] ? targets[0].id : "";
-    targets.forEach(section => {
-      const sectionTop = section.getBoundingClientRect().top + scrollTop;
-      if (scrollTop + anchorOffset >= sectionTop) {
-        activeId = section.id;
-      }
-    });
-    if (activeId) {
-      setActive(activeId);
-    }
-  };
+  {% assign A = P.academic_services %}
+  {% if show.show_experience and A %}
+  <section id="services">
+    <h2>Academic Services</h2>
+    <dl class="cv lab">
+      {% if A.area_chair %}<dt>Area Chair</dt><dd>{{ A.area_chair | join: "; " }}</dd>{% endif %}
+      {% if A.journal_referees %}<dt>Journal Referees</dt><dd>{{ A.journal_referees | join: ", " }}</dd>{% endif %}
+      {% if A.conference_referees %}<dt>Conference Referees</dt><dd>{{ A.conference_referees | join: ", " }}</dd>{% endif %}
+      {% if A.projects %}<dt>Projects</dt><dd>{{ A.projects | join: "; " }}</dd>{% endif %}
+      {% if A.mentored %}<dt>Mentored</dt><dd>{{ A.mentored | join: "; " }}</dd>{% endif %}
+    </dl>
+  </section>
+  {% endif %}
 
-  const activateLastIfBottom = () => {
-    const totalHeight = document.body.offsetHeight;
-    const statsSection = document.getElementById("section-stats");
-    if (!statsSection) {
-      return;
-    }
-    const statsTop = statsSection.getBoundingClientRect().top + window.scrollY;
-    if (totalHeight <= window.innerHeight + 200 || statsTop <= window.innerHeight * 0.4) {
-      return;
-    }
-    const scrolledToBottom = window.innerHeight + window.scrollY >= totalHeight - 2;
-    if (scrolledToBottom) {
-      setActive(statsSection.id);
-    }
-  };
+  <!-- Set Sail: a small game. Its script and the 3D library load only when the visitor gets near it; the section stays hidden if they cannot. -->
+  <section id="sail" hidden>
+    <h2>Set Sail</h2>
+    <div class="sea" id="sea">
+      <canvas tabindex="0" aria-label="A small sailing game: a boat on the sea with five islands"></canvas>
+      <div class="sea-lbls" id="seaLabels"></div>
+      <div class="sea-hud" id="seaHud" hidden>
+        <span class="sea-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" opacity=".35"/><path id="seaArrow" d="M12 2.5v9M8.5 6.5L12 2.5l3.5 4"/><path d="M12 15.5l-2.5 4.5h5z" fill="currentColor" stroke="none"/></svg>wind</span>
+        <span class="sea-chip" id="seaStat"></span>
+      </div>
+      <div class="sea-goal" id="seaGoal" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="seaTo" d="M12 3l6.5 17-6.5-4.5-6.5 4.5z" fill="currentColor"/></svg><span id="seaGoalText"></span></div>
+      <button class="sea-x" id="seaExit" type="button" aria-label="Stop sailing" hidden>×</button>
+      <div class="sea-card" id="seaCard" hidden></div>
+      <div class="sea-hint" id="seaHint" hidden></div>
+      <button class="sea-btn l" id="seaL" type="button" aria-label="Steer left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="sea-btn r" id="seaR" type="button" aria-label="Steer right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="sea-start" id="seaStart"><p class="t">Light the four beacons</p><p class="s">Follow the arrow at the top to each island; its beacon lights when you come alongside.<br>Steer with ← → or A D, or press the left or right side of the sea.</p><button class="chip" id="seaGo" type="button">Start sailing</button></div>
+    </div>
+  </section>
+  <script>
+    window.SAIL = {
+      three: "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+      script: "{{ '/assets/js/sail.js' | relative_url }}?v={{ site.time | date: '%s' }}",
+      stars: { {% for p in site.data.projects %}{% assign key = p.owner | append: "/" | append: p.repo %}{{ p.name | jsonify }}: {{ site.data.github_stars[key].display | default: "" | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %} },
+      papers: {{ site.publications | size }},
+      pubsUrl: {{ pubs_url | jsonify }}
+    };
+  </script>
 
-  window.addEventListener("scroll", () => {
-    if (!scrollTicking) {
-      scrollTicking = true;
-      requestAnimationFrame(() => {
-        updateActiveFromScroll();
-        activateLastIfBottom();
-        scrollTicking = false;
-      });
-    }
-  }, { passive: true });
-  window.addEventListener("resize", () => {
-    updateActiveFromScroll();
-    activateLastIfBottom();
-  });
-  updateActiveFromScroll();
-});
-</script>
+  {% include site/footer.html %}
+</main>

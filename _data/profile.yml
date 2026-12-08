@@ -3,9 +3,9 @@ secondary_name: ""
 navbar_name: "Homepage"
 
 positions:
-- logo: /assets/images/badges/mcgill-logo.png  # Logo is optional
+- logo: /assets/images/logos/mcgill.png  # Logo is optional
   name: Ph.D. Candidate
-- logo: /assets/images/badges/snow.png  # Logo is optional
+- logo: /assets/images/logos/snow.png  # Logo is optional
   name: Visiting Researcher, Frontier AI Research
 - name: 🍁 Montreal ☃️
 
@@ -79,7 +79,7 @@ short_bio: >-
 # </p>
 
 # Before contacting me, kindly review <a href="#" data-toggle="modal" data-target="#modal-info">this</a>.
-portrait_url: /assets/images/photos/tyh_new.jpg
+portrait_url: /assets/images/photos/tyh_new_720.jpg   # 720px copy of tyh_new.jpg
 portrait_height: 240px
 # portrait_caption: >-
 #   Taken at the HKU High Table Dinner
@@ -103,58 +103,60 @@ portrait_height: 240px
 
 education:
 - name: Mila – Quebec AI Institute
-  logo: /assets/images/badges/mila.png
+  logo: /assets/images/logos/mila.png
   position: Ph.D. in Self-Evolving Agents & Post-Training
-  date: May 2026 - present
+  date: May 2026 – Present
 - name: McGill University
-  logo: /assets/images/badges/mcgill-logo.png
-  position: Ph.D. in Geneartive & Agentic AI
-  date: Jan. 2025 - present
+  logo: /assets/images/logos/mcgill.png
+  position: Ph.D. in Generative & Agentic AI
+  date: Jan 2025 – Present
 - name: The University of Hong Kong #Massachusetts Institute of Technology
-  logo: /assets/images/badges/hku_logo.png
+  logo: /assets/images/logos/hku.png
   position: M.Phil. in Urban Computing
-  date: Sep. 2022 - Jul. 2024
+  date: Sep 2022 – Jul 2024
 - name: Beijing University of Posts and Telecommunications
-  logo: /assets/images/badges/bupt_new.png
+  logo: /assets/images/logos/bupt.png
   position: B.Eng. in Computer Science and Technology
-  date: Sep. 2018 - Jul. 2022
+  date: Sep 2018 – Jul 2022
 
 
 experience:
 - name: ServiceNow AI Research
-  logo: /assets/images/badges/snow.png
+  logo: /assets/images/logos/snow.png
   position: Visiting Researcher, <a href="https://www.servicenow.com/research/" target="_blank">Frontier AI Research</a>
-  date: Jan. 2026 - Present
+  date: Jan 2026 – Present
 
 - name: MIT-UF-NEU Joint Summer Research Camp
-  logo: /assets/images/badges/MIT_Social_circle.png
+  logo: /assets/images/logos/mit.png
   position: Co-organizer & Mentor, <a href="https://drive.google.com/file/d/1f2SLK8p5u-X3dlxLXQnHVzODO0DK_y2X/view" target="_blank">Link</a>
   date: 2025, 2026
 
 - name: Massachusetts Institute of Technology
-  logo: /assets/images/badges/MIT_Social_circle.png
+  logo: /assets/images/logos/mit.png
   position: Summer Research Intern, <a href="https://mobility.mit.edu/" target="_blank">JTL Transit Lab</a>
-  date: Apr. 2024 - Oct. 2024
+  date: Apr 2024 – Oct 2024
 
 - name: Arizona State University
-  logo: /assets/images/badges/asu.png
+  logo: /assets/images/logos/asu.png
+  logo_plate: true   # dark mark: gets a light plate in the dark theme
   position: Research Assistant, <a href="https://dajiangsuo.github.io/" target="_blank">ARC Lab</a>
-  date: Jul. 2024 - Sep. 2024
+  date: Jul 2024 – Sep 2024
 
 - name: TuTu. AI, Startup
-  logo: /assets/images/badges/tutu.png
+  logo: /assets/images/logos/tutu.png
   position: Co-founder & Research Scientist & CIO
-  date: May. 2023 - Feb. 2024
+  date: May 2023 – Feb 2024
 
 - name: The Hong Kong Polytechnic University
-  logo: /assets/images/badges/hkpolyu.png
+  logo: /assets/images/logos/polyu.png
+  logo_plate: true
   position: Research Assistant,  <a href="http://polyu-mobility-ai-lab.com/" target="_blank">Mobility AI Lab</a>
-  date: Apr. 2021 - Aug. 2022
+  date: Apr 2021 – Aug 2022
 
 - name: Xiaomi Corporation
-  logo: /assets/images/badges/xiaomi_logo.png
+  logo: /assets/images/logos/xiaomi.png
   position: Recommendation Algorithm Intern, Xiaomi Music
-  date: Jul. 2020 - Sept. 2020
+  date: Jul 2020 – Sep 2020
 
 
 # <strong></strong>
@@ -162,21 +164,21 @@ awards:
 - name: '<a href="https://ivado.ca/en/" target="_blank">IVADO</a> R9 Doctoral Research Scholarship: Supply Chains and Mobility Systems'
   date: May 2026
 - name: FRQNT Doctoral Research Scholarship (Nature et technologies), Fonds de recherche du Québec
-  date: Apr. 2026
+  date: Apr 2026
 - name: <a href="https://www.cirrelt.ca/cirrelt/images/file/2026/2025-2026-recipiendaires.pdf" target="_blank">CIRRELT Doctoral Scholarships of Excellence (Early stages)</a>
-  date: Jan. 2026
+  date: Jan 2026
 - name: McGill Engineering International Tuition Award <a href="https://www.mcgill.ca/engineering/students/graduate-students/funding/doctoral-funding" target="_blank">(MEITA)</a>
-  date: Jan. 2025 - Jul., 2028
+  date: Jan 2025 – Jul 2028
 - name: <a href="https://yihongt.github.io/assets/awards/mklm2025.png" target="_blank">Best Paper Award</a>, 1st Workshop on Multimodal Knowledge and Language Modeling (IJCAI MKLM 2025)
-  date: Aug., 2025
+  date: Aug 2025
 - name: <a href="https://yihongt.github.io/assets/awards/urbcomp2024.jpg" target="_blank">Best Paper Award</a>, 13th International Workshop on Urban Computing
-  date: Aug., 2024
+  date: Aug 2024
 - name: <a href="https://startup.aliyun.com/special/aihackathon3" target="_blank">Best Zero to One Award</a>, Alibaba Create@AI Entrepreneur Hackathon Final
-  date: Jan., 2024
+  date: Jan 2024
 - name: <a href="https://gradsch.hku.hk/prospective_students/fees_scholarships_and_financial_support/postgraduate_scholarships" target="_blank">HKU Postgraduate Scholarships</a>
-  date: Sept., 2022 - Jul., 2024
+  date: Sep 2022 – Jul 2024
 - name: National Science Foundation Award, CIKM 2022
-  date: Oct., 2022
+  date: Oct 2022
 
 academic_services:
   area_chair:
@@ -209,8 +211,8 @@ academic_services:
     - ITSC 2026
     - NeurIPS 2026
     - ICLR 2027
-  mentored:
-    - <a href="https://mobility.mit.edu/openings/" target="_blank">MIT-UF-NEU 2025 Joint Summer Research Camp</a>
+  # mentored:
+  #   - <a href="https://mobility.mit.edu/openings/" target="_blank">MIT-UF-NEU 2025 Joint Summer Research Camp</a>
     # - <strong>Graduate Students:</strong> <a href="https://scholar.google.com/citations?user=zD7XUF8AAAAJ&hl=en" target="_blank">Zeyuan Niu</a> (SJTU, 2026) -> Ph.D., HKU; <a href="https://www.linkedin.com/in/yanling-sang-106275362/" target="_blank">Yanling Sang</a> (UCLA, 2025) -> Ph.D., Johns Hopkins University (JHU)
     # - <strong>Undergraduate Students:</strong> <a href="https://www.linkedin.com/in/qianjun-charlie-huang-739352299/?originalSubdomain=ca" target="_blank">Qianjun Huang</a> (Undergraduate, University of Toronto); Chenshuo Li (Undergraduate, Sichuan University) 
 

@@ -1,6 +1,8 @@
 - name: "Reef"
   owner: "Human-Agent-Society"
   repo: "reef"
+  icon: /assets/images/projects/reef.svg
+  icon_tint: true   # single-colour mark: drawn in the theme's accent colour
   role: "Core Contributor"
   trending: true
   description: >-
@@ -11,6 +13,7 @@
 - name: "CORAL"
   owner: "Human-Agent-Society"
   repo: "CORAL"
+  icon: /assets/images/projects/coral.png
   role: "Core Contributor"
   trending: false
   description: >-
@@ -21,6 +24,7 @@
 - name: "CoAutoResearch"
   owner: "YihongT"
   repo: "CoAutoResearch"
+  icon: /assets/images/projects/coautoresearch.png
   role: ""
   trending: false
   description: >-

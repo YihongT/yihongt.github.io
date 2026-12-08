@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{{ page.title }} - {{ site.data.profile.navbar_name }}</title>
+    <meta name="description" content="{{ site.data.profile.short_bio | strip_html | normalize_whitespace | truncate: 240 | escape }}">
+    <meta name="google-site-verification" content="FAmaE24iEhOTH88YphB5rZIwcKehYmLZSZ1KYJhBOEQ" />
+    <meta name="msvalidate.01" content="F8843F410D80DCF4C88AB9385543D597" />
+
+    <!-- Theme: the visitor's last choice, otherwise light by day and dark by night. Set before the stylesheet loads so the page never flashes. -->
+    <script>
+        (function() {
+            var theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                var hour = new Date().getHours();
+                theme = (hour >= 8 && hour < 20) ? 'light' : 'dark';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <link rel="icon" href="{{ '/assets/images/badges/intj.png' | relative_url }}" />
+</head>
+<body>
+    <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="spot" id="spot" aria-hidden="true"></div>
+    {{ content }}
+    <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>

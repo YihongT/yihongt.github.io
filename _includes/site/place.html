@@ -1,0 +1,2 @@
+{%- comment -%} One row of Education or Experience. Usage: {% include site/place.html item=item %} {%- endcomment -%}
+<li class="rv"><span class="logo{% if include.item.logo_plate %} plate{% endif %}">{% if include.item.logo %}<img src="{{ include.item.logo | relative_url }}" alt="">{% endif %}</span><b>{{ include.item.name }}</b><span class="role">{{ include.item.position }}</span><time>{{ include.item.date }}</time></li>

@@ -1,0 +1,88 @@
+{%- comment -%}
+  One publication. Usage: {% include site/pub.html item=item lazy=true %}
+  The list shows a small copy of the cover (covers/thumbs/NAME.jpg, falling back to the cover itself if there is none); the full cover opens on click.
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- assign item_key = item.path | replace: "_publications/", "" | replace: "/", "-" | replace: ".md", "" | downcase -%}
+{%- comment -%} BibTeX: the entry from _data/bibtex.yml if there is one, otherwise one built from the front matter {%- endcomment -%}
+{%- assign clean_first_author = item.authors[0] | remove: "*" | remove: "#" -%}
+{%- assign bibtex_key = clean_first_author | split: " " | last | downcase | append: item.pub_date | append: item_key -%}
+{%- assign pub_name_lower = item.pub | downcase -%}
+{%- assign bibtex_type = "inproceedings" -%}
+{%- if pub_name_lower contains "journal" or pub_name_lower contains "transactions" or pub_name_lower contains "research part" or pub_name_lower contains "science and technology" -%}
+  {%- assign bibtex_type = "article" -%}
+{%- endif -%}
+{%- assign paper_link = item.links.Paper.url | default: item.links.Paper -%}
+{%- assign provided_bibtex = site.data.bibtex[item_key] -%}
+{%- capture bibtex_authors -%}
+{%- for author in item.authors -%}{%- assign clean_author = author | remove: "*" | remove: "#" -%}{{ clean_author }}{%- unless forloop.last %} and {% endunless -%}{%- endfor -%}
+{%- endcapture -%}
+{%- capture bibtex_entry -%}
+@{{ bibtex_type }}{ {{ bibtex_key }},
+  title={ {{ item.title }} },
+  author={ {{ bibtex_authors | strip }} },
+  {% if bibtex_type == "article" %}journal{% else %}booktitle{% endif %}={ {{ item.pub | strip_html }} },
+  year={ {{ item.pub_date }} }{% if paper_link %},
+  url={ {{ paper_link }} }{% endif %}
+}
+{%- endcapture -%}
+{%- assign bibtex_text = provided_bibtex | default: bibtex_entry | strip -%}
+{%- assign has_pub = false -%}{%- if item.pub and item.pub != "" -%}{%- assign has_pub = true -%}{%- endif -%}
+{%- assign post = item.pub_post | default: "" | strip -%}
+{%- assign last_char = post | slice: -1, 1 -%}
+{%- if last_char == "." -%}{%- assign n = post | size | minus: 1 -%}{%- assign post = post | slice: 0, n -%}{%- endif -%}
+{%- assign sep = "" %}
+<li class="pub rv" id="pub-{{ item_key }}">
+  <div class="fig">
+    {%- if item.cover -%}
+    {%- assign stem = item.cover | split: "/" | last | split: "." | first -%}
+    {%- assign thumb = "/assets/images/covers/thumbs/" | append: stem | append: ".jpg" -%}
+    <button class="cover" type="button" data-full="{{ item.cover | relative_url }}" aria-label="Enlarge the figure"><img src="{{ thumb | relative_url }}" alt=""{% if include.lazy %} loading="lazy"{% endif %} decoding="async" onerror="this.onerror=null;this.src=this.parentNode.dataset.full"></button>
+    {%- endif -%}
+  </div>
+  <div>
+    <h3>{{ item.title }}</h3>
+    <p class="by">
+      {%- for _key in item.authors -%}
+        {%- assign key = _key | remove: "*" | remove: "#" -%}
+        {%- assign marks = "" -%}
+        {%- if _key contains "*" -%}{%- assign marks = marks | append: "*" -%}{%- endif -%}
+        {%- if _key contains "#" -%}{%- assign marks = marks | append: "#" -%}{%- endif -%}
+        {%- assign info = site.data.authors[key] -%}
+        {%- assign name = info.name | default: key -%}
+        {%- if info.bold -%}<b>{{ name }}</b>{%- elsif info.url -%}<a href="{{ info.url }}" target="_blank" rel="noopener">{{ name }}</a>{%- else -%}{{ name }}{%- endif -%}
+        {%- if marks != "" -%}<sup>{{ marks }}</sup>{%- endif -%}
+        {%- unless forloop.last -%}, {% endunless -%}
+      {%- endfor -%}
+    </p>
+    <p class="vn">
+      {%- if has_pub -%}<i>{{ item.pub_pre }}{{ item.pub }}</i>{%- assign sep = ", " -%}{%- endif -%}
+      {%- if post != "" -%}{{ sep }}{{ post }}{%- assign sep = ", " -%}{%- endif -%}
+      {%- if item.pub_date -%}{{ sep }}{{ item.pub_date }}{%- endif -%}
+      {%- if item.pub_last %} {{ item.pub_last | strip }}{% endif -%}
+    </p>
+    <div class="pl">
+      {%- for link in item.links -%}
+        {%- assign label = link[0] -%}
+        {%- assign url = link[1].url | default: link[1] -%}
+        {%- assign icon = "link" -%}{%- assign gold = false -%}
+        {%- case label -%}
+          {%- when "Paper", "Arxiv" -%}{%- assign icon = "paper" -%}
+          {%- when "Code" -%}{%- assign icon = "code" -%}
+          {%- when "Dataset" -%}{%- assign icon = "data" -%}
+          {%- when "Video" -%}{%- assign icon = "video" -%}
+          {%- when "Poster", "Slides" -%}{%- assign icon = "image" -%}
+          {%- when "Docs" -%}{%- assign icon = "book" -%}
+        {%- endcase -%}
+        {%- if label contains "Award" -%}{%- assign icon = "award" -%}{%- assign gold = true -%}{%- endif -%}
+        {%- assign lead = url | slice: 0, 1 -%}
+        {%- if lead == "/" -%}{%- assign url = url | relative_url -%}{%- endif -%}
+        {%- if url %}
+      <a class="chip{% if gold %} gold{% endif %}" href="{{ url }}" target="_blank" rel="noopener">{% include site/icon.html name=icon %}{{ label }}</a>
+        {%- endif -%}
+      {%- endfor %}
+      <button class="chip" type="button" data-bib="bib-{{ item_key }}" aria-label="Copy BibTeX for {{ item.title | escape }}">{% include site/icon.html name="copy" %}BibTeX</button>
+    </div>
+    <script type="application/x-bibtex" id="bib-{{ item_key }}">{{ bibtex_text }}</script>
+  </div>
+</li>
