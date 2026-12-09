@@ -166,6 +166,8 @@ navbar_title: Home
       three: "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
       script: "{{ '/assets/js/sail.js' | relative_url }}?v={{ site.time | date: '%s' }}",
       games: "{{ '/assets/js/sail-games.js' | relative_url }}?v={{ site.time | date: '%s' }}",
+      gltf: "{{ '/assets/js/vendor/GLTFLoader.r128.js' | relative_url }}",
+      cat: "{{ '/assets/models/cat.glb' | relative_url }}",
       stars: { {% for p in site.data.projects %}{% assign key = p.owner | append: "/" | append: p.repo %}{{ p.name | jsonify }}: {{ site.data.github_stars[key].display | default: "" | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %} },
       papers: {{ site.publications | size }},
       {%- comment %} islands for the education and experience entries that carry `island:` in profile.yml {% endcomment %}

@@ -1,6 +1,6 @@
 /* Set Sail: a small sailing game for the foot of the homepage.
    Needs three.js r128 (global THREE), the markup inside #sea, and window.SAIL written by index.html:
-   {stars, papers, pubsUrl, places: [{name, full, kind, logo, text, date}], games: url, hi: {x, wechat, wechatNote}}.
+   {stars, papers, pubsUrl, places: [{name, full, kind, logo, text, date}], games: url, hi: {x, wechat, wechatNote}, gltf: url of the glTF loader, cat: url of the cat model}.
    It is loaded by site.js only when the visitor scrolls near it.
    The goal: light the beacon on every island, in any order; the arrow at the top points to the nearest one still dark.
    Each island also has a small game (sail-games.js, fetched the first time one is opened) that wins a star.
@@ -168,6 +168,8 @@ function sign(g,url,y){const c=document.createElement('canvas');c.width=c.height
 function lump(r,s,sy){const g=new T.SphereGeometry(r,14,10),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+Math.sin(x*4.6/r+s)*Math.cos(z*4.2/r+s*1.7)*.16+Math.sin(y*6.2/r+s)*.08;p.setXYZ(i,x*k,y*k*(sy||1),z*k);}g.computeVertexNormals();return g;}
 const islandTop=(r,d)=>r*.36*Math.sqrt(Math.max(0,1-(d/r)*(d/r)))+.3;
 const bumps=(nx,nz,s)=>Math.sin(nx*3.3+s)*Math.cos(nz*2.9+s*1.7)*.15+Math.sin(nx*7.1+nz*5.3+s*2.3)*.06+Math.sin(nz*11.3-nx*9.1+s)*.025;
+/* the height of an island's ground at a point given in the island's own frame (the same shape islandGeo builds) */
+function ground(d,lx,lz){let x=lx,z=lz,k=1;for(let i=0;i<3;i++){k=1+bumps(x/d.r,z/d.r,d.seed);x=lx/k;z=lz/k;}return Math.sqrt(Math.max(0,d.r*d.r-x*x-z*z))*k*.36+.3;}
 function islandGeo(r,s){const g=new T.SphereGeometry(r,44,22),p=g.attributes.position,col=[];
  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),nx=x/r,nz=z/r;
   const n=bumps(nx,nz,s), k=1+n, yy=y*k*.36+.3;
@@ -220,7 +222,7 @@ const ISLES=[
 (CFG.places||[]).forEach((p,i)=>{const a=i*2.4,xy=POS[p.name]||[Math.sin(a)*400,Math.cos(a)*400];
  ISLES.push({id:'place'+i,build:p.kind==='school'?'school':'work',game:p.kind==='school'?'mines':'pairs',x:xy[0],z:xy[1],r:12.5,name:p.name,full:p.full,sub:p.date||'',text:[p.text,p.date].filter(Boolean).join(' · '),logo:p.logo});});
 const TARGETS=ISLES.slice(1), LIFT=1.5, lbls=$('seaLabels');
-ISLES.forEach((d,i)=>{const g=new T.Group();g.position.set(d.x,LIFT,d.z);add(g,islandGeo(d.r,d.x*.01+i*1.7),mat.land);d.top=BUILD[d.build](g,d.r,d);scene.add(g);d.g=g;d.lit=false;d.won=false;d.pop=0;
+ISLES.forEach((d,i)=>{const g=new T.Group();g.position.set(d.x,LIFT,d.z);d.seed=d.x*.01+i*1.7;add(g,islandGeo(d.r,d.seed),mat.land);d.top=BUILD[d.build](g,d.r,d);scene.add(g);d.g=g;d.lit=false;d.won=false;d.pop=0;
  d.fire=glow(g,0,d.top+2.5,0,34,0xffc76a);
  d.mark=new T.Sprite(new T.SpriteMaterial({map:pillarTex,color:0xfff3d6,transparent:true,opacity:0,depthWrite:false,fog:false}));d.mark.center.set(.5,0);d.mark.position.set(0,d.top,0);d.mark.scale.set(16,170,1);g.add(d.mark);
  d.el=document.createElement('div');d.el.className='sea-lbl';const b=document.createElement('b');b.textContent=d.name;const s=document.createElement('span');s.textContent=d.sub;d.el.append(b,s);lbls.appendChild(d.el);});
@@ -273,6 +275,51 @@ S.night=isDark()?1:0; hour(S.night);
 function resize(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?64:50;cam.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(box); resize();
 
+/* ---------- two cats, a pink Sphynx and a white Devon Rex, turn up on whichever island the boat is near.
+   One rigged model (Quaternius, CC0; see assets/models/README.md) is loaded once, after the sea is up, and made into both:
+   recoloured, ears enlarged, the Sphynx's tail thinned, eyes added. Its own Idle and Walking animations move it. ---------- */
+/* colours are taken from a photograph of the two: the white of muzzle and paws, the Devon's coat, the inside of the ears. Gavin's pink keeps the photograph's hue with more
+   saturation, and the eyes keep theirs but are brightened: at this size the sampled values read as white and as black. */
+const BREEDS=[{col:{Grey:0xdbb1b4,White:0xdedbd6,Pink:0x9a7667},eyes:[0x6f8fb5,0x84917a],up:2.5,w:1.6,out:.35,back:.1,tail:.55,shine:20,size:[.62,.63,.78]},   /* Gavin, the Sphynx: dusty pink, white muzzle and paws, one blue eye and one green, stout, a whip of a tail */
+              {col:{Grey:0xe1d6ce,White:0xe8e1d7,Pink:0xa3877a},eyes:[0x5f8fc4,0x5f8fc4],up:2.9,w:1.7,out:.45,back:0,tail:.75,shine:6,size:[.54,.55,.54]}];        /* the Devon Rex: warm white, blue eyes, slighter, with the bigger ears */
+const cats=[]; let catIsle=null;
+function makeCat(gl,B){const o=gl.scene,g=new T.Group(),H0=.0302,mats=[];g.rotation.order='YXZ';
+ o.traverse(m=>{if(!m.isMesh)return;m.frustumCulled=false;const c=B.col[m.material.name]||B.col.Grey;m.material=new T.MeshPhongMaterial({color:c,emissive:c,emissiveIntensity:0,skinning:true,flatShading:true,shininess:B.shine,specular:0x222222});mats.push(m.material);
+  const p=m.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);               /* the ears: every point above the skull, either side of the middle */
+   if(z>H0&&Math.abs(y)>.0015&&x>.0215&&x<.0275){const k=z-H0;p.setXYZ(i,.0243+(x-.0243)*B.w-k*B.back,Math.sign(y)*(.0036+(Math.abs(y)-.0036)*B.w+k*B.out),H0+k*B.up);}}p.needsUpdate=true;});
+ o.updateMatrixWorld(true);const head=o.getObjectByName('Bone003'),tail=o.getObjectByName('Bone004');
+ if(tail)tail.scale.set(B.tail,1,B.tail);
+ if(head)for(const sd of [-1,1]){add(head,new T.SphereGeometry(.00085,10,8),P(B.eyes[sd<0?0:1],{shininess:80})).position.copy(head.worldToLocal(v3.set(2.875,2.875,sd*.265)));
+  add(head,new T.SphereGeometry(.00048,8,6),mat.ink).position.copy(head.worldToLocal(v3.set(2.925,2.87,sd*.305)));}
+ o.rotation.y=-Math.PI/2;o.scale.set(B.size[0],B.size[1],B.size[2]);g.add(o);                                         /* the model looks along +x and is 5.7 long; here it looks along +z and is about 3 (length, height, girth) */
+ const sh=add(g,new T.CircleGeometry(1.25,16),new T.MeshBasicMaterial({color:0x0a1410,transparent:true,opacity:.2,depthWrite:false}),0,.06,.1);sh.rotation.x=-Math.PI/2;sh.scale.y=1.6;
+ const mixer=new T.AnimationMixer(o),act={};gl.animations.forEach(a=>{act[/walk/i.test(a.name)?'walk':'idle']=mixer.clipAction(a);});
+ if(!act.walk||!act.idle)return null;act.idle.play();act.walk.play();act.walk.setEffectiveWeight(0);
+ g.visible=false;return {g,mixer,act,mats,x:0,z:0,h:0,tx:0,tz:0,wait:0,run:0,go:0,hop:0,k:0};}
+function loadCats(){if(!CFG.cat||!CFG.gltf)return;const sc=document.createElement('script');sc.src=CFG.gltf;
+ sc.onload=()=>{fetch(CFG.cat).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(buf=>{BREEDS.forEach((B,i)=>new T.GLTFLoader().parse(buf.slice(0),'',gl=>{const c=makeCat(gl,B);if(c)cats[i]=c;},()=>{}));}).catch(()=>{});};
+ document.head.appendChild(sc);}
+function placeCats(d){catIsle=d;const a0=Math.random()*6.283;cats.forEach((c,i)=>{d.g.add(c.g);const a=a0+i*.7,q=d.r*(.56+.08*i);c.x=c.tx=Math.cos(a)*q;c.z=c.tz=Math.sin(a)*q;c.h=a;c.wait=.6+i*.7;c.run=0;});}
+function moveCats(dt,t){if(!cats[0]||!cats[1])return;let near=S.docked,best=1e9;
+ if(!near)for(const d of ISLES){const q=Math.hypot(S.x-d.x,S.z-d.z)-d.r;if(q<85&&q<best){best=q;near=d;}}
+ if(near&&near!==catIsle&&cats[0].k<.03)placeCats(near);                          /* they leave one island before they turn up on the next */
+ const show=near&&near===catIsle?1:0,d=catIsle;
+ cats.forEach((c,i)=>{c.k=ease(c.k,show,show?3:6,dt);c.g.visible=c.k>.02;if(!c.g.visible)return;const o=cats[1-i];
+  if(c.wait>0){c.wait-=dt;c.h+=wrap(Math.atan2(S.x-d.x-c.x,S.z-d.z-c.z)-c.h)*Math.min(1,dt*2.5);          /* standing: it turns to watch the boat */
+   if(c.wait<=0){const mine=Math.atan2(c.z,c.x);
+    if(Math.random()<.3&&Math.abs(wrap(Math.atan2(o.z,o.x)-mine))<1.3){c.tx=o.x+(Math.random()-.5)*3;c.tz=o.z+(Math.random()-.5)*3;c.run=1;}   /* now and then it dashes at the other one */
+    else{const a=mine+(Math.random()<.5?-1:1)*(.4+Math.random()*.8),q=d.r*(.53+Math.random()*.17);c.tx=Math.cos(a)*q;c.tz=Math.sin(a)*q;c.run=Math.random()<.3?1:0;}}}
+  else{const dx=c.tx-c.x,dz=c.tz-c.z,far=Math.hypot(dx,dz);
+   if(far<.3)c.wait=c.run?.6+Math.random():1.2+Math.random()*3;
+   else{const st=Math.min(far,(c.run?5.5:2.1)*dt);c.h+=wrap(Math.atan2(dx,dz)-c.h)*Math.min(1,dt*7);c.x+=dx/far*st;c.z+=dz/far*st;
+    const q=Math.hypot(c.x,c.z),lim=Math.max(d.r*.5,Math.min(d.r*.72,q));c.x*=lim/q;c.z*=lim/q;}}                 /* kept on the ring of open ground around the buildings */
+  const moving=c.wait<=0,fx=Math.sin(c.h),fz=Math.cos(c.h);c.go=ease(c.go,moving?1:0,7,dt);c.hop=Math.max(0,c.hop-dt);
+  c.mats.forEach(m=>{m.emissiveIntensity=.24*S.night;});                             /* a little of their own light at night, or they vanish */
+  c.act.walk.setEffectiveWeight(c.go);c.act.idle.setEffectiveWeight(1-c.go);c.act.walk.timeScale=c.run?3.3:1.7;c.mixer.update(dt);
+  c.g.position.set(c.x,ground(d,c.x,c.z)-.04+(c.hop>0?Math.abs(Math.sin(c.hop*9.42))*1.2:0),c.z);
+  c.g.rotation.set(Math.atan2(ground(d,c.x-fx*.7,c.z-fz*.7)-ground(d,c.x+fx*.7,c.z+fz*.7),1.4),c.h,Math.atan2(ground(d,c.x+fz*.35,c.z-fx*.35)-ground(d,c.x-fz*.35,c.z+fx*.35),.7));   /* square to the slope */
+  c.g.scale.setScalar(c.k*(1+.3*Math.sin(Math.min(1,c.k)*3.1416)));});}
+
 /* ---------- cards, beacons, and the small game on each island ---------- */
 function showCard(title,text,btns,note){card.textContent='';if(!title){card.hidden=true;return;}
  const tx=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=title;s.textContent=text;tx.append(b,s);card.appendChild(tx);
@@ -284,7 +331,7 @@ function islandCard(d){const btns=[];
  if(d.href){const a=chip('a',d.go+' →');a.href=d.href;if(/^https?:/.test(d.href)){a.target='_blank';a.rel='noopener';}else a.addEventListener('click',stop);btns.push(a);}
  showCard(d.full||d.name,d.text,btns);}
 function stats(){stat.textContent=`${S.stage}/${TARGETS.length} beacons · ★ ${S.got} · ${clock(S.time)}`;}
-function lightUp(d){d.lit=true;d.pop=1;d.el.classList.add('seen');S.stage++;S.hold=0;islandCard(d);stats();
+function lightUp(d){d.lit=true;d.pop=1;d.el.classList.add('seen');S.stage++;S.hold=0;islandCard(d);stats();cats.forEach((c,i)=>{c.hop=1+i*.15;});
  if(S.stage===TARGETS.length){S.done=true;S.doneAt=S.t;let best=0;try{best=+localStorage.getItem('yt-sail-best')||0;if(!best||S.time<best){best=S.time;localStorage.setItem('yt-sail-best',String(S.time));}}catch(e){}S.best=best;}}
 function finale(){S.final=true;const hi=CFG.hi||{},btns=[];                       /* the closing card: a thank-you, and ways to say hello */
  if(hi.x){const a=chip('a','X');a.href=hi.x;a.target='_blank';a.rel='noopener';btns.push(a);}
@@ -297,7 +344,7 @@ let gamesReady=null;
 function loadGames(){if(window.SailGames)return Promise.resolve();
  if(!gamesReady)gamesReady=new Promise((ok,no)=>{const s=document.createElement('script');s.src=CFG.games||'/assets/js/sail-games.js';s.onload=ok;s.onerror=()=>{gamesReady=null;no();};document.head.appendChild(s);});return gamesReady;}
 function play(d){if(S.docked||!d.game)return;loadGames().then(()=>{S.docked=d;S.steer=S.gas=0;keys.l=keys.r=keys.u=0;showCard(null);hint.hidden=true;box.classList.add('docked');
- window.SailGames.open(d.game,{name:d.full||d.name,text:d.text},panel,()=>{if(!d.won){d.won=true;S.got++;d.el.classList.add('won');stats();}},endPlay);}).catch(()=>{});}
+ window.SailGames.open(d.game,{name:d.full||d.name,text:d.text},panel,()=>{if(!d.won){d.won=true;S.got++;d.el.classList.add('won');stats();}cats.forEach((c,i)=>{c.hop=1+i*.15;});},endPlay);}).catch(()=>{});}
 function endPlay(){const d=S.docked;S.docked=null;if(window.SailGames)window.SailGames.close();panel.hidden=true;panel.textContent='';box.classList.remove('docked');if(d&&S.active&&!S.done)islandCard(d);canvas.focus({preventScroll:true});}
 
 function update(dt){S.t+=dt;const t=S.t, wind=WIND+Math.sin(t*.045)*.22;          /* the direction the true wind blows from; it backs and veers a little */
@@ -354,6 +401,7 @@ function update(dt){S.t+=dt;const t=S.t, wind=WIND+Math.sin(t*.045)*.22;        
  for(const w of wake){if(w.life<=0)continue;w.life-=dt*w.rate;if(w.life<=0){w.m.visible=false;continue;}const p=w.m.position;p.x+=w.vx*dt;p.z+=w.vz*dt;const y0=wave(p.x,p.z,t);p.y=y0+.3;
   nrm.set(y0-wave(p.x+2,p.z,t),2,y0-wave(p.x,p.z+2,t)).normalize();w.m.quaternion.setFromUnitVectors(UP,nrm).multiply(w.spin);
   w.m.scale.setScalar(w.s0+(1-w.life)*(w.s1-w.s0));w.m.material.opacity=Math.min(1,w.life*1.8)*w.op*(1-.35*S.night);}
+ moveCats(dt,t);
  /* camera: chase from a little to windward when sailing, circle the island while its game is open, slow orbit of the home port when idle */
  const k=1-Math.exp(-dt*2.4); S.camSide=ease(S.camSide,S.side*5,.8,dt);
  if(S.docked){const d=S.docked,o=t*.1;v3.set(d.x+Math.cos(o)*d.r*3.3,d.top*.5+13,d.z+Math.sin(o)*d.r*3.3);cam.position.lerp(v3,k*.5);v3.set(d.x,d.top*.45+LIFT,d.z);look.lerp(v3,k);}
@@ -398,4 +446,5 @@ const hold=(el,side)=>{const off=()=>{if(side==='u')keys.u=0;else keys.l=keys.r=
  el.addEventListener('pointerdown',e=>{if(!S.active||S.docked)return;e.preventDefault();const k=side||((e.clientX-box.getBoundingClientRect().left)<box.clientWidth/2?'l':'r');if(k!=='u')keys.l=keys.r=0;keys[k]=1;setKeys();});
  el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);};
 hold($('seaL'),'l'); hold($('seaR'),'r'); hold($('seaGas'),'u'); hold(canvas,null);
+loadCats();
 })();
