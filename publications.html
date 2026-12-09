@@ -18,7 +18,7 @@ navbar_title: Publications
 <main class="page">
   <header class="phd" id="top">
     <h1>Publications</h1>
-    <p>{{ site.publications | size }} papers, newest first · * equal contribution · # corresponding author{% if P.gscholar %} · <a href="https://scholar.google.com/citations?user={{ P.gscholar }}&hl=en" target="_blank" rel="noopener">Google Scholar</a>{% endif %}</p>
+    <p>Publications, newest first · * equal contribution · # corresponding author{% if P.gscholar %} · <a href="https://scholar.google.com/citations?user={{ P.gscholar }}&hl=en" target="_blank" rel="noopener">Google Scholar</a>{% endif %}</p>
   </header>
 
   {% for year in pubs_by_year %}
