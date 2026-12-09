@@ -174,6 +174,8 @@ navbar_title: Home
         {%- for item in P.experience -%}{%- if item.island -%}{{ sep }}{"name": {{ item.island | jsonify }}, "full": {{ item.name | strip_html | jsonify }}, "kind": "work", "logo": {{ item.logo | relative_url | jsonify }}, "text": {{ item.position | strip_html | strip | jsonify }}, "date": {{ item.date | jsonify }}}{%- assign sep = ", " -%}{%- endif -%}{%- endfor -%}
         {%- for item in P.education -%}{%- if item.island -%}{{ sep }}{"name": {{ item.island | jsonify }}, "full": {{ item.name | strip_html | jsonify }}, "kind": "school", "logo": {{ item.logo | relative_url | jsonify }}, "text": {{ item.position | strip_html | strip | jsonify }}, "date": {{ item.date | jsonify }}}{%- assign sep = ", " -%}{%- endif -%}{%- endfor -%}
       ],
+      {%- comment %} ways to say hello, offered on the closing card {% endcomment %}
+      hi: { x: {% if P.twitter %}"https://x.com/{{ P.twitter }}"{% else %}null{% endif %}, wechat: {% if P.wechat_qrcode %}{{ P.wechat_qrcode | relative_url | jsonify }}{% else %}null{% endif %}, wechatNote: {% if P.wechat_prompt %}"wechat-note"{% else %}null{% endif %} },
       pubsUrl: {{ pubs_url | jsonify }}
     };
   </script>

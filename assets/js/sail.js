@@ -1,6 +1,6 @@
 /* Set Sail: a small sailing game for the foot of the homepage.
    Needs three.js r128 (global THREE), the markup inside #sea, and window.SAIL written by index.html:
-   {stars, papers, pubsUrl, places: [{name, full, kind, logo, text, date}], games: url}.
+   {stars, papers, pubsUrl, places: [{name, full, kind, logo, text, date}], games: url, hi: {x, wechat, wechatNote}}.
    It is loaded by site.js only when the visitor scrolls near it.
    The goal: light the beacon on every island, in any order; the arrow at the top points to the nearest one still dark.
    Each island also has a small game (sail-games.js, fetched the first time one is opened) that wins a star.
@@ -214,7 +214,7 @@ const ISLES=[
  {id:'reef',build:'reef',game:'signal',x:170,z:-90,r:15,pad:11,name:'Reef',sub:'★ '+(stars.Reef||'7.6k'),text:'Infrastructure for continually self-improving agents',href:'https://github.com/Human-Agent-Society/reef',go:'GitHub'},
  {id:'coral',build:'coral',game:'grow',x:-165,z:-120,r:15,name:'CORAL',sub:'★ '+(stars.CORAL||'1.2k'),text:'Autonomous multi-agent evolution for open-ended discovery',href:'https://github.com/Human-Agent-Society/CORAL',go:'GitHub'},
  {id:'coauto',build:'coauto',game:'order',x:-110,z:180,r:14,name:'CoAutoResearch',sub:'★ '+(stars.CoAutoResearch||'119'),text:'Autonomous research experiments with human oversight',href:'https://github.com/YihongT/CoAutoResearch',go:'GitHub'},
- {id:'light',build:'light',game:'fog',x:150,z:165,r:13,name:'The Lighthouse',sub:(CFG.papers||38)+' papers',text:'Everything I have published, newest first',href:CFG.pubsUrl||'/publications',go:'Read'}
+ {id:'light',build:'light',game:'fog',x:150,z:165,r:13,name:'The Lighthouse',sub:(CFG.papers||38)+' papers',text:'Publications, newest first',href:CFG.pubsUrl||'/publications',go:'Read'}
 ];
 (CFG.places||[]).forEach((p,i)=>{const a=i*2.4,xy=POS[p.name]||[Math.sin(a)*400,Math.cos(a)*400];
  ISLES.push({id:'place'+i,build:p.kind==='school'?'school':'work',game:p.kind==='school'?'mines':'pairs',x:xy[0],z:xy[1],r:12.5,name:p.name,full:p.full,sub:p.date||'',text:[p.text,p.date].filter(Boolean).join(' · '),logo:p.logo});});
@@ -273,8 +273,9 @@ function resize(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;re
 new ResizeObserver(resize).observe(box); resize();
 
 /* ---------- cards, beacons, and the small game on each island ---------- */
-function showCard(title,text,btns){card.textContent='';if(!title){card.hidden=true;return;}
+function showCard(title,text,btns,note){card.textContent='';if(!title){card.hidden=true;return;}
  const tx=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=title;s.textContent=text;tx.append(b,s);card.appendChild(tx);
+ if(note){const n=document.createElement('small');n.textContent=note;tx.appendChild(n);}
  if(btns&&btns.length){const acts=document.createElement('div');acts.className='acts';acts.append(...btns);card.appendChild(acts);}card.hidden=false;}
 const chip=(tag,text)=>{const e=document.createElement(tag);e.className='chip';e.textContent=text;if(tag==='button')e.type='button';return e;};
 function islandCard(d){const btns=[];
@@ -284,8 +285,11 @@ function islandCard(d){const btns=[];
 function stats(){stat.textContent=`${S.stage}/${TARGETS.length} beacons · ★ ${S.got} · ${clock(S.time)}`;}
 function lightUp(d){d.lit=true;d.pop=1;d.el.classList.add('seen');S.stage++;S.hold=0;islandCard(d);stats();
  if(S.stage===TARGETS.length){S.done=true;S.doneAt=S.t;let best=0;try{best=+localStorage.getItem('yt-sail-best')||0;if(!best||S.time<best){best=S.time;localStorage.setItem('yt-sail-best',String(S.time));}}catch(e){}S.best=best;}}
-function finale(){S.final=true;const b=chip('button','Sail again');b.addEventListener('click',()=>{reset();start();});
- showCard('That is my whole ocean',`Thanks for sailing by · ${clock(S.time)} at sea${S.best&&S.best<S.time?' · best '+clock(S.best):''} · ★ ${S.got}/${TARGETS.length}`,[b]);}
+function finale(){S.final=true;const hi=CFG.hi||{},btns=[];                       /* the closing card: a thank-you, and ways to say hello */
+ if(hi.x){const a=chip('a','X');a.href=hi.x;a.target='_blank';a.rel='noopener';btns.push(a);}
+ if(hi.wechat){const w=chip('button','WeChat');w.dataset.qr=hi.wechat;w.dataset.qrName='WeChat';if(hi.wechatNote)w.dataset.qrNote=hi.wechatNote;btns.push(w);}   /* the page's own script opens the QR code */
+ const b=chip('button','Sail again');b.addEventListener('click',()=>{reset();start();});btns.push(b);
+ showCard('That is my whole ocean','Thanks for sailing by, wanna say hi?',btns,`${clock(S.time)} at sea${S.best&&S.best<S.time?' · best '+clock(S.best):''} · ★ ${S.got}/${TARGETS.length}`);}
 function reset(){Object.assign(S,{x:0,z:-40,h:1.86,v:0,steer:0,gas:0,near:null,tgt:null,docked:null,got:0,irons:0,stage:0,time:0,hold:0,done:false,final:false});
  ISLES.forEach(d=>{d.lit=false;d.won=false;d.pop=0;d.el.classList.remove('seen','won');});panel.hidden=true;showCard(null);}
 let gamesReady=null;
@@ -383,11 +387,11 @@ function stop(){if(S.docked)endPlay();S.active=false;S.steer=S.gas=0;keys.l=keys
 $('seaGo').addEventListener('click',start); $('seaExit').addEventListener('click',stop);
 const setKeys=()=>{S.steer=(keys.r?1:0)-(keys.l?1:0);S.gas=keys.u?1:0;};
 const KEY={arrowleft:'l',a:'l',arrowright:'r',d:'r',arrowup:'u',w:'u'};
-addEventListener('keydown',e=>{if(!S.active)return;const k=e.key.toLowerCase();
+addEventListener('keydown',e=>{if(!S.active||document.querySelector('.sheet'))return;const k=e.key.toLowerCase();   /* keys belong to an open overlay first */
  if(k==='escape'){if(S.docked)endPlay();else stop();return;}
  if(S.docked||e.target.closest&&e.target.closest('.sea-game'))return;
  if(k==='enter'&&S.near&&S.near.lit&&S.near.game&&!e.target.closest('a,button')){e.preventDefault();play(S.near);return;}
- if(KEY[k]){keys[KEY[k]]=1;e.preventDefault();setKeys();}});
+ if(KEY[k]){keys[KEY[k]]=1;e.preventDefault();setKeys();}},true);
 addEventListener('keyup',e=>{const k=KEY[e.key.toLowerCase()];if(k){keys[k]=0;setKeys();}});
 const hold=(el,side)=>{const off=()=>{if(side==='u')keys.u=0;else keys.l=keys.r=0;setKeys();};
  el.addEventListener('pointerdown',e=>{if(!S.active||S.docked)return;e.preventDefault();const k=side||((e.clientX-box.getBoundingClientRect().left)<box.clientWidth/2?'l':'r');if(k!=='u')keys.l=keys.r=0;keys[k]=1;setKeys();});
