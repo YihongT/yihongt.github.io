@@ -24,7 +24,14 @@ navbar_title: Home
 
 <main class="page">
   <header class="hd" id="top">
-    {% if P.portrait_url %}<span class="ph"><img class="me" src="{{ P.portrait_url | relative_url }}" alt="Portrait of {{ P.primary_name }}"></span>{% endif %}
+    {% if P.portrait_url %}<span class="ph">
+      {%- if P.portrait_urls and P.portrait_urls.size > 1 -%}
+      {%- comment %} one of the portraits, picked at random before the image is requested {% endcomment -%}
+      <img class="me" id="portrait" alt="Portrait of {{ P.primary_name }}"><script>(function(){var p=[{% for u in P.portrait_urls %}"{{ u | relative_url }}"{% unless forloop.last %},{% endunless %}{% endfor %}];document.getElementById('portrait').src=p[Math.floor(Math.random()*p.length)];})();</script><noscript><img class="me" src="{{ P.portrait_url | relative_url }}" alt="Portrait of {{ P.primary_name }}"></noscript>
+      {%- else -%}
+      <img class="me" src="{{ P.portrait_url | relative_url }}" alt="Portrait of {{ P.primary_name }}">
+      {%- endif -%}
+    </span>{% endif %}
     <div class="who">
       <h1>{{ P.primary_name }}</h1>
       <p class="pos">
@@ -148,16 +155,30 @@ navbar_title: Home
       <div class="sea-card" id="seaCard" hidden></div>
       <div class="sea-hint" id="seaHint" hidden></div>
       <button class="sea-btn l" id="seaL" type="button" aria-label="Steer left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="sea-btn g" id="seaGas" type="button" aria-label="Engine: hold to motor ahead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
       <button class="sea-btn r" id="seaR" type="button" aria-label="Steer right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      <div class="sea-start" id="seaStart"><p class="t">Light the four beacons</p><p class="s">Follow the arrow at the top to each island; its beacon lights when you come alongside.<br>Steer with ← → or A D, or press the left or right side of the sea.</p><button class="chip" id="seaGo" type="button">Start sailing</button></div>
+      <div class="sea-game" id="seaGame" hidden></div>
+      <div class="sea-start" id="seaStart"><p class="t">Light the beacons</p><p class="s">Sail to each island to light its beacon; every island has a small game that wins a star.<br>Steer with ← → or A D, hold ↑ or W for the engine. On a phone, use the buttons.</p><button class="chip" id="seaGo" type="button">Start sailing</button></div>
     </div>
   </section>
   <script>
     window.SAIL = {
       three: "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
       script: "{{ '/assets/js/sail.js' | relative_url }}?v={{ site.time | date: '%s' }}",
+      games: "{{ '/assets/js/sail-games.js' | relative_url }}?v={{ site.time | date: '%s' }}",
       stars: { {% for p in site.data.projects %}{% assign key = p.owner | append: "/" | append: p.repo %}{{ p.name | jsonify }}: {{ site.data.github_stars[key].display | default: "" | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %} },
       papers: {{ site.publications | size }},
+      {%- comment %} islands for the education and experience entries that carry `island:` in profile.yml {% endcomment %}
+      places: [
+        {%- assign sep = "" -%}
+        {%- for item in P.experience -%}{%- if item.island -%}{{ sep }}{"name": {{ item.island | jsonify }}, "full": {{ item.name | strip_html | jsonify }}, "kind": "work", "logo": {{ item.logo | relative_url | jsonify }}, "text": {{ item.position | strip_html | strip | jsonify }}, "date": {{ item.date | jsonify }}}{%- assign sep = ", " -%}{%- endif -%}{%- endfor -%}
+        {%- for item in P.education -%}{%- if item.island -%}{{ sep }}{"name": {{ item.island | jsonify }}, "full": {{ item.name | strip_html | jsonify }}, "kind": "school", "logo": {{ item.logo | relative_url | jsonify }}, "text": {{ item.position | strip_html | strip | jsonify }}, "date": {{ item.date | jsonify }}}{%- assign sep = ", " -%}{%- endif -%}{%- endfor -%}
+      ],
+      {%- comment %} the lighthouse quiz: selected papers and where they appeared {% endcomment %}
+      quiz: [
+        {%- assign sep = "" -%}
+        {%- for item in pubs -%}{%- if item.pub and item.pub != "" -%}{{ sep }}{"t": {{ item.title | jsonify }}, "v": {{ item.pub | strip_html | jsonify }}}{%- assign sep = ", " -%}{%- endif -%}{%- endfor -%}
+      ],
       pubsUrl: {{ pubs_url | jsonify }}
     };
   </script>

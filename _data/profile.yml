@@ -55,7 +55,7 @@ short_bio: >-
     advised by Prof.
     <a href="https://lijunsun.github.io/" target="_blank">Lijun Sun</a>
     and Prof.
-    <a href="https://mila.quebec/en/directory/bang-liu" target="_blank">Bang Liu</a>
+    <a href="https://www-labs.iro.umontreal.ca/~liubang/" target="_blank">Bang Liu</a>
     (Mila & Université de Montréal),
     and a Visiting Researcher at
     <a href="https://www.servicenow.com/research/" target="_blank">ServiceNow AI Research</a>, 
@@ -80,6 +80,10 @@ short_bio: >-
 
 # Before contacting me, kindly review <a href="#" data-toggle="modal" data-target="#modal-info">this</a>.
 portrait_url: /assets/images/photos/tyh_new_720.jpg   # 720px copy of tyh_new.jpg
+# The homepage shows one of these, picked at random on each visit (square, 720px). With one entry or none, portrait_url is used.
+portrait_urls:
+  - /assets/images/photos/tyh_new_720.jpg
+  - /assets/images/photos/tyh_bridge_720.jpg
 portrait_height: 240px
 # portrait_caption: >-
 #   Taken at the HKU High Table Dinner
@@ -101,20 +105,25 @@ portrait_height: 240px
 # <a href="" target="_blank"></a>
 
 
+# `island: Name` on an education or experience entry makes it an island in the sailing game at the foot of the homepage.
 education:
 - name: Mila – Quebec AI Institute
+  island: Mila
   logo: /assets/images/logos/mila.png
   position: Ph.D. in Self-Evolving Agents & Post-Training
   date: May 2026 – Present
 - name: McGill University
+  island: McGill
   logo: /assets/images/logos/mcgill.png
   position: Ph.D. in Generative & Agentic AI
   date: Jan 2025 – Present
 - name: The University of Hong Kong #Massachusetts Institute of Technology
+  island: HKU
   logo: /assets/images/logos/hku.png
   position: M.Phil. in Urban Computing
   date: Sep 2022 – Jul 2024
 - name: Beijing University of Posts and Telecommunications
+  island: BUPT
   logo: /assets/images/logos/bupt.png
   position: B.Eng. in Computer Science and Technology
   date: Sep 2018 – Jul 2022
@@ -122,6 +131,7 @@ education:
 
 experience:
 - name: ServiceNow AI Research
+  island: ServiceNow
   logo: /assets/images/logos/snow.png
   position: Visiting Researcher, <a href="https://www.servicenow.com/research/" target="_blank">Frontier AI Research</a>
   date: Jan 2026 – Present
@@ -132,6 +142,7 @@ experience:
   date: 2025, 2026
 
 - name: Massachusetts Institute of Technology
+  island: MIT
   logo: /assets/images/logos/mit.png
   position: Summer Research Intern, <a href="https://mobility.mit.edu/" target="_blank">JTL Transit Lab</a>
   date: Apr 2024 – Oct 2024
@@ -143,11 +154,13 @@ experience:
   date: Jul 2024 – Sep 2024
 
 - name: TuTu. AI, Startup
+  island: TuTu
   logo: /assets/images/logos/tutu.png
   position: Co-founder & Research Scientist & CIO
   date: May 2023 – Feb 2024
 
 - name: The Hong Kong Polytechnic University
+  island: PolyU
   logo: /assets/images/logos/polyu.png
   logo_plate: true
   position: Research Assistant,  <a href="http://polyu-mobility-ai-lab.com/" target="_blank">Mobility AI Lab</a>

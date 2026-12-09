@@ -1,17 +1,19 @@
 /* Set Sail: a small sailing game for the foot of the homepage.
-   Needs three.js r128 (global THREE), the markup inside #sea, and window.SAIL = {stars, papers, pubsUrl} written by index.html.
-   It is loaded by site.js only when the visitor scrolls near it. Islands stand for parts of Yihong's work.
-   The goal: light the four beacons in order, following the arrow at the top of the sea.
+   Needs three.js r128 (global THREE), the markup inside #sea, and window.SAIL written by index.html:
+   {stars, papers, pubsUrl, places: [{name, full, kind, logo, text, date}], quiz: [{t, v}], games: url}.
+   It is loaded by site.js only when the visitor scrolls near it.
+   The goal: light the beacon on every island, in any order; the arrow at the top points to the nearest one still dark.
+   Each island also has a small game (sail-games.js, fetched the first time one is opened) that wins a star.
    The sea is a sum of trochoidal (Gerstner) waves that travel downwind at deep-water speeds; foam appears where the surface folds.
-   The sails trim to the apparent wind: sheeted in close-hauled, eased on a reach, goose-winged on a run, and they swing across on a tack or gybe.
+   The sails trim to the apparent wind: sheeted in close-hauled, eased on a reach, goose-winged on a run. There is also an engine.
    The page theme decides the hour: light theme is late afternoon on a calm sea, dark theme is a moonlit night with a heavier swell. */
 (function(){
 const box=document.getElementById('sea'); if(!box) return;
-const sec=box.closest('section'), T=window.THREE, canvas=box.querySelector('canvas');
+const sec=box.closest('section'), T=window.THREE, canvas=box.querySelector('canvas'), CFG=window.SAIL||{};
 const $=id=>document.getElementById(id), root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, coarse=matchMedia('(pointer: coarse)').matches;
 let renderer; try{ if(!T) throw 0; renderer=new T.WebGLRenderer({canvas,antialias:!coarse,powerPreference:'high-performance'}); }catch(e){ sec.hidden=true; return; }
-renderer.setPixelRatio(Math.min(coarse?1.5:2,window.devicePixelRatio||1));
+let PR=Math.min(coarse?1.5:1.75,window.devicePixelRatio||1); renderer.setPixelRatio(PR);      /* lowered on the fly if frames run slow */
 
 const scene=new T.Scene(), cam=new T.PerspectiveCamera(50,2,.5,3000);
 const hemi=new T.HemisphereLight(0xffffff,0xffffff,.55), sunL=new T.DirectionalLight(0xffffff,.95); scene.add(hemi,sunL);
@@ -26,18 +28,20 @@ const WIND=3.45, G=9.8, CH=1.2;
 const WAVES=[[95,1.55,-.18],[61,.98,.34],[39,.56,-.52],[26,.36,.12],[17.5,.23,.71],[12,.145,-.33],[8,.09,.48],[5.5,.055,-.82]].map(([L,A,off],i)=>{
  const k=2*Math.PI/L,a=WIND+Math.PI+off;return {L,A,k,dx:Math.sin(a),dz:Math.cos(a),w:Math.sqrt(G*k)*.9,ph:i*1.7};});
 const WB=WAVES.filter(w=>w.L>=12);                                     /* the boat only feels the longer waves */
-const S={x:0,z:-40,h:1.86,v:0,steer:0,t:0,active:false,near:null,got:0,irons:0,wi:0,wn:0,wt:0,night:0,sea:.42,stage:0,time:0,hold:0,done:false,pitch:0,roll:0,
- side:1,boom:.8,boomV:0,jib:.7,jibV:0,cam:-1,jcam:-1,flut:0,camSide:0};
+const S={x:0,z:-40,h:1.86,v:0,steer:0,gas:0,t:0,active:false,near:null,tgt:null,docked:null,got:0,irons:0,wi:0,wn:0,wt:0,night:0,sea:.42,stage:0,time:0,hold:0,done:false,doneAt:0,final:false,pitch:0,roll:0,
+ side:1,boom:.8,jib:.7,cam:-1,jcam:-1,flut:0,camSide:0};
 /* height of the water at a world point: undo the sideways shift first, then read the height */
 function wave(x,z,t){let px=x,pz=z;
  for(let it=0;it<2;it++){let ox=0,oz=0;for(let i=0;i<WB.length;i++){const w=WB[i],c=Math.cos((w.dx*px+w.dz*pz)*w.k-t*w.w+w.ph)*w.A*CH*S.sea;ox+=w.dx*c;oz+=w.dz*c;}px=x-ox;pz=z-oz;}
  let h=0;for(let i=0;i<WB.length;i++){const w=WB[i];h+=w.A*Math.sin((w.dx*px+w.dz*pz)*w.k-t*w.w+w.ph);}return h*S.sea;}
 const g5=n=>n.toFixed(5);
 const TH=w=>`float th=dot(vec2(${g5(w.dx)},${g5(w.dz)}),p)*${g5(w.k)}-uTime*${g5(w.w)}+${g5(w.ph)};`;
-const WV=WAVES.map(w=>`{${TH(w)}float f=${g5(w.A)}*(1.0-smoothstep(${g5(w.L*3)},${g5(w.L*7)},dist));d+=f*vec3(${g5(CH*w.dx)}*cos(th),sin(th),${g5(CH*w.dz)}*cos(th));}`).join('\n');
+/* a wave is only drawn into the mesh where the mesh is fine enough to carry it smoothly (about six points per wavelength); further out it lives on in the shading */
+const F0=coarse?1.3:1.8, F1=coarse?2.8:3.8;
+const WV=WAVES.map(w=>`{${TH(w)}float f=${g5(w.A)}*(1.0-smoothstep(${g5(w.L*F0)},${g5(w.L*F1)},dist));d+=f*vec3(${g5(CH*w.dx)}*cos(th),sin(th),${g5(CH*w.dz)}*cos(th));}`).join('\n');
 const WF=WAVES.map(w=>`{${TH(w)}float f=1.0-smoothstep(${g5(w.L*22)},${g5(w.L*80)},dist);float s=sin(th),c=cos(th),ka=${g5(w.k*w.A)}*f;h+=${g5(w.A)}*s;sl+=ka*c*vec2(${g5(w.dx)},${g5(w.dz)});float q=${g5(CH)}*ka*s;sy+=q;jx+=q*${g5(w.dx*w.dx)};jz+=q*${g5(w.dz*w.dz)};jc+=q*${g5(w.dx*w.dz)};}`).join('\n');
 
-/* a tileable texture baked once: RG = slope of fine ripples, B = their height, A = a lacy foam pattern */
+/* a tileable texture baked once: RG = slope of fine ripples, B = their height (also the cloud cover), A = a lacy foam pattern */
 const noiseTex=(function(){const N=256,d=new Uint8Array(N*N*4);let s=20261;const r=()=>{s=(s*16807)%2147483647;return s/2147483647;};
  const lat=P=>{const g=new Float32Array(P*P);for(let i=0;i<g.length;i++)g[i]=r();return(x,y)=>{const fx=x/N*P,fy=y/N*P,ix=Math.floor(fx),iy=Math.floor(fy),tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),x0=ix%P,x1=(ix+1)%P,y0=(iy%P)*P,y1=((iy+1)%P)*P;
   const a=g[y0+x0],b=g[y0+x1],c=g[y1+x0],e=g[y1+x1];return a+(b-a)*sx+(c-a)*sy+(a-b-c+e)*sx*sy;};};
@@ -50,11 +54,8 @@ const noiseTex=(function(){const N=256,d=new Uint8Array(N*N*4);let s=20261;const
  tx.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());tx.needsUpdate=true;return tx;})();
 const U={uTime:{value:0},uSun:{value:DAY.dir.clone()},uNight:{value:0},uSea:{value:.42},uNoise:{value:noiseTex}};
 const SKY=`
-#define OCT ${coarse?4:5}
-uniform vec3 uSun; uniform float uNight; uniform float uTime; uniform float uSea;
+uniform vec3 uSun; uniform float uNight; uniform float uTime; uniform float uSea; uniform sampler2D uNoise;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y);}
-float fbm(vec2 p){float a=0.5,s=0.0;for(int i=0;i<OCT;i++){s+=a*vnoise(p);p=p*2.03+vec2(17.3,31.7);a*=0.5;}return s;}
 vec3 skyCol(vec3 d){
   float h=clamp(d.y,0.0,1.0), sd=max(dot(d,uSun),0.0);
   vec3 day=mix(vec3(1.0,0.86,0.72),vec3(0.30,0.52,0.86),pow(h,0.55));
@@ -90,10 +91,10 @@ void main(){
     au*=0.6+0.4*sin(a*58.0+d.y*9.0+uTime*0.35);
     c+=mix(vec3(0.10,0.85,0.55),vec3(0.45,0.30,0.9),smoothstep(0.22,0.58,d.y))*au*0.15*uNight;
   }
-  if(d.y>-0.02){                                                                      /* clouds: thin edges catch the light, thick cores stay dark */
+  if(d.y>-0.02){                                                                      /* clouds, read from the baked texture at three scales: thin edges catch the light, thick cores stay dark */
     vec2 uv=d.xz/(d.y+0.18)*1.1+vec2(uTime*0.006,uTime*0.003);
-    float dens=fbm(uv*1.3)+0.35*fbm(uv*3.1+7.0)-0.2, cov=mix(0.52,0.43,uNight);
-    float cl=smoothstep(cov,cov+0.28,dens)*(1.0-0.8*pow(sd,40.0)), thick=smoothstep(cov,cov+0.55,dens), glow=pow(sd,mix(5.0,6.0,uNight));
+    float dens=texture2D(uNoise,uv*0.29).b*0.66+texture2D(uNoise,vec2(uv.y,-uv.x)*0.17+0.31).b*0.66+texture2D(uNoise,uv*0.83+0.6).b*0.3-0.38, cov=mix(0.50,0.42,uNight);
+    float cl=smoothstep(cov,cov+0.2,dens)*(1.0-0.8*pow(sd,40.0)), thick=smoothstep(cov,cov+0.36,dens), glow=pow(sd,mix(5.0,6.0,uNight));
     vec3 dayC=mix(vec3(1.0,0.82,0.66),vec3(0.52,0.46,0.55),thick)+vec3(1.0,0.6,0.3)*glow*(1.0-thick)*0.8;
     vec3 nightC=mix(vec3(0.22,0.28,0.40),vec3(0.035,0.05,0.09),thick)+vec3(0.78,0.87,1.0)*glow*(1.0-thick)*1.2;
     c=mix(c,mix(dayC,nightC,uNight),cl*smoothstep(-0.02,0.14,d.y)*0.95);
@@ -104,13 +105,13 @@ void main(){
 function polarGrid(rings,segs,r0,grow){const pos=[],idx=[];for(let i=0;i<=rings;i++){const r=i===0?0:r0*Math.pow(grow,i-1);for(let j=0;j<=segs;j++){const a=j/segs*Math.PI*2;pos.push(Math.cos(a)*r,0,Math.sin(a)*r);}}
  for(let i=0;i<rings;i++)for(let j=0;j<segs;j++){const a=i*(segs+1)+j,b=a+segs+1;idx.push(a,b,a+1,a+1,b,b+1);}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);return g;}
-const water=new T.Mesh(polarGrid(coarse?84:104,coarse?112:156,.9,coarse?1.092:1.074),new T.ShaderMaterial({uniforms:U,fog:false,side:T.DoubleSide,
+const water=new T.Mesh(polarGrid(coarse?118:158,coarse?144:208,.8,coarse?1.068:1.05),new T.ShaderMaterial({uniforms:U,fog:false,side:T.DoubleSide,
  vertexShader:`uniform float uTime; uniform float uSea; varying vec3 vW; varying vec2 vP;
 void main(){ vec4 wp=modelMatrix*vec4(position,1.0); vec2 p=wp.xz; vP=p; float dist=length(cameraPosition.xz-p); vec3 d=vec3(0.0);
 ${WV}
  wp.xyz+=d*uSea; vW=wp.xyz; gl_Position=projectionMatrix*viewMatrix*wp; }`,
  fragmentShader:SKY+`
-uniform sampler2D uNoise; varying vec3 vW; varying vec2 vP;
+varying vec3 vW; varying vec2 vP;
 void main(){
   vec2 p=vP; vec3 v=cameraPosition-vW; float dist=length(v); v/=dist; float far=smoothstep(90.0,720.0,dist);
   float h=0.0,sy=0.0,jx=0.0,jz=0.0,jc=0.0; vec2 sl=vec2(0.0);
@@ -145,7 +146,8 @@ ${WF}
 /* ---------- materials and small builders ---------- */
 const P=(c,o)=>new T.MeshPhongMaterial(Object.assign({color:c,shininess:6,specular:0x111111},o));
 const mat={white:P(0xf4f1ea),red:P(0xb23a28),coral:P(0xe8998a),gold:P(0xe6ad35,{emissive:0x7a4e00,shininess:60}),wood:P(0x6f5240),rock:P(0x8f8a82),hull:P(0x1d4f75,{shininess:50,specular:0x445566}),
- deck:P(0xe9dfcb),sail:P(0xfbf8f1,{side:T.DoubleSide,emissive:0x555555}),lamp:P(0xfff2b0,{emissive:0xffcf55}),maple:P(0xc23a26),pine:P(0x2f5b3b),ink:P(0x262626),orange:P(0xe8862e),land:P(0xffffff,{vertexColors:true})};
+ deck:P(0xe9dfcb),sail:P(0xfbf8f1,{side:T.DoubleSide,emissive:0x555555}),lamp:P(0xfff2b0,{emissive:0xffcf55}),maple:P(0xc23a26),pine:P(0x2f5b3b),ink:P(0x262626),orange:P(0xe8862e),
+ glass:P(0x8fb4cf,{shininess:70,specular:0x8899aa}),roof:P(0x8c4a3a),land:P(0xffffff,{vertexColors:true})};
 const add=(g,geo,m,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x||0,y||0,z||0);g.add(o);return o;};
 function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);return new T.CanvasTexture(c);}
 let seed=11; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
@@ -156,6 +158,13 @@ const beamTex=canvasTex(128,32,(x)=>{const g=x.createLinearGradient(0,0,128,0);g
  const m=x.createLinearGradient(0,0,0,32);m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(.5,'rgba(0,0,0,0)');m.addColorStop(1,'rgba(0,0,0,1)');x.globalCompositeOperation='destination-out';x.fillStyle=m;x.fillRect(0,0,128,32);});
 const foamTex=canvasTex(128,128,(x)=>{for(let i=0;i<460;i++){const a=rnd()*6.283,d=Math.pow(rnd(),.6)*56,r=1+rnd()*4.5;x.fillStyle=`rgba(255,255,255,${(.12+rnd()*.36)*(1-d/62)})`;x.beginPath();x.arc(64+Math.cos(a)*d,64+Math.sin(a)*d,r,0,6.283);x.fill();}});
 function glow(g,x,y,z,size,color){const sp=new T.Sprite(new T.SpriteMaterial({map:glowTex,color,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,fog:false}));sp.position.set(x,y,z);sp.scale.setScalar(size);g.add(sp);return sp;}
+/* a signboard that always faces the camera: a white plate carrying the institution's logo */
+const signs=[];
+function sign(g,url,y){const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),tex=new T.CanvasTexture(c);
+ const plate=()=>{x.clearRect(0,0,160,160);x.fillStyle='#fff';x.beginPath();const r=30;x.moveTo(r,4);x.arcTo(156,4,156,156,r);x.arcTo(156,156,4,156,r);x.arcTo(4,156,4,4,r);x.arcTo(4,4,156,4,r);x.fill();};plate();
+ if(url){const im=new Image();im.onload=()=>{plate();const k=Math.min(112/im.width,112/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,80-w/2,80-h/2,w,h);tex.needsUpdate=true;};im.src=url;}
+ const sp=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true}));sp.position.set(0,y,0);sp.scale.setScalar(7.5);g.add(sp);signs.push(sp);
+ add(g,new T.CylinderGeometry(.14,.14,y,6),mat.wood,0,y/2,0);return sp;}
 function lump(r,s,sy){const g=new T.SphereGeometry(r,14,10),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+Math.sin(x*4.6/r+s)*Math.cos(z*4.2/r+s*1.7)*.16+Math.sin(y*6.2/r+s)*.08;p.setXYZ(i,x*k,y*k*(sy||1),z*k);}g.computeVertexNormals();return g;}
 const islandTop=(r,d)=>r*.36*Math.sqrt(Math.max(0,1-(d/r)*(d/r)))+.3;
 function islandGeo(r,s){const g=new T.SphereGeometry(r,44,22),p=g.attributes.position,col=[];
@@ -168,7 +177,7 @@ function pine(g,x,z,r,s){const y=islandTop(r,Math.hypot(x,z))-.3;add(g,new T.Cyl
  for(let i=0;i<3;i++)add(g,new T.ConeGeometry((1.7-i*.42)*s,2.5*s,9),mat.pine,x,y+(2.6+i*1.5)*s,z);}
 
 const BUILD={
- montreal(g,r){ add(g,new T.CylinderGeometry(.4,.65,6,8),mat.wood,2,8,0); add(g,lump(4.2,1),mat.maple,2,13.6,0); add(g,lump(2.8,2),mat.maple,4.9,11.3,1.5); add(g,lump(2.4,3),mat.maple,-.7,11.5,-1.6);
+ home(g,r){ add(g,new T.CylinderGeometry(.4,.65,6,8),mat.wood,2,8,0); add(g,lump(4.2,1),mat.maple,2,13.6,0); add(g,lump(2.8,2),mat.maple,4.9,11.3,1.5); add(g,lump(2.4,3),mat.maple,-.7,11.5,-1.6);
   add(g,new T.SphereGeometry(1.7,14,10),mat.white,-5.5,6.4,2); add(g,new T.SphereGeometry(1.2,14,10),mat.white,-5.5,8.6,2); add(g,new T.SphereGeometry(.8,12,8),mat.white,-5.5,10.2,2);
   add(g,new T.ConeGeometry(.18,.9,6),mat.orange,-5.5,10.2,2.9).rotation.x=Math.PI/2; add(g,new T.BoxGeometry(2.4,.35,12),mat.wood,0,1.1,-17.5);
   pine(g,7,-5,r,1); pine(g,-3,7,r,.85); return 15; },
@@ -188,23 +197,32 @@ const BUILD={
   const sweep=new T.Group(); sweep.position.y=19.3; g.add(sweep); g.userData.sweep=sweep; g.userData.beams=[];
   for(let k=0;k<2;k++)for(let q=0;q<2;q++){const geo=new T.PlaneGeometry(190,11);geo.translate(95,0,0);if(q)geo.rotateX(Math.PI/2);geo.rotateY(k*Math.PI);
    g.userData.beams.push(add(sweep,geo,new T.MeshBasicMaterial({map:beamTex,color:0xfff0b8,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,fog:false,blending:T.AdditiveBlending})));}
-  pine(g,-6,3,r,.8); return 19.3; }
+  pine(g,-6,3,r,.8); return 19.3; },
+ /* a school: a hall with a pitched roof and a small tower, under its crest */
+ school(g,r,d){ const y=islandTop(r,0); add(g,new T.BoxGeometry(8,3.2,4.6),mat.white,-.5,y+1.3,-1.5); const rf=add(g,new T.CylinderGeometry(.01,3.3,2.2,4,1),mat.roof,-.5,y+4,-1.5); rf.rotation.y=Math.PI/4; rf.scale.set(1.75,1,1);
+  add(g,new T.BoxGeometry(2,6.4,2),mat.white,4.3,y+2.9,-1.5); add(g,new T.ConeGeometry(1.7,2.2,4),mat.roof,4.3,y+7.2,-1.5).rotation.y=Math.PI/4;
+  sign(g,d.logo,y+12.5); pine(g,-6.5,3.5,r,.8); pine(g,6,4.5,r,.7); return y+12.5; },
+ /* a workplace: two glass blocks, under its mark */
+ work(g,r,d){ const y=islandTop(r,0); add(g,new T.BoxGeometry(4.2,7.6,4.2),mat.glass,-2,y+3.5,-1.6); add(g,new T.BoxGeometry(3.6,5,3.6),mat.glass,2.3,y+2.2,-.6); add(g,new T.BoxGeometry(4.5,.3,4.5),mat.white,-2,y+7.4,-1.6); add(g,new T.BoxGeometry(3.9,.3,3.9),mat.white,2.3,y+4.8,-.6);
+  sign(g,d.logo,y+12.5); pine(g,-6.5,4,r,.75); pine(g,6.5,3.5,r,.8); return y+12.5; }
 };
-const CFG=window.SAIL||{}, stars=CFG.stars||{};
+/* ---------- the map: Montréal in the middle with McGill, Mila and ServiceNow close by; Hong Kong to the east, Beijing north, Boston south ---------- */
+const stars=CFG.stars||{};
+const POS={ServiceNow:[-96,-46],McGill:[-78,84],Mila:[96,58],HKU:[332,74],PolyU:[348,-84],TuTu:[300,-206],BUPT:[44,-332],MIT:[-48,336]};
 const ISLES=[
- {id:'montreal',x:0,z:0,r:17,name:'Montréal',sub:'home port',text:'🍁 Where the work happens ☃️'},
- {id:'reef',x:170,z:-90,r:15,pad:11,name:'Reef',sub:'★ '+(stars.Reef||'7.6k'),text:'Infrastructure for continually self-improving agents',href:'https://github.com/Human-Agent-Society/reef',go:'GitHub'},
- {id:'coral',x:-165,z:-120,r:15,name:'CORAL',sub:'★ '+(stars.CORAL||'1.2k'),text:'Autonomous multi-agent evolution for open-ended discovery',href:'https://github.com/Human-Agent-Society/CORAL',go:'GitHub'},
- {id:'coauto',x:-110,z:180,r:14,name:'CoAutoResearch',sub:'★ '+(stars.CoAutoResearch||'119'),text:'Autonomous research experiments with human oversight',href:'https://github.com/YihongT/CoAutoResearch',go:'GitHub'},
- {id:'light',x:150,z:165,r:13,name:'The Lighthouse',sub:(CFG.papers||38)+' papers',text:'Every publication, newest first',href:CFG.pubsUrl||'/publications',go:'Read'}
+ {id:'montreal',build:'home',x:0,z:0,r:17,name:'Montréal',sub:'home port',text:'🍁 Where the work happens ☃️'},
+ {id:'reef',build:'reef',game:'signal',x:170,z:-90,r:15,pad:11,name:'Reef',sub:'★ '+(stars.Reef||'7.6k'),text:'Infrastructure for continually self-improving agents',href:'https://github.com/Human-Agent-Society/reef',go:'GitHub'},
+ {id:'coral',build:'coral',game:'grow',x:-165,z:-120,r:15,name:'CORAL',sub:'★ '+(stars.CORAL||'1.2k'),text:'Autonomous multi-agent evolution for open-ended discovery',href:'https://github.com/Human-Agent-Society/CORAL',go:'GitHub'},
+ {id:'coauto',build:'coauto',game:'order',x:-110,z:180,r:14,name:'CoAutoResearch',sub:'★ '+(stars.CoAutoResearch||'119'),text:'Autonomous research experiments with human oversight',href:'https://github.com/YihongT/CoAutoResearch',go:'GitHub'},
+ {id:'light',build:'light',game:'quiz',x:150,z:165,r:13,name:'The Lighthouse',sub:(CFG.papers||38)+' papers',text:'Every publication, newest first',href:CFG.pubsUrl||'/publications',go:'Read'}
 ];
-const ORDER=ISLES.slice(1), LIFT=1.5, lbls=$('seaLabels');
-ISLES.forEach((d,i)=>{const g=new T.Group();g.position.set(d.x,LIFT,d.z);add(g,islandGeo(d.r,d.x*.01+i*1.7),mat.land);d.top=BUILD[d.id](g,d.r);scene.add(g);d.g=g;d.lit=false;d.pop=0;
+(CFG.places||[]).forEach((p,i)=>{const a=i*2.4,xy=POS[p.name]||[Math.sin(a)*400,Math.cos(a)*400];
+ ISLES.push({id:'place'+i,build:p.kind==='school'?'school':'work',game:p.kind==='school'?'slide':'pairs',x:xy[0],z:xy[1],r:12.5,name:p.name,full:p.full,sub:p.date||'',text:[p.text,p.date].filter(Boolean).join(' · '),logo:p.logo});});
+const TARGETS=ISLES.slice(1), LIFT=1.5, lbls=$('seaLabels');
+ISLES.forEach((d,i)=>{const g=new T.Group();g.position.set(d.x,LIFT,d.z);add(g,islandGeo(d.r,d.x*.01+i*1.7),mat.land);d.top=BUILD[d.build](g,d.r,d);scene.add(g);d.g=g;d.lit=false;d.won=false;d.pop=0;
  d.fire=glow(g,0,d.top+2.5,0,34,0xffc76a);
  d.mark=new T.Sprite(new T.SpriteMaterial({map:pillarTex,color:0xfff3d6,transparent:true,opacity:0,depthWrite:false,fog:false}));d.mark.center.set(.5,0);d.mark.position.set(0,d.top,0);d.mark.scale.set(16,170,1);g.add(d.mark);
  d.el=document.createElement('div');d.el.className='sea-lbl';const b=document.createElement('b');b.textContent=d.name;const s=document.createElement('span');s.textContent=d.sub;d.el.append(b,s);lbls.appendChild(d.el);});
-const BUOYS=[[60,-32],[115,-62],[92,-108],[20,-120],[-80,-112],[-150,-40],[-140,60],[-60,150],[20,185],[90,172],[135,90],[80,30]].map(([x,z],i)=>{
- const m=add(scene,new T.OctahedronGeometry(1.7,0),mat.gold,x,2.4,z);m.userData={x,z,got:false,ph:i,glow:glow(m,0,0,0,9,0xffd27a)};return m;});
 
 /* ---------- boat ---------- */
 const boat=new T.Group(); boat.scale.setScalar(1.35); boat.rotation.order='YXZ'; scene.add(boat);
@@ -213,16 +231,17 @@ const boat=new T.Group(); boat.scale.setScalar(1.35); boat.rotation.order='YXZ';
  const p=hg.attributes.position;for(let i=0;i<p.count;i++){if(p.getY(i)<-.6){p.setX(i,p.getX(i)*.42);p.setZ(i,p.getZ(i)*.86);}}hg.computeVertexNormals();
  add(boat,hg,mat.hull,0,.75,0); const dk=new T.ShapeGeometry(s,12);dk.rotateX(Math.PI/2);dk.scale(.88,1,.92);add(boat,dk,P(0xe9dfcb,{side:T.DoubleSide}),0,.79,0);
  add(boat,new T.BoxGeometry(1,.5,1.5),mat.white,0,1.05,-1); add(boat,new T.CylinderGeometry(.07,.1,8.4,8),mat.wood,0,5,.5);
- add(boat,new T.CylinderGeometry(.04,.04,1.5,6),mat.wood,0,1.5,-2.7); add(boat,new T.SphereGeometry(.2,10,8),mat.lamp,0,2.35,-2.7);})();
+ add(boat,new T.CylinderGeometry(.04,.04,1.5,6),mat.wood,0,1.5,-2.7); add(boat,new T.SphereGeometry(.2,10,8),mat.lamp,0,2.35,-2.7);
+ add(boat,new T.BoxGeometry(.5,.7,.5),mat.ink,0,.55,-3.15);})();                                                    /* the outboard engine */
 const lantern=glow(boat,0,2.35,-2.7,7,0xffc070), lampL=new T.PointLight(0xffb060,0,26,2); lampL.position.set(0,2.6,-2.2); boat.add(lampL);
-/* a sail is a cloth triangle whose belly is set every frame: it fills to leeward, goes flat head-to-wind, and its leech flutters when it luffs */
-function makeSail(par,tack,clew,head,belly){const n=8,cnt=(n+1)*(n+1),pos=new Float32Array(cnt*3),flat=[],idx=[];
- for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const u=i/n,v=j/n,w=1-v,L=k=>(tack[k]+(clew[k]-tack[k])*u)*w+head[k]*v;
-  flat.push([L(1),L(2),belly*Math.sin(Math.PI*Math.pow(u,.8))*Math.sqrt(w)*(.35+.65*v),u*(.25+.75*w),u*6+v*3]);}
- for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i;idx.push(a,a+1,a+n+1,a+1,a+n+2,a+n+1);}
+/* a sail is a cloth triangle whose belly is set every frame: it fills to leeward, goes flat head-to-wind, and a slow ripple runs down its leech when it luffs */
+function makeSail(par,tack,clew,head,belly){const nu=12,nv=10,cnt=(nu+1)*(nv+1),pos=new Float32Array(cnt*3),flat=[],idx=[];
+ for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu,v=j/nv,w=1-v,L=k=>(tack[k]+(clew[k]-tack[k])*u)*w+head[k]*v;
+  flat.push([L(1),L(2),belly*Math.sin(Math.PI*Math.pow(u,.8))*Math.sqrt(w)*(.35+.65*v),u*u*(.25+.75*w),u*4.5+v*2.2]);}
+ for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i;idx.push(a,a+1,a+nu+1,a+1,a+nu+2,a+nu+1);}
  const g=new T.BufferGeometry(),attr=new T.BufferAttribute(pos,3);g.setAttribute('position',attr);g.setIndex(idx);
  const m=new T.Mesh(g,mat.sail);m.frustumCulled=false;par.add(m);
- m.shape=(camber,flut,t)=>{for(let i=0;i<cnt;i++){const f=flat[i];pos[i*3]=camber*f[2]+flut*.38*f[3]*Math.sin(f[4]-t*22);pos[i*3+1]=f[0];pos[i*3+2]=f[1];}attr.needsUpdate=true;g.computeVertexNormals();};
+ m.shape=(camber,flut,t)=>{for(let i=0;i<cnt;i++){const f=flat[i];pos[i*3]=camber*f[2]+flut*.34*f[3]*Math.sin(f[4]-t*7.5);pos[i*3+1]=f[0];pos[i*3+2]=f[1];}attr.needsUpdate=true;g.computeVertexNormals();};
  m.shape(-1,0,0);return m;}
 const rig=new T.Group(); rig.position.set(0,.8,.5); boat.add(rig);
 const mainS=makeSail(rig,[0,.9,0],[0,1.1,-3.7],[0,8.1,0],.75); add(rig,new T.CylinderGeometry(.06,.06,3.8,6),mat.wood,0,.95,-1.9).rotation.x=Math.PI/2;
@@ -230,90 +249,110 @@ const jib=new T.Group(); jib.position.set(0,.8,3.3); boat.add(jib); const jibS=m
 const pen=new T.Group(); pen.position.set(0,9.5,.5); boat.add(pen);
 (function(){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([0,.35,0,0,-.35,0,0,0,1.7],3));g.computeVertexNormals();add(pen,g,P(0xb23a28,{side:T.DoubleSide,emissive:0x3a0f08}));})();
 /* wake and bow spray: flat puffs of foam that lie on the water and spread */
-const WN=96, wake=[], UP=new T.Vector3(0,1,0), nrm=new T.Vector3();
+const WN=110, wake=[], UP=new T.Vector3(0,1,0), nrm=new T.Vector3();
 for(let i=0;i<WN;i++){const m=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:foamTex,transparent:true,opacity:0,depthWrite:false,fog:false}));m.visible=false;scene.add(m);
  wake.push({m,life:0,rate:.3,vx:0,vz:0,s0:2,s1:8,op:.6,spin:new T.Quaternion().setFromAxisAngle(UP,rnd()*6.283)});}
 function puff(x,z,vx,vz,rate,s0,s1,op){const w=wake[S.wi=(S.wi+1)%WN];w.life=1;w.rate=rate;w.vx=vx;w.vz=vz;w.s0=s0;w.s1=s1;w.op=op;w.m.visible=true;w.m.position.set(x,0,z);}
 
 /* ---------- state and interface ---------- */
 const MAXV=20, wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)), clamp1=x=>Math.max(-1,Math.min(1,x));
-/* boat speed by angle to the true wind: almost nothing head-to-wind, fastest on a reach, a little slower dead downwind */
+const ease=(cur,to,rate,dt)=>cur+(to-cur)*(1-Math.exp(-rate*dt));                     /* approach a value smoothly, the same at any frame rate */
+/* boat speed under sail by angle to the true wind: almost nothing head-to-wind, fastest on a reach, a little slower dead downwind */
 const polar=a=>a<.38?.1:a<.9?.1+(a-.38)/.52*.62:a<1.9?.72+(a-.9)*.28:1-(a-1.9)/(Math.PI-1.9)*.22;
 const look=new T.Vector3(0,4,-20), v3=new T.Vector3();
-const hud=$('seaHud'),stat=$('seaStat'),arrow=$('seaArrow'),card=$('seaCard'),hint=$('seaHint'),startEl=$('seaStart'),goal=$('seaGoal'),goalTx=$('seaGoalText'),toArrow=$('seaTo');
+const hud=$('seaHud'),stat=$('seaStat'),arrow=$('seaArrow'),card=$('seaCard'),hint=$('seaHint'),startEl=$('seaStart'),goal=$('seaGoal'),goalTx=$('seaGoalText'),toArrow=$('seaTo'),panel=$('seaGame');
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 const clock=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 function hour(k){U.uNight.value=k;S.sea=U.uSea.value=DAY.sea+(NIGHT.sea-DAY.sea)*k;U.uSun.value.copy(DAY.dir).lerp(NIGHT.dir,k).normalize();scene.fog.color.copy(DAY.fog).lerp(NIGHT.fog,k);
  sunL.color.copy(DAY.sun).lerp(NIGHT.sun,k);sunL.intensity=DAY.sunI+(NIGHT.sunI-DAY.sunI)*k;sunL.position.copy(U.uSun.value).multiplyScalar(200);
- hemi.color.copy(DAY.sky).lerp(NIGHT.sky,k);hemi.groundColor.copy(DAY.gnd).lerp(NIGHT.gnd,k);hemi.intensity=DAY.hemI+(NIGHT.hemI-DAY.hemI)*k;lampL.intensity=.25+1.1*k;mat.sail.emissive.setScalar(.33-.21*k);}
+ hemi.color.copy(DAY.sky).lerp(NIGHT.sky,k);hemi.groundColor.copy(DAY.gnd).lerp(NIGHT.gnd,k);hemi.intensity=DAY.hemI+(NIGHT.hemI-DAY.hemI)*k;lampL.intensity=.25+1.1*k;mat.sail.emissive.setScalar(.33-.21*k);
+ signs.forEach(s=>s.material.color.setScalar(1-.42*k));}
 S.night=isDark()?1:0; hour(S.night);
 
 function resize(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?64:50;cam.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(box); resize();
 
-function showCard(title,text,btn){card.textContent='';if(!title){card.hidden=true;return;}
- const tx=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=title;s.textContent=text;tx.append(b,s);card.appendChild(tx);if(btn)card.appendChild(btn);card.hidden=false;}
-function islandCard(d){let a=null;if(d.href){a=document.createElement('a');a.className='chip';a.href=d.href;a.textContent=d.go+' →';if(/^https?:/.test(d.href)){a.target='_blank';a.rel='noopener';}else a.addEventListener('click',stop);}showCard(d.name,d.text,a);}
-function stats(){stat.textContent=`${S.stage}/${ORDER.length} beacons · ★ ${S.got} · ${clock(S.time)}`;}
+/* ---------- cards, beacons, and the small game on each island ---------- */
+function showCard(title,text,btns){card.textContent='';if(!title){card.hidden=true;return;}
+ const tx=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=title;s.textContent=text;tx.append(b,s);card.appendChild(tx);
+ if(btns&&btns.length){const acts=document.createElement('div');acts.className='acts';acts.append(...btns);card.appendChild(acts);}card.hidden=false;}
+const chip=(tag,text)=>{const e=document.createElement(tag);e.className='chip';e.textContent=text;if(tag==='button')e.type='button';return e;};
+function islandCard(d){const btns=[];
+ if(d.game&&d.lit){const b=chip('button',d.won?'Play again':'Play for a star');b.addEventListener('click',()=>play(d));btns.push(b);}
+ if(d.href){const a=chip('a',d.go+' →');a.href=d.href;if(/^https?:/.test(d.href)){a.target='_blank';a.rel='noopener';}else a.addEventListener('click',stop);btns.push(a);}
+ showCard(d.full||d.name,d.text,btns);}
+function stats(){stat.textContent=`${S.stage}/${TARGETS.length} beacons · ★ ${S.got} · ${clock(S.time)}`;}
 function lightUp(d){d.lit=true;d.pop=1;d.el.classList.add('seen');S.stage++;S.hold=0;islandCard(d);stats();
- if(S.stage===ORDER.length){S.done=true;let best=0;try{best=+localStorage.getItem('yt-sail-best')||0;if(!best||S.time<best){best=S.time;localStorage.setItem('yt-sail-best',String(S.time));}}catch(e){}
-  setTimeout(()=>{if(!S.done)return;const b=document.createElement('button');b.className='chip';b.type='button';b.textContent='Sail again';b.addEventListener('click',()=>{reset();start();});
-   showCard('All four beacons are lit',`${clock(S.time)} at sea${best&&best<S.time?' · best '+clock(best):''} · ★ ${S.got}/${BUOYS.length}`,b);},2600);}}
-function reset(){Object.assign(S,{x:0,z:-40,h:1.86,v:0,steer:0,near:null,got:0,irons:0,stage:0,time:0,hold:0,done:false});ISLES.forEach(d=>{d.lit=false;d.pop=0;d.el.classList.remove('seen');});BUOYS.forEach(b=>{b.userData.got=false;b.visible=true;});showCard(null);}
+ if(S.stage===TARGETS.length){S.done=true;S.doneAt=S.t;let best=0;try{best=+localStorage.getItem('yt-sail-best')||0;if(!best||S.time<best){best=S.time;localStorage.setItem('yt-sail-best',String(S.time));}}catch(e){}S.best=best;}}
+function finale(){S.final=true;const b=chip('button','Sail again');b.addEventListener('click',()=>{reset();start();});
+ showCard('Every beacon is lit',`${clock(S.time)} at sea${S.best&&S.best<S.time?' · best '+clock(S.best):''} · ★ ${S.got}/${TARGETS.length}`,[b]);}
+function reset(){Object.assign(S,{x:0,z:-40,h:1.86,v:0,steer:0,gas:0,near:null,tgt:null,docked:null,got:0,irons:0,stage:0,time:0,hold:0,done:false,final:false});
+ ISLES.forEach(d=>{d.lit=false;d.won=false;d.pop=0;d.el.classList.remove('seen','won');});panel.hidden=true;showCard(null);}
+let gamesReady=null;
+function loadGames(){if(window.SailGames)return Promise.resolve();
+ if(!gamesReady)gamesReady=new Promise((ok,no)=>{const s=document.createElement('script');s.src=CFG.games||'/assets/js/sail-games.js';s.onload=ok;s.onerror=()=>{gamesReady=null;no();};document.head.appendChild(s);});return gamesReady;}
+function play(d){if(S.docked||!d.game)return;loadGames().then(()=>{S.docked=d;S.steer=S.gas=0;keys.l=keys.r=keys.u=0;showCard(null);hint.hidden=true;box.classList.add('docked');
+ window.SailGames.open(d.game,{name:d.full||d.name,logo:d.logo,quiz:CFG.quiz||[]},panel,()=>{if(!d.won){d.won=true;S.got++;d.el.classList.add('won');stats();}},endPlay);}).catch(()=>{});}
+function endPlay(){const d=S.docked;S.docked=null;if(window.SailGames)window.SailGames.close();panel.hidden=true;panel.textContent='';box.classList.remove('docked');if(d&&S.active&&!S.done)islandCard(d);canvas.focus({preventScroll:true});}
 
 function update(dt){S.t+=dt;const t=S.t, wind=WIND+Math.sin(t*.045)*.22;          /* the direction the true wind blows from; it backs and veers a little */
  U.uTime.value=t; const want=isDark()?1:0; if(Math.abs(want-S.night)>.001){S.night+=(want-S.night)*Math.min(1,dt*1.6);hour(S.night);}
- if(S.active){S.h=wrap(S.h-S.steer*dt*(.55+.6*Math.min(1,S.v/MAXV))); if(!S.done)S.time+=dt;
-  if(Math.hypot(S.x,S.z)>340) S.h=wrap(S.h+wrap(Math.atan2(-S.x,-S.z)-S.h)*dt*1.2);}
- const rel=wrap(wind-S.h), a=Math.abs(rel), target=S.active?MAXV*polar(a):0; S.v+=(target-S.v)*dt*(target>S.v?.7:1.1);
+ const sailing=S.active&&!S.docked;
+ if(sailing){S.h=wrap(S.h-S.steer*dt*(.55+.6*Math.min(1,S.v/MAXV))); if(!S.done)S.time+=dt;
+  if(Math.hypot(S.x,S.z)>520) S.h=wrap(S.h+wrap(Math.atan2(-S.x,-S.z)-S.h)*dt*1.2);}
+ const rel=wrap(wind-S.h), a=Math.abs(rel), motor=sailing&&S.gas?MAXV*.9:0, target=sailing?Math.max(MAXV*polar(a),motor):0;   /* the engine pushes straight through the wind */
+ S.v=ease(S.v,target,target>S.v?(motor?1.5:.7):1.1,dt);
  const fx=Math.sin(S.h), fz=Math.cos(S.h), px=fz, pz=-fx, sp=S.v/MAXV;              /* (fx,fz) points ahead, (px,pz) to port */
  S.x+=fx*S.v*dt; S.z+=fz*S.v*dt;
  let near=null;
  for(const d of ISLES){const dx=S.x-d.x,dz=S.z-d.z,dist=Math.hypot(dx,dz),min=d.r*.93+2.5+(d.pad||0);
   if(dist<min){S.x=d.x+dx/dist*min;S.z=d.z+dz/dist*min;S.v*=.9;}
   if(dist<d.r+30) near=d;}
- /* the goal: the next unlit beacon; it lights after a moment alongside */
- const tgt=S.active&&!S.done?ORDER[S.stage]:null;
+ /* the goal: the nearest beacon still dark (it only changes when another is clearly nearer); a beacon lights after a moment alongside */
+ let tgt=null;
+ if(S.active&&!S.done){let bd=1e9;for(const d of TARGETS){if(d.lit)continue;const q=Math.hypot(d.x-S.x,d.z-S.z);if(q<bd){bd=q;tgt=d;}}
+  if(S.tgt&&!S.tgt.lit&&tgt!==S.tgt&&Math.hypot(S.tgt.x-S.x,S.tgt.z-S.z)<bd+35)tgt=S.tgt; S.tgt=tgt;}
+ if(sailing&&near&&near!==ISLES[0]&&!near.lit){S.hold+=dt;if(S.hold>.8)lightUp(near);}else S.hold=Math.max(0,S.hold-dt*2);
  if(tgt){const dx=tgt.x-S.x,dz=tgt.z-S.z,dist=Math.max(0,Math.hypot(dx,dz)-tgt.r);
-  if(near===tgt){S.hold+=dt;if(S.hold>.8)lightUp(tgt);}else S.hold=Math.max(0,S.hold-dt*2);
   goalTx.textContent=S.hold>0&&near===tgt?`${tgt.name} · lighting the beacon…`:`${tgt.name} · ${Math.round(dist)} m`;
-  toArrow.style.transform=`rotate(${(-wrap(Math.atan2(dx,dz)-S.h)*57.3).toFixed(0)}deg)`;goal.hidden=false;}
- else if(S.active){goalTx.textContent='All four beacons are lit';toArrow.style.transform='rotate(0deg)';}
- if(S.active&&near!==S.near){S.near=near;if(!S.done){if(near&&(near.lit||near.id==='montreal'))islandCard(near);else if(!near)showCard(null);}}
+  toArrow.style.transform=`rotate(${(-wrap(Math.atan2(dx,dz)-S.h)*57.3).toFixed(0)}deg)`;}
+ else if(S.active){goalTx.textContent='Every beacon is lit';toArrow.style.transform='rotate(0deg)';}
+ if(sailing&&near!==S.near){S.near=near;if(!S.final){if(near&&(near.lit||near===ISLES[0]))islandCard(near);else if(!near)showCard(null);}}
+ if(S.done&&!S.final&&!S.docked&&S.active&&t>S.doneAt+2.6)finale();
  for(const d of ISLES){const isT=d===tgt,pulse=.5+.5*Math.sin(t*2.2);d.pop=Math.max(0,d.pop-dt*.7);
   d.mark.material.opacity+=((isT?.35+.3*pulse:0)-d.mark.material.opacity)*Math.min(1,dt*3);
   d.fire.material.opacity+=((d.lit?(.55+.4*S.night)*(.85+.15*Math.sin(t*7+d.x)):0)-d.fire.material.opacity)*Math.min(1,dt*3);d.fire.scale.setScalar(34+d.pop*60);}
- for(const b of BUOYS){const u=b.userData;if(u.got)continue;b.position.y=2.6+wave(u.x,u.z,t)+Math.sin(t*2+u.ph)*.25;b.rotation.y=t*1.5+u.ph;u.glow.material.opacity=.25+.55*S.night;
-  if(S.active&&Math.hypot(S.x-u.x,S.z-u.z)<5.5){u.got=true;b.visible=false;S.got++;}}
 
  /* ---- the rig. The wind felt on board is the true wind minus the boat's own motion, so it draws ahead as the boat speeds up. ---- */
  const ax=-Math.sin(wind)-fx*sp*.45, az=-Math.cos(wind)-fz*sp*.45, awa=wrap(Math.atan2(-ax,-az)-S.h), aa=Math.abs(awa);   /* awa: where it comes from, off the bow; + is port */
  if(aa<Math.PI-.3) S.side=awa<0?-1:1;                                               /* by the lee the boom holds until the wind is well round the stern, then it gybes */
- const trim=S.active?Math.min(1.45,Math.max(.06,(aa-.35)*.62)):Math.min(1.45,aa*.9); /* the sheet: nearly amidships close-hauled, about 45 degrees on a beam reach, square on a run */
- S.boomV+=((S.side*trim-S.boom)*(5+30*Math.abs(Math.sin(awa-S.boom)))-S.boomV*5.5)*dt; S.boom+=S.boomV*dt;   /* the wind drives the boom out to the end of its sheet */
- const fill=clamp1(Math.sin(awa-S.boom)*2.6), slack=S.active?1:.3;                   /* how hard the wind presses the cloth, and from which side */
- S.cam+=(-fill-S.cam)*Math.min(1,dt*7); S.flut+=((1-Math.abs(fill))*slack-S.flut)*Math.min(1,dt*5);
+ const trim=sailing?Math.min(1.45,Math.max(.06,(aa-.35)*.62)):Math.min(1.45,aa*.9);  /* the sheet: nearly amidships close-hauled, about 45 degrees on a beam reach, square on a run */
+ S.boom=ease(S.boom,S.side*trim,2+5*Math.abs(Math.sin(awa-S.boom)),dt);              /* the wind carries the boom out to the end of its sheet; harder wind, quicker swing */
+ const fill=clamp1(Math.sin(awa-S.boom)*2.6), slack=sailing?1:.3;                    /* how hard the wind presses the cloth, and from which side */
+ S.cam=ease(S.cam,-fill,3.2,dt); S.flut=ease(S.flut,(1-Math.abs(fill))*slack,2.4,dt);
  const jt=(aa>2.55?-S.side:S.side)*Math.min(1.15,trim*.85+.04);                      /* on a run the jib is blanketed by the main, so it is set on the other side */
- S.jibV+=((jt-S.jib)*(5+26*Math.abs(Math.sin(awa-S.jib)))-S.jibV*5.5)*dt; S.jib+=S.jibV*dt;
- const jfill=clamp1(Math.sin(awa-S.jib)*2.6); S.jcam+=(-jfill-S.jcam)*Math.min(1,dt*7);
- rig.rotation.y=S.boom+S.flut*Math.sin(t*15)*.05; jib.rotation.y=S.jib+S.flut*Math.sin(t*17+1)*.07;
+ S.jib=ease(S.jib,jt,2+4.5*Math.abs(Math.sin(awa-S.jib)),dt);
+ const jfill=clamp1(Math.sin(awa-S.jib)*2.6); S.jcam=ease(S.jcam,-jfill,3.2,dt);
+ rig.rotation.y=S.boom+S.flut*Math.sin(t*4.6)*.03; jib.rotation.y=S.jib+S.flut*Math.sin(t*5.1+1)*.04;
  mainS.shape(S.cam,S.flut,t); jibS.shape(S.jcam,(1-Math.abs(jfill))*slack,t+3);
- pen.rotation.y=Math.atan2(ax,az)-S.h+Math.sin(t*9)*.12;
+ pen.rotation.y=Math.atan2(ax,az)-S.h+Math.sin(t*6)*.1;
 
  /* ---- the hull sits on the swell and takes its slope; the sails heel it to leeward ---- */
- const hC=wave(S.x,S.z,t), hF=wave(S.x+fx*4.5,S.z+fz*4.5,t), hB=wave(S.x-fx*4.5,S.z-fz*4.5,t), hP=wave(S.x+px*2.2,S.z+pz*2.2,t), hS=wave(S.x-px*2.2,S.z-pz*2.2,t), kk=Math.min(1,dt*5);
- S.pitch+=(Math.atan2(hB-hF,9)*.85-S.pitch)*kk; S.roll+=(Math.atan2(hP-hS,4.4)*.7+fill*(.06+.16*sp)*Math.sin(aa)-S.roll)*kk;
+ const hC=wave(S.x,S.z,t), hF=wave(S.x+fx*4.5,S.z+fz*4.5,t), hB=wave(S.x-fx*4.5,S.z-fz*4.5,t), hP=wave(S.x+px*2.2,S.z+pz*2.2,t), hS=wave(S.x-px*2.2,S.z-pz*2.2,t);
+ S.pitch=ease(S.pitch,Math.atan2(hB-hF,9)*.85-(motor?.03:0),4,dt); S.roll=ease(S.roll,Math.atan2(hP-hS,4.4)*.7+fill*(.06+.16*sp)*Math.sin(aa),4,dt);
  boat.position.set(S.x,(hC*2+hF+hB+hP+hS)/6-.1,S.z); boat.rotation.set(S.pitch,S.h,S.roll); lantern.material.opacity=.35+.6*S.night;
- /* wake astern, spray thrown off the bow at speed */
+ /* wake astern, spray thrown off the bow at speed, churn behind the engine */
  S.wt+=dt; if(S.wt>.05&&S.v>2){S.wt=0;const sg=(++S.wn)&1?1:-1;
   puff(S.x-fx*4.3+px*sg*.7,S.z-fz*4.3+pz*sg*.7,px*sg*1.5-fx*.5,pz*sg*1.5-fz*.5,.34,1.8,8,.55);
+  if(motor)puff(S.x-fx*5,S.z-fz*5,-fx*3,-fz*3,.8,1.6,5.5,.7);
   if(sp>.4&&S.wn%2===0)puff(S.x+fx*4.5+px*sg*.9,S.z+fz*4.5+pz*sg*.9,px*sg*4.5+fx*S.v*.3,pz*sg*4.5+fz*S.v*.3,1.6,1.2,4,.7);}
  for(const w of wake){if(w.life<=0)continue;w.life-=dt*w.rate;if(w.life<=0){w.m.visible=false;continue;}const p=w.m.position;p.x+=w.vx*dt;p.z+=w.vz*dt;const y0=wave(p.x,p.z,t);p.y=y0+.3;
   nrm.set(y0-wave(p.x+2,p.z,t),2,y0-wave(p.x,p.z+2,t)).normalize();w.m.quaternion.setFromUnitVectors(UP,nrm).multiply(w.spin);
   w.m.scale.setScalar(w.s0+(1-w.life)*(w.s1-w.s0));w.m.material.opacity=Math.min(1,w.life*1.8)*w.op*(1-.35*S.night);}
- /* camera: chase from a little to windward when sailing, slow orbit when idle */
- const k=1-Math.exp(-dt*2.4); S.camSide+=(S.side*5-S.camSide)*Math.min(1,dt*.8);
- if(S.active){v3.set(S.x-fx*28+px*S.camSide,boat.position.y*.5+10.5,S.z-fz*28+pz*S.camSide);cam.position.lerp(v3,k);v3.set(S.x+fx*14,boat.position.y*.6+5,S.z+fz*14);look.lerp(v3,k);}
+ /* camera: chase from a little to windward when sailing, circle the island while its game is open, slow orbit of the home port when idle */
+ const k=1-Math.exp(-dt*2.4); S.camSide=ease(S.camSide,S.side*5,.8,dt);
+ if(S.docked){const d=S.docked,o=t*.1;v3.set(d.x+Math.cos(o)*d.r*3.3,d.top*.5+13,d.z+Math.sin(o)*d.r*3.3);cam.position.lerp(v3,k*.5);v3.set(d.x,d.top*.45+LIFT,d.z);look.lerp(v3,k);}
+ else if(S.active){v3.set(S.x-fx*28+px*S.camSide,boat.position.y*.5+10.5,S.z-fz*28+pz*S.camSide);cam.position.lerp(v3,k);v3.set(S.x+fx*14,boat.position.y*.6+5,S.z+fz*14);look.lerp(v3,k);}
  else{const o=t*.06+2.9;v3.set(-6+Math.cos(o)*58,12,-16+Math.sin(o)*58);cam.position.lerp(v3,S.t<.1?1:k);v3.set(-2,8,-14);look.lerp(v3,S.t<.1?1:k);}
  cam.position.y=Math.max(cam.position.y,wave(cam.position.x,cam.position.z,t)+3); cam.lookAt(look); dome.position.copy(cam.position); water.position.set(cam.position.x,0,cam.position.z);
  const lh=ISLES[4]; lh.g.userData.sweep.rotation.y=t*.55; lh.g.userData.beams.forEach(m=>{m.material.opacity+=((lh.lit?.12+.45*S.night:0)-m.material.opacity)*Math.min(1,dt*2);}); ISLES[3].g.userData.ring.rotation.z=t*.3;
@@ -322,30 +361,36 @@ function update(dt){S.t+=dt;const t=S.t, wind=WIND+Math.sin(t*.045)*.22;        
  for(const d of ISLES){v3.set(d.x,d.top+LIFT+8,d.z).project(cam);const dist=Math.hypot(cam.position.x-d.x,cam.position.z-d.z);
   const on=v3.z<1&&dist<620&&v3.x>-1.1&&v3.x<1.1; d.el.style.opacity=on?Math.min(1,(620-dist)/160):0;
   if(on) d.el.style.transform=`translate(-50%,-100%) translate(${((v3.x*.5+.5)*W).toFixed(1)}px,${((-v3.y*.5+.5)*H).toFixed(1)}px)`;}
- if(S.active){arrow.style.transform=`rotate(${(-rel*57.3).toFixed(0)}deg)`; stats(); S.irons=a<.38?S.irons+dt:0; hint.hidden=!(S.irons>1.2&&card.hidden);}
+ if(S.active){arrow.style.transform=`rotate(${(-rel*57.3).toFixed(0)}deg)`; stats(); S.irons=sailing&&!motor&&a<.38?S.irons+dt:0; hint.hidden=!(S.irons>1.2&&card.hidden);}
 }
 
-/* ---------- loop: runs only while the game is on screen ---------- */
-let raf=0,last=0,visible=false;
-function frame(now){raf=0;if(!visible)return;const dt=Math.min(.05,(now-last)/1000||.016);last=now;update(dt);renderer.render(scene,cam);if(S.active||!reduce)raf=requestAnimationFrame(frame);}
+/* ---------- loop: runs only while the game is on screen. Frame times are smoothed so motion stays even, and if frames stay slow the picture is drawn a little smaller. ---------- */
+let raf=0,last=0,visible=false,dts=1/60,ft=16,slow=0,frames=0;
+function frame(now){raf=0;if(!visible)return;const raw=Math.min(100,now-last||16);last=now;dts+=(Math.min(.05,raw/1000)-dts)*.3;update(dts);renderer.render(scene,cam);
+ if(++frames>90){ft+=(raw-ft)*.05;if(ft>27&&PR>.8){if(++slow>50){slow=0;ft=16;PR=Math.max(.8,PR*.85);renderer.setPixelRatio(PR);resize();}}else slow=0;}
+ if(S.active||!reduce)raf=requestAnimationFrame(frame);}
 const kick=()=>{if(!raf&&visible){last=performance.now();raf=requestAnimationFrame(frame);}};
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)kick();else if(S.active)stop();},{threshold:.05}).observe(box);
 new MutationObserver(kick).observe(root,{attributes:true,attributeFilter:['data-theme']});
 
-/* ---------- controls: keys, the two round buttons, or press the left / right half of the sea ---------- */
+/* ---------- controls: left / right to steer, up for the engine; keys, the round buttons, or press the left / right half of the sea ---------- */
 const keys={}, small=()=>coarse||innerWidth<=700;
-function start(){if(S.done)reset();S.active=true;startEl.hidden=true;hud.hidden=false;goal.hidden=false;$('seaExit').hidden=false;box.classList.add('on');hint.textContent='Head to wind: the sails are flapping and the boat has stopped. Bear away to fill them.';
+function start(){if(S.done)reset();S.active=true;startEl.hidden=true;hud.hidden=false;goal.hidden=false;$('seaExit').hidden=false;box.classList.add('on');hint.textContent='Head to wind: the sails are flapping. Bear away to fill them, or hold ↑ for the engine.';
  if(small()){sec.style.minHeight=sec.offsetHeight+'px';box.classList.add('full');root.style.overflow='hidden';}
  canvas.focus({preventScroll:true});stats();kick();}
-function stop(){S.active=false;S.steer=0;keys.l=keys.r=0;S.near=null;showCard(null);hint.hidden=true;startEl.hidden=false;hud.hidden=true;goal.hidden=true;$('seaExit').hidden=true;box.classList.remove('on','full');root.style.overflow='';sec.style.minHeight='';
+function stop(){if(S.docked)endPlay();S.active=false;S.steer=S.gas=0;keys.l=keys.r=keys.u=0;S.near=null;showCard(null);hint.hidden=true;startEl.hidden=false;hud.hidden=true;goal.hidden=true;$('seaExit').hidden=true;box.classList.remove('on','full');root.style.overflow='';sec.style.minHeight='';
  $('seaGo').textContent=S.done?'Sail again':'Keep sailing';kick();}
 $('seaGo').addEventListener('click',start); $('seaExit').addEventListener('click',stop);
-const setSteer=()=>{S.steer=(keys.r?1:0)-(keys.l?1:0);};
+const setKeys=()=>{S.steer=(keys.r?1:0)-(keys.l?1:0);S.gas=keys.u?1:0;};
+const KEY={arrowleft:'l',a:'l',arrowright:'r',d:'r',arrowup:'u',w:'u'};
 addEventListener('keydown',e=>{if(!S.active)return;const k=e.key.toLowerCase();
- if(k==='arrowleft'||k==='a'){keys.l=1;e.preventDefault();}else if(k==='arrowright'||k==='d'){keys.r=1;e.preventDefault();}else if(k==='escape'){stop();return;}else return;setSteer();});
-addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')keys.l=0;else if(k==='arrowright'||k==='d')keys.r=0;else return;setSteer();});
-const hold=(el,side)=>{const off=()=>{keys.l=keys.r=0;setSteer();};
- el.addEventListener('pointerdown',e=>{if(!S.active)return;e.preventDefault();const k=side||((e.clientX-box.getBoundingClientRect().left)<box.clientWidth/2?'l':'r');keys.l=keys.r=0;keys[k]=1;setSteer();});
+ if(k==='escape'){if(S.docked)endPlay();else stop();return;}
+ if(S.docked||e.target.closest&&e.target.closest('.sea-game'))return;
+ if(k==='enter'&&S.near&&S.near.lit&&S.near.game&&!e.target.closest('a,button')){e.preventDefault();play(S.near);return;}
+ if(KEY[k]){keys[KEY[k]]=1;e.preventDefault();setKeys();}});
+addEventListener('keyup',e=>{const k=KEY[e.key.toLowerCase()];if(k){keys[k]=0;setKeys();}});
+const hold=(el,side)=>{const off=()=>{if(side==='u')keys.u=0;else keys.l=keys.r=0;setKeys();};
+ el.addEventListener('pointerdown',e=>{if(!S.active||S.docked)return;e.preventDefault();const k=side||((e.clientX-box.getBoundingClientRect().left)<box.clientWidth/2?'l':'r');if(k!=='u')keys.l=keys.r=0;keys[k]=1;setKeys();});
  el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);};
-hold($('seaL'),'l'); hold($('seaR'),'r'); hold(canvas,null);
+hold($('seaL'),'l'); hold($('seaR'),'r'); hold($('seaGas'),'u'); hold(canvas,null);
 })();

@@ -99,6 +99,7 @@ h1{margin:0;font-weight:400;font-size:clamp(46px,6.6vw,64px);line-height:1.02;le
 .lk:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .ph{display:block;overflow:hidden;background:var(--line)}
 .me{display:block;width:100%;height:100%;object-fit:cover}
+.me:not([src]){display:none}
 .hd::after{content:"";display:block;clear:both}
 .ph{float:right;width:212px;aspect-ratio:1;border-radius:14px;margin:8px 0 12px 40px;box-shadow:0 10px 24px var(--shadow)}
 .bio{margin-top:20px}
@@ -214,6 +215,7 @@ section.sub{padding-top:40px}
 .sea-lbl b{display:block;font:500 20px/1.1 var(--serif)}
 .sea-lbl span{font-size:12px;color:rgba(255,255,255,.88)}
 .sea-lbl.seen b::after{content:" ✓";color:var(--gold)}
+.sea-lbl.won b::after{content:" ★";color:var(--gold)}
 .sea-start{position:absolute;inset:0;display:grid;place-content:end center;justify-items:center;gap:6px;padding:0 20px 26px;text-align:center;color:#fff;background:linear-gradient(transparent 50%,rgba(6,14,24,.55))}
 .sea-start .t{margin:0;font:400 clamp(28px,4.4vw,42px)/1.05 var(--serif);text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .sea-start .s{margin:0 0 8px;font-size:14px;color:rgba(255,255,255,.9)}
@@ -230,13 +232,53 @@ section.sub{padding-top:40px}
 .sea-card b{display:block;font:500 22px/1.1 var(--serif)}
 .sea-card span{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
 .sea-card .chip{flex:none}
+.sea-card .acts{display:flex;flex:none;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .sea-hint{padding:10px 14px;text-align:center}
 .sea-btn{position:absolute;bottom:14px;width:54px;height:54px;border:0;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 2px 10px var(--shadow);color:var(--ink);cursor:pointer;touch-action:none;display:none;place-items:center}
 .sea-btn svg{width:22px;height:22px}
-.sea-btn.l{left:14px}.sea-btn.r{right:14px}
+.sea-btn.l{left:14px}.sea-btn.r{right:14px}.sea-btn.g{left:calc(50% - 27px)}
 .sea.on .sea-btn{display:grid}
 @media (hover:hover) and (pointer:fine){.sea.on .sea-btn{display:none}.sea-card,.sea-hint{max-width:calc(100% - 28px)}}
 @media (max-width:700px){.sea{aspect-ratio:4/5}.sea-card,.sea-hint{bottom:80px;max-width:calc(100% - 28px)}}
+@media (pointer:coarse){.sea-card,.sea-hint{bottom:80px;max-width:calc(100% - 28px)}}
+/* the small game on each island: a panel over the sea, which keeps moving behind it */
+.sea.docked .sea-btn{display:none}
+.sea.docked .sea-goal,.sea.docked .sea-hud{opacity:.4}
+.sea-game{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-50%);margin-inline:auto;width:min(400px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;padding:14px 16px 16px;border-radius:16px;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--cardsh2);color:var(--ink);z-index:5;animation:fade .25s both;-webkit-user-select:none;user-select:none}
+.sg-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sg-top b{font:500 22px/1.1 var(--serif)}
+.sg-x{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:var(--hover);color:var(--ink);font-size:17px;line-height:1;cursor:pointer}
+.sg-note{margin:4px 0 12px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.sg-msg{min-height:18px;margin:10px 0 0;font-size:13px;text-align:center}
+.sea-game.won .sg-msg{color:var(--gold);font-weight:600}
+.sg-body{display:grid;gap:6px;justify-content:center}
+.sg-body button{font-family:var(--ui)}
+.sg-slide{grid-template-columns:repeat(3,84px)}
+.sg-tile{position:relative;width:84px;height:84px;border:0;border-radius:8px;background-color:#fff;background-size:300% 300%;background-repeat:no-repeat;cursor:pointer;box-shadow:0 1px 4px var(--shadow)}
+.sg-tile.gap{background:none;box-shadow:inset 0 0 0 1.5px var(--line);cursor:default}
+.sg-tile i{position:absolute;left:5px;top:4px;font:600 11px/1 var(--ui);color:#141414;opacity:.5}
+.sg-pairs{grid-template-columns:repeat(4,64px)}
+.sg-cardx{width:64px;height:64px;border:0;border-radius:10px;background:var(--link);font-size:28px;line-height:1;cursor:pointer;transition:background-color .15s}
+.sg-cardx.up{background:var(--hover)}
+.sg-cardx.ok{box-shadow:inset 0 0 0 2px var(--gold)}
+.sg-signal{grid-template-columns:repeat(4,60px);gap:12px;padding:8px 0}
+.sg-lamp{width:60px;height:60px;border:0;border-radius:50%;background:var(--line);cursor:pointer;transition:background-color .12s,box-shadow .12s}
+.sg-lamp.on{background:#ffd866;box-shadow:0 0 22px #ffcf55}
+.sg-order{grid-template-columns:minmax(0,270px)}
+.sg-step{display:flex;align-items:center;gap:10px;padding:9px 12px;border:0;border-radius:10px;background:var(--hover);color:var(--ink);font:500 14px/1.2 var(--ui);text-align:left;cursor:pointer}
+.sg-step i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--bg);font:600 12px/1 var(--ui)}
+.sg-step.ok{background:color-mix(in srgb,var(--gold) 20%,transparent)}
+.sg-quiz{grid-template-columns:minmax(0,340px)}
+.sg-q{margin:0 0 6px;font:500 17px/1.25 var(--serif)}
+.sg-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sg-opt{padding:11px 8px;border:0;border-radius:10px;background:var(--hover);color:var(--ink);font:500 14px/1 var(--ui);cursor:pointer}
+.sg-opt.ok{background:color-mix(in srgb,#3fbf7a 32%,transparent)}
+.sg-opt.no{background:color-mix(in srgb,#d9534f 30%,transparent)}
+.sg-grow{grid-template-columns:minmax(0,340px)}
+.sg-cv{display:block;width:100%;height:auto;border-radius:10px;background:var(--hover);touch-action:none}
+.sg-pad{display:none;grid-template-columns:repeat(4,1fr);gap:6px}
+.sg-pad button{height:42px;border:0;border-radius:10px;background:var(--hover);color:var(--ink);font-size:18px;touch-action:none}
+@media (pointer:coarse){.sg-pad{display:grid}}
 /* on phones the game takes the whole screen while you sail */
 .sea.on canvas{touch-action:none}
 .sea.full{position:fixed;inset:0;z-index:400;aspect-ratio:auto;border-radius:0;box-shadow:none}
