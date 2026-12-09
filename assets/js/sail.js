@@ -1,4 +1,4 @@
-/* Set Sail: a small sailing game for the foot of the homepage.
+/* Voyage: a small sailing game for the foot of the homepage.
    Needs three.js r128 (global THREE), the markup inside #sea, and window.SAIL written by index.html:
    {stars, papers, pubsUrl, places: [{name, full, kind, logo, text, date}], games: url, hi: {x, wechat, wechatNote}, gltf: url of the glTF loader, cat: url of the cat model}.
    It is loaded by site.js only when the visitor scrolls near it.

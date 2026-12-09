@@ -1,4 +1,4 @@
-/* Small games for the islands of Set Sail. Plain DOM and one 2D canvas, no libraries; fetched the first time a game is opened.
+/* Small games for the islands of Voyage. Plain DOM and one 2D canvas, no libraries; fetched the first time a game is opened.
    SailGames.open(kind, ctx, panel, onWin, onClose) fills `panel` with one game; SailGames.close() stops its timers and listeners.
    ctx = {name, text}. Kinds: mines (a mine-sweeping puzzle; the board grows with the degree named in ctx.text), pairs,
    signal (repeat a growing sequence), order (put five steps in sequence), fog (a brick-breaking game), grow (a snake-style game). */
