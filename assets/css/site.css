@@ -71,7 +71,8 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .dhome{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;border-radius:999px;color:var(--muted);white-space:nowrap;transition:background-color .2s,color .2s}
 .dhome:hover{background:var(--hover);color:var(--ink);text-decoration:none}
 .dhome svg{width:15px;height:15px}
-@media (max-width:700px){.dock{justify-content:flex-start}.dock nav{flex:1}.dock nav a{padding:9px 10px}}
+@media (max-width:700px){.dock{justify-content:flex-start;gap:2px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+  .dock nav{flex:1;justify-content:space-between}.dock nav a{padding:9px clamp(1px,.9vw,10px);font-size:clamp(10.6px,3.45vw,14px)}.dbtn{padding:0 8px}}
 /* wide screens: a left sidebar against the window edge, as on the current site */
 @media (min-width:1320px){
   html{scroll-padding-top:32px}
@@ -104,6 +105,10 @@ h1{margin:0;font-weight:400;font-size:clamp(46px,6.6vw,64px);line-height:1.02;le
 .ph{float:right;width:212px;aspect-ratio:1;border-radius:14px;margin:8px 0 12px 40px;box-shadow:0 10px 24px var(--shadow)}
 .bio{margin-top:20px}
 @media (max-width:640px){
+  body{font-size:17px}
+  h1{font-size:clamp(34px,9.8vw,40px)}
+  .pos{font-size:16px}
+  .lg{width:20px;height:20px}
   .page{padding-top:28px}
   .ph{width:118px;margin:4px 0 8px 16px}
   .pos span:not(:last-child)::after{display:none}
@@ -125,11 +130,11 @@ section.sub{padding-top:40px}
 .morebtn svg{width:14px;height:14px;transition:transform .25s}
 .morebtn[aria-expanded="true"] svg{transform:rotate(180deg)}
 @media (max-width:640px){
-  section{padding-top:52px}
-  h2{flex-wrap:wrap;gap:6px 12px}
+  section{padding-top:44px}
+  h2{flex-wrap:wrap;gap:6px 12px;font-size:25px;margin-bottom:12px}
   h2 small{flex-basis:100%;line-height:1.4}
   .cv{grid-template-columns:1fr;gap:0}
-  .cv dt{text-align:left;font-size:17px;margin-top:12px}
+  .cv dt{text-align:left;font-size:15px;margin-top:12px}
   .morebtn{margin-left:0}
 }
 
@@ -149,6 +154,9 @@ section.sub{padding-top:40px}
   .tbl .logo{grid-row:span 3;margin-top:1px}
   .tbl time{text-align:left}
   .tbl.plain li{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .tbl b{font-size:18px}.tbl .role{font-size:16px}.tbl time{font-size:15px}.tbl.plain li{font-size:16.5px}
 }
 
 /* project cards with a pointer-following sheen */
@@ -330,3 +338,10 @@ footer{margin-top:80px;padding:22px 0 calc(40px + env(safe-area-inset-bottom,0px
 .sheet pre{margin:0;white-space:pre-wrap;word-break:break-word;font:400 13px/1.55 var(--mono)}
 
 .toast{position:fixed;z-index:460;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:10px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font:500 13px/1 var(--ui);white-space:nowrap;animation:pop .25s both}
+
+/* phone type, for the rules that come after the first phone blocks: a step down, like the rest */
+@media (max-width:640px){
+  .pn{font-size:20px}.card p{font-size:16px;line-height:1.5}
+  .pub h3{font-size:20px}.by,.vn{font-size:16px}
+  .phd p{font-size:16px}.yr{padding-top:44px}
+}
