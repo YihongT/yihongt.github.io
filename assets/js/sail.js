@@ -176,14 +176,15 @@ function islandGeo(r,s){const g=new T.SphereGeometry(r,44,22),p=g.attributes.pos
   p.setXYZ(i,x*k,yy,z*k); const hh=yy+n*5;
   if(hh<-.4) col.push(.50,.44,.34); else if(hh<1.6) col.push(.90,.82,.63); else{const m=Math.min(1,(hh-1.6)/(r*.2));col.push(.42-.1*m,.58-.08*m,.30-.06*m);}}
  g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals();return g;}
-function pine(g,x,z,r,s){const y=islandTop(r,Math.hypot(x,z))-.3;add(g,new T.CylinderGeometry(.18*s,.26*s,2.2*s,6),mat.wood,x,y+1.1*s,z);
+function pine(g,x,z,r,s){const y=islandTop(r,Math.hypot(x,z))-.3;(g.userData.obs=g.userData.obs||[]).push([x,z,s]);   /* noted, so the cats walk round it */
+ add(g,new T.CylinderGeometry(.18*s,.26*s,2.2*s,6),mat.wood,x,y+1.1*s,z);
  for(let i=0;i<3;i++)add(g,new T.ConeGeometry((1.7-i*.42)*s,2.5*s,9),mat.pine,x,y+(2.6+i*1.5)*s,z);}
 
 const BUILD={
  home(g,r){ add(g,new T.CylinderGeometry(.4,.65,6,8),mat.wood,2,8,0); add(g,lump(4.2,1),mat.maple,2,13.6,0); add(g,lump(2.8,2),mat.maple,4.9,11.3,1.5); add(g,lump(2.4,3),mat.maple,-.7,11.5,-1.6);
   add(g,new T.SphereGeometry(1.7,14,10),mat.white,-5.5,6.4,2); add(g,new T.SphereGeometry(1.2,14,10),mat.white,-5.5,8.6,2); add(g,new T.SphereGeometry(.8,12,8),mat.white,-5.5,10.2,2);
   add(g,new T.ConeGeometry(.18,.9,6),mat.orange,-5.5,10.2,2.9).rotation.x=Math.PI/2; add(g,new T.BoxGeometry(2.4,.35,12),mat.wood,0,1.1,-17.5);
-  pine(g,7,-5,r,1); pine(g,-3,7,r,.85); return 15; },
+  pine(g,7,-5,r,1); pine(g,-3,7,r,.85); g.userData.obs.push([-5.5,2,1.9]); return 15; },                /* and round the snowman */
  reef(g,r){ for(let k=0;k<3;k++){const pts=[];for(let i=0;i<=12;i++){const u=i/12*2-1;pts.push(new T.Vector3(u*6.5,8.4+k*2.7+Math.sin(u*5.2)*.85,0));}add(g,new T.TubeGeometry(new T.CatmullRomCurve3(pts),60,.5,8),mat.red);}
   add(g,new T.CylinderGeometry(.2,.2,10,6),mat.wood,-6.5,8,0); add(g,new T.CylinderGeometry(.2,.2,10,6),mat.wood,6.5,8,0);
   for(let i=0;i<8;i++){const a=i/8*6.283+rnd();add(g,lump(1.8+rnd()*1.8,i,.7),mat.rock,Math.cos(a)*(20+rnd()*3),.1,Math.sin(a)*(20+rnd()*3));} pine(g,-5,-6,r,.9); pine(g,6,6,r,.8); return 16; },
@@ -222,7 +223,7 @@ const ISLES=[
 (CFG.places||[]).forEach((p,i)=>{const a=i*2.4,xy=POS[p.name]||[Math.sin(a)*400,Math.cos(a)*400];
  ISLES.push({id:'place'+i,build:p.kind==='school'?'school':'work',game:p.kind==='school'?'mines':'pairs',x:xy[0],z:xy[1],r:12.5,name:p.name,full:p.full,sub:p.date||'',text:[p.text,p.date].filter(Boolean).join(' · '),logo:p.logo});});
 const TARGETS=ISLES.slice(1), LIFT=1.5, lbls=$('seaLabels');
-ISLES.forEach((d,i)=>{const g=new T.Group();g.position.set(d.x,LIFT,d.z);d.seed=d.x*.01+i*1.7;add(g,islandGeo(d.r,d.seed),mat.land);d.top=BUILD[d.build](g,d.r,d);scene.add(g);d.g=g;d.lit=false;d.won=false;d.pop=0;
+ISLES.forEach((d,i)=>{const g=new T.Group();g.position.set(d.x,LIFT,d.z);d.seed=d.x*.01+i*1.7;add(g,islandGeo(d.r,d.seed),mat.land);d.top=BUILD[d.build](g,d.r,d);d.obs=g.userData.obs||[];scene.add(g);d.g=g;d.lit=false;d.won=false;d.pop=0;
  d.fire=glow(g,0,d.top+2.5,0,34,0xffc76a);
  d.mark=new T.Sprite(new T.SpriteMaterial({map:pillarTex,color:0xfff3d6,transparent:true,opacity:0,depthWrite:false,fog:false}));d.mark.center.set(.5,0);d.mark.position.set(0,d.top,0);d.mark.scale.set(16,170,1);g.add(d.mark);
  d.el=document.createElement('div');d.el.className='sea-lbl';const b=document.createElement('b');b.textContent=d.name;const s=document.createElement('span');s.textContent=d.sub;d.el.append(b,s);lbls.appendChild(d.el);});
@@ -295,24 +296,54 @@ function makeCat(gl,B){const o=gl.scene,g=new T.Group(),H0=.0302,mats=[];g.rotat
  const sh=add(g,new T.CircleGeometry(1.25,16),new T.MeshBasicMaterial({color:0x0a1410,transparent:true,opacity:.2,depthWrite:false}),0,.06,.1);sh.rotation.x=-Math.PI/2;sh.scale.y=1.6;
  const mixer=new T.AnimationMixer(o),act={};gl.animations.forEach(a=>{act[/walk/i.test(a.name)?'walk':'idle']=mixer.clipAction(a);});
  if(!act.walk||!act.idle)return null;act.idle.play();act.walk.play();act.walk.setEffectiveWeight(0);
- g.visible=false;return {g,mixer,act,mats,x:0,z:0,h:0,tx:0,tz:0,wait:0,run:0,go:0,hop:0,k:0};}
+ g.visible=false;return {g,mixer,act,mats,x:0,z:0,h:0,ta:0,tq:0,wait:0,run:0,walked:0,held:0,go:0,hop:0,k:0};}
 function loadCats(){if(!CFG.cat||!CFG.gltf)return;const sc=document.createElement('script');sc.src=CFG.gltf;
  sc.onload=()=>{fetch(CFG.cat).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(buf=>{BREEDS.forEach((B,i)=>new T.GLTFLoader().parse(buf.slice(0),'',gl=>{const c=makeCat(gl,B);if(c)cats[i]=c;},()=>{}));}).catch(()=>{});};
  document.head.appendChild(sc);}
-function placeCats(d){catIsle=d;const a0=Math.random()*6.283;cats.forEach((c,i)=>{d.g.add(c.g);const a=a0+i*.7,q=d.r*(.56+.08*i);c.x=c.tx=Math.cos(a)*q;c.z=c.tz=Math.sin(a)*q;c.h=a;c.wait=.6+i*.7;c.run=0;});}
+/* The cats keep to a ring of open ground round the buildings, between RIN and ROUT of the island's radius, and walk along it.
+   A tree (or the snowman, or the other cat when it is standing) is a disc they may not enter; where one lies across the ring
+   it leaves a lane on its inner side, its outer side, or both. */
+const CATR=.95, RIN=.53, ROUT=.78;
+/* along the ray at angle a, the allowed distance from the island's middle nearest to q, given a disc of radius R at (bx,bz) */
+function catLane(d,a,q,bx,bz,R){const ux=Math.cos(a),uz=Math.sin(a),m=ux*bx+uz*bz,k=m*m-(bx*bx+bz*bz)+R*R;if(k<=0)return q;
+ const w=Math.sqrt(k),lo=m-w,hi=m+w;if(q<=lo||q>=hi)return q;
+ const inOK=lo>=d.r*RIN,outOK=hi<=d.r*ROUT;return inOK&&outOK?(q-lo<hi-q?lo:hi):outOK?hi:inOK?lo:(q-lo<hi-q?lo:hi);}
+/* q at angle a, moved out of every disc (each taken `pad` larger) and kept on the ring; a few passes, since leaving one disc can enter another */
+function catClear(d,a,q,o,pad){for(let n=0;n<3;n++){const q0=q;for(const b of d.obs)q=catLane(d,a,q,b[0],b[1],b[2]+CATR+pad);q=catLane(d,a,q,o.x,o.z,1.7+pad);
+  q=Math.max(d.r*RIN,Math.min(d.r*ROUT,q));if(q===q0)break;}return q;}
+/* may it be at (x,z)? on the ring, outside every tree, not on top of the other cat */
+function catOK(d,x,z,o){const q=Math.hypot(x,z);if(q<d.r*RIN-.001||q>d.r*ROUT+.001||Math.hypot(x-o.x,z-o.z)<1.699)return false;
+ for(const b of d.obs)if(Math.hypot(x-b[0],z-b[1])<b[2]+CATR-.001)return false;return true;}
+function catFree(d,x,z,o){const q=Math.hypot(x,z);if(q<d.r*.56||q>d.r*.75)return false;
+ for(const b of d.obs)if(Math.hypot(x-b[0],z-b[1])<b[2]+CATR+.5)return false;
+ return !o||Math.hypot(x-o.x,z-o.z)>2.4;}
+/* its next spot: a stretch along the ring, or now and then a dash up to the other cat. Only a spot it can stand on is taken. */
+function catPick(c,o,d){const mine=Math.atan2(c.z,c.x),oa=Math.atan2(o.z,o.x),oq=Math.hypot(o.x,o.z);
+ for(let n=0;n<12;n++){let a,q,run;
+  if(n<3&&Math.random()<.3&&Math.abs(wrap(oa-mine))<1.3&&Math.abs(wrap(oa-mine))*oq>4){a=oa-Math.sign(wrap(oa-mine))*2.9/oq;q=oq;run=1;}   /* it stops just short of the other one */
+  else{a=mine+(Math.random()<.5?-1:1)*(.35+Math.random()*.85);q=d.r*(.58+Math.random()*.14);run=Math.random()<.3?1:0;}
+  if(catFree(d,Math.cos(a)*q,Math.sin(a)*q,o)){c.ta=a;c.tq=q;c.run=run;c.walked=0;return true;}}
+ return false;}
+/* one step towards that spot: it heads for a point a pace or two ahead along the ring, already clear of whatever is in the way.
+   A step that would put it inside a tree or onto the other cat is not taken; boxed in for half a second, or ten seconds on the way, it stands instead. */
+function catStep(c,o,d,dt){const a=Math.atan2(c.z,c.x),q=Math.hypot(c.x,c.z),da=wrap(c.ta-a),arc=Math.abs(da)*q;c.walked+=dt;
+ if(arc<.35||c.walked>10||c.held>.5){c.held=0;c.wait=c.run?.6+Math.random():1.2+Math.random()*3;return;}
+ const ca=a+Math.sign(da)*Math.min(Math.abs(da),1.5/q),cq=catClear(d,ca,q+Math.max(-1.5,Math.min(1.5,c.tq-q)),o,.3);
+ const dx=Math.cos(ca)*cq-c.x,dz=Math.sin(ca)*cq-c.z,far=Math.hypot(dx,dz)||1,st=Math.min(far,(c.run?5.5:2.1)*dt),x0=c.x,z0=c.z;
+ let x=c.x+dx/far*st,z=c.z+dz/far*st;const a2=Math.atan2(z,x),q2=catClear(d,a2,Math.hypot(x,z),o,0);x=Math.cos(a2)*q2;z=Math.sin(a2)*q2;
+ if(!catOK(d,x,z,o)){c.held+=dt;return;}
+ c.x=x;c.z=z;const mx=x-x0,mz=z-z0,moved=Math.hypot(mx,mz);c.held=moved<st*.25?c.held+dt:0;
+ if(moved>st*.2)c.h+=wrap(Math.atan2(mx,mz)-c.h)*Math.min(1,dt*8);}                 /* it faces the way it is actually going */
+function placeCats(d){catIsle=d;cats.forEach((c,i)=>{d.g.add(c.g);let a,q,n=0;do{a=Math.random()*6.283;q=d.r*(.58+Math.random()*.12);}while(++n<60&&!catFree(d,Math.cos(a)*q,Math.sin(a)*q,i?cats[0]:null));
+  c.x=Math.cos(a)*q;c.z=Math.sin(a)*q;c.h=a;c.wait=.6+i*.7;c.run=0;c.walked=0;c.held=0;});}
 function moveCats(dt,t){if(!cats[0]||!cats[1])return;let near=S.docked,best=1e9;
  if(!near)for(const d of ISLES){const q=Math.hypot(S.x-d.x,S.z-d.z)-d.r;if(q<85&&q<best){best=q;near=d;}}
  if(near&&near!==catIsle&&cats[0].k<.03)placeCats(near);                          /* they leave one island before they turn up on the next */
  const show=near&&near===catIsle?1:0,d=catIsle;
  cats.forEach((c,i)=>{c.k=ease(c.k,show,show?3:6,dt);c.g.visible=c.k>.02;if(!c.g.visible)return;const o=cats[1-i];
   if(c.wait>0){c.wait-=dt;c.h+=wrap(Math.atan2(S.x-d.x-c.x,S.z-d.z-c.z)-c.h)*Math.min(1,dt*2.5);          /* standing: it turns to watch the boat */
-   if(c.wait<=0){const mine=Math.atan2(c.z,c.x);
-    if(Math.random()<.3&&Math.abs(wrap(Math.atan2(o.z,o.x)-mine))<1.3){c.tx=o.x+(Math.random()-.5)*3;c.tz=o.z+(Math.random()-.5)*3;c.run=1;}   /* now and then it dashes at the other one */
-    else{const a=mine+(Math.random()<.5?-1:1)*(.4+Math.random()*.8),q=d.r*(.53+Math.random()*.17);c.tx=Math.cos(a)*q;c.tz=Math.sin(a)*q;c.run=Math.random()<.3?1:0;}}}
-  else{const dx=c.tx-c.x,dz=c.tz-c.z,far=Math.hypot(dx,dz);
-   if(far<.3)c.wait=c.run?.6+Math.random():1.2+Math.random()*3;
-   else{const st=Math.min(far,(c.run?5.5:2.1)*dt);c.h+=wrap(Math.atan2(dx,dz)-c.h)*Math.min(1,dt*7);c.x+=dx/far*st;c.z+=dz/far*st;
-    const q=Math.hypot(c.x,c.z),lim=Math.max(d.r*.5,Math.min(d.r*.72,q));c.x*=lim/q;c.z*=lim/q;}}                 /* kept on the ring of open ground around the buildings */
+   if(c.wait<=0&&!catPick(c,o,d))c.wait=.5;}                                        /* nowhere good this time: it tries again in a moment */
+  else catStep(c,o,d,dt);
   const moving=c.wait<=0,fx=Math.sin(c.h),fz=Math.cos(c.h);c.go=ease(c.go,moving?1:0,7,dt);c.hop=Math.max(0,c.hop-dt);
   c.mats.forEach(m=>{m.emissiveIntensity=.24*S.night;});                             /* a little of their own light at night, or they vanish */
   c.act.walk.setEffectiveWeight(c.go);c.act.idle.setEffectiveWeight(1-c.go);c.act.walk.timeScale=c.run?3.3:1.7;c.mixer.update(dt);
