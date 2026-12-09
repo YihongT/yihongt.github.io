@@ -1,6 +1,6 @@
 /* Set Sail: a small sailing game for the foot of the homepage.
    Needs three.js r128 (global THREE), the markup inside #sea, and window.SAIL written by index.html:
-   {stars, papers, pubsUrl, places: [{name, full, kind, logo, text, date}], quiz: [{t, v}], games: url}.
+   {stars, papers, pubsUrl, places: [{name, full, kind, logo, text, date}], games: url}.
    It is loaded by site.js only when the visitor scrolls near it.
    The goal: light the beacon on every island, in any order; the arrow at the top points to the nearest one still dark.
    Each island also has a small game (sail-games.js, fetched the first time one is opened) that wins a star.
@@ -210,14 +210,14 @@ const BUILD={
 const stars=CFG.stars||{};
 const POS={ServiceNow:[-96,-46],McGill:[-78,84],Mila:[96,58],HKU:[332,74],PolyU:[348,-84],TuTu:[300,-206],BUPT:[44,-332],MIT:[-48,336]};
 const ISLES=[
- {id:'montreal',build:'home',x:0,z:0,r:17,name:'Montréal',sub:'home port',text:'🍁 Where the work happens ☃️'},
+ {id:'montreal',build:'home',x:0,z:0,r:17,name:'Montréal',sub:'home port',text:'🍁 Where I live and work these days ☃️'},
  {id:'reef',build:'reef',game:'signal',x:170,z:-90,r:15,pad:11,name:'Reef',sub:'★ '+(stars.Reef||'7.6k'),text:'Infrastructure for continually self-improving agents',href:'https://github.com/Human-Agent-Society/reef',go:'GitHub'},
  {id:'coral',build:'coral',game:'grow',x:-165,z:-120,r:15,name:'CORAL',sub:'★ '+(stars.CORAL||'1.2k'),text:'Autonomous multi-agent evolution for open-ended discovery',href:'https://github.com/Human-Agent-Society/CORAL',go:'GitHub'},
  {id:'coauto',build:'coauto',game:'order',x:-110,z:180,r:14,name:'CoAutoResearch',sub:'★ '+(stars.CoAutoResearch||'119'),text:'Autonomous research experiments with human oversight',href:'https://github.com/YihongT/CoAutoResearch',go:'GitHub'},
- {id:'light',build:'light',game:'quiz',x:150,z:165,r:13,name:'The Lighthouse',sub:(CFG.papers||38)+' papers',text:'Every publication, newest first',href:CFG.pubsUrl||'/publications',go:'Read'}
+ {id:'light',build:'light',game:'fog',x:150,z:165,r:13,name:'The Lighthouse',sub:(CFG.papers||38)+' papers',text:'Everything I have published, newest first',href:CFG.pubsUrl||'/publications',go:'Read'}
 ];
 (CFG.places||[]).forEach((p,i)=>{const a=i*2.4,xy=POS[p.name]||[Math.sin(a)*400,Math.cos(a)*400];
- ISLES.push({id:'place'+i,build:p.kind==='school'?'school':'work',game:p.kind==='school'?'slide':'pairs',x:xy[0],z:xy[1],r:12.5,name:p.name,full:p.full,sub:p.date||'',text:[p.text,p.date].filter(Boolean).join(' · '),logo:p.logo});});
+ ISLES.push({id:'place'+i,build:p.kind==='school'?'school':'work',game:p.kind==='school'?'mines':'pairs',x:xy[0],z:xy[1],r:12.5,name:p.name,full:p.full,sub:p.date||'',text:[p.text,p.date].filter(Boolean).join(' · '),logo:p.logo});});
 const TARGETS=ISLES.slice(1), LIFT=1.5, lbls=$('seaLabels');
 ISLES.forEach((d,i)=>{const g=new T.Group();g.position.set(d.x,LIFT,d.z);add(g,islandGeo(d.r,d.x*.01+i*1.7),mat.land);d.top=BUILD[d.build](g,d.r,d);scene.add(g);d.g=g;d.lit=false;d.won=false;d.pop=0;
  d.fire=glow(g,0,d.top+2.5,0,34,0xffc76a);
@@ -285,14 +285,14 @@ function stats(){stat.textContent=`${S.stage}/${TARGETS.length} beacons · ★ $
 function lightUp(d){d.lit=true;d.pop=1;d.el.classList.add('seen');S.stage++;S.hold=0;islandCard(d);stats();
  if(S.stage===TARGETS.length){S.done=true;S.doneAt=S.t;let best=0;try{best=+localStorage.getItem('yt-sail-best')||0;if(!best||S.time<best){best=S.time;localStorage.setItem('yt-sail-best',String(S.time));}}catch(e){}S.best=best;}}
 function finale(){S.final=true;const b=chip('button','Sail again');b.addEventListener('click',()=>{reset();start();});
- showCard('Every beacon is lit',`${clock(S.time)} at sea${S.best&&S.best<S.time?' · best '+clock(S.best):''} · ★ ${S.got}/${TARGETS.length}`,[b]);}
+ showCard('That is my whole ocean',`Thanks for sailing by · ${clock(S.time)} at sea${S.best&&S.best<S.time?' · best '+clock(S.best):''} · ★ ${S.got}/${TARGETS.length}`,[b]);}
 function reset(){Object.assign(S,{x:0,z:-40,h:1.86,v:0,steer:0,gas:0,near:null,tgt:null,docked:null,got:0,irons:0,stage:0,time:0,hold:0,done:false,final:false});
  ISLES.forEach(d=>{d.lit=false;d.won=false;d.pop=0;d.el.classList.remove('seen','won');});panel.hidden=true;showCard(null);}
 let gamesReady=null;
 function loadGames(){if(window.SailGames)return Promise.resolve();
  if(!gamesReady)gamesReady=new Promise((ok,no)=>{const s=document.createElement('script');s.src=CFG.games||'/assets/js/sail-games.js';s.onload=ok;s.onerror=()=>{gamesReady=null;no();};document.head.appendChild(s);});return gamesReady;}
 function play(d){if(S.docked||!d.game)return;loadGames().then(()=>{S.docked=d;S.steer=S.gas=0;keys.l=keys.r=keys.u=0;showCard(null);hint.hidden=true;box.classList.add('docked');
- window.SailGames.open(d.game,{name:d.full||d.name,logo:d.logo,quiz:CFG.quiz||[]},panel,()=>{if(!d.won){d.won=true;S.got++;d.el.classList.add('won');stats();}},endPlay);}).catch(()=>{});}
+ window.SailGames.open(d.game,{name:d.full||d.name,text:d.text},panel,()=>{if(!d.won){d.won=true;S.got++;d.el.classList.add('won');stats();}},endPlay);}).catch(()=>{});}
 function endPlay(){const d=S.docked;S.docked=null;if(window.SailGames)window.SailGames.close();panel.hidden=true;panel.textContent='';box.classList.remove('docked');if(d&&S.active&&!S.done)islandCard(d);canvas.focus({preventScroll:true});}
 
 function update(dt){S.t+=dt;const t=S.t, wind=WIND+Math.sin(t*.045)*.22;          /* the direction the true wind blows from; it backs and veers a little */
@@ -365,8 +365,8 @@ function update(dt){S.t+=dt;const t=S.t, wind=WIND+Math.sin(t*.045)*.22;        
 }
 
 /* ---------- loop: runs only while the game is on screen. Frame times are smoothed so motion stays even, and if frames stay slow the picture is drawn a little smaller. ---------- */
-let raf=0,last=0,visible=false,dts=1/60,ft=16,slow=0,frames=0;
-function frame(now){raf=0;if(!visible)return;const raw=Math.min(100,now-last||16);last=now;dts+=(Math.min(.05,raw/1000)-dts)*.3;update(dts);renderer.render(scene,cam);
+let raf=0,last=0,visible=false,dts=1/60,ft=16,slow=0,frames=0,odd=0;
+function frame(now){raf=0;if(!visible)return;const raw=Math.min(100,now-last||16);last=now;dts+=(Math.min(.05,raw/1000)-dts)*.3;update(dts);if(!S.docked||(odd^=1))renderer.render(scene,cam);   /* behind an island's game the sea is drawn every other frame, to leave the game room */
  if(++frames>90){ft+=(raw-ft)*.05;if(ft>27&&PR>.8){if(++slow>50){slow=0;ft=16;PR=Math.max(.8,PR*.85);renderer.setPixelRatio(PR);resize();}}else slow=0;}
  if(S.active||!reduce)raf=requestAnimationFrame(frame);}
 const kick=()=>{if(!raf&&visible){last=performance.now();raf=requestAnimationFrame(frame);}};

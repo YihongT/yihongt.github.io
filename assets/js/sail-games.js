@@ -1,30 +1,38 @@
 /* Small games for the islands of Set Sail. Plain DOM and one 2D canvas, no libraries; fetched the first time a game is opened.
    SailGames.open(kind, ctx, panel, onWin, onClose) fills `panel` with one game; SailGames.close() stops its timers and listeners.
-   ctx = {name, logo, quiz}. Kinds: slide (tile puzzle of the island's logo), pairs, signal (repeat a growing sequence),
-   order (put five steps in sequence), quiz (which venue?), grow (a snake-style game: steer a growing coral branch). */
+   ctx = {name, text}. Kinds: mines (a mine-sweeping puzzle; the board grows with the degree named in ctx.text), pairs,
+   signal (repeat a growing sequence), order (put five steps in sequence), fog (a brick-breaking game), grow (a snake-style game). */
 (function(){
 const h=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(tag==='button')e.type='button';return e;};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 const META={
- slide:['Rebuild the crest','Press a tile next to the gap to slide it over. Put all eight back in order.'],
+ mines:['Chart the shoals','The computer-lab classic. Open every square of clear water; a number counts the rocks touching it. Right-click or long-press to mark a rock.'],
  pairs:['Find the pairs','Turn two cards at a time. Find all six pairs.'],
  signal:['Repeat the signal','Watch the lamps, then press them in the same order. One step longer each round.'],
  order:['Run the study','Press the five steps of a study in the order they happen.'],
- quiz:['Which venue?','Five papers. Pick where each one appeared; four right wins.'],
+ fog:['Clear the fog','Bounce the light off your paddle to break every bank of fog. Move the pointer, drag, or use ← →; press to send the light up. Three lights.'],
  grow:['Grow the coral','Steer the growing branch to ten polyps without hitting the edge or itself. Arrow keys, a swipe, or the pad.']
 };
 const GAMES={
- slide(body,ctx,win){const N=3,tiles=[0,1,2,3,4,5,6,7,8];let blank=8,moves=0,done=false,prev=-1,art='';
-  const nb=i=>{const r=i/N|0,c=i%N,o=[];if(r>0)o.push(i-N);if(r<N-1)o.push(i+N);if(c>0)o.push(i-1);if(c<N-1)o.push(i+1);return o;};
-  const slideTo=j=>{tiles[blank]=tiles[j];tiles[j]=8;prev=blank;blank=j;};
-  for(let k=0;k<80||tiles.every((v,i)=>v===i);k++){const o=nb(blank).filter(i=>i!==prev);slideTo(o[Math.random()*o.length|0]);}   /* shuffled by legal moves, so it can always be solved */
-  const draw=()=>{body.textContent='';tiles.forEach((v,i)=>{const gap=v===8&&!done,b=h('button','sg-tile'+(gap?' gap':''));b.dataset.v=v;b.setAttribute('aria-label',gap?'gap':'tile '+(v+1));
-   if(!gap){if(art){b.style.backgroundImage='url("'+art+'")';b.style.backgroundPosition=(v%N)*50+'% '+(v/N|0)*50+'%';}if(!done||!art)b.appendChild(h('i',null,String(v+1)));}
-   b.onclick=()=>{if(done||!nb(i).includes(blank))return;slideTo(i);moves++;if(tiles.every((x,k)=>x===k)){done=true;draw();win('Rebuilt in '+moves+' moves. A star for the log.');}else draw();};
-   body.appendChild(b);});};
-  draw();
-  if(ctx.logo){const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas'),x=c.getContext('2d'),k=Math.min(212/im.width,212/im.height),w=im.width*k,hh=im.height*k;   /* the crest, whole and undistorted, on a square white card */
-    c.width=c.height=252;x.fillStyle='#fff';x.fillRect(0,0,252,252);x.drawImage(im,126-w/2,126-hh/2,w,hh);art=c.toDataURL();}catch(e){art=ctx.logo;}draw();};im.src=ctx.logo;}},
+ mines(body,ctx,win,say){const t=ctx.text||'',lv=/ph\.?\s?d/i.test(t)?2:/\bm\.?\s?(phil|sc|s|eng|a)\b|master/i.test(t)?1:0,N=[6,7,8][lv],R=[5,8,10][lv],cells=[];   /* a bigger chart for a higher degree */
+  let rocks=null,open=0,over=false,done=false,marking=false,lp=0,held=false;
+  body.style.gridTemplateColumns='repeat('+N+',34px)';
+  const nb=i=>{const r=i/N|0,c=i%N,o=[];for(let y=r-1;y<=r+1;y++)for(let x=c-1;x<=c+1;x++)if(y>=0&&x>=0&&y<N&&x<N&&(y!==r||x!==c))o.push(y*N+x);return o;};
+  const lay=first=>{const keep=nb(first).concat(first);rocks=new Set(shuffle(cells.map((b,i)=>i).filter(i=>!keep.includes(i))).slice(0,R));body.dataset.rocks=[...rocks].join(',');};   /* the first square and its neighbours are always clear */
+  const show=i=>{const b=cells[i];if(b.classList.contains('open'))return;b.className='sg-cell open';open++;const n=nb(i).filter(j=>rocks.has(j)).length;if(n){b.textContent=n;b.dataset.n=n;}else nb(i).forEach(show);};
+  const mark=i=>{if(!over&&!cells[i].classList.contains('open'))cells[i].classList.toggle('flag');};
+  const fresh=()=>{rocks=null;open=0;over=false;delete body.dataset.rocks;cells.forEach(b=>{b.className='sg-cell';b.textContent='';delete b.dataset.n;});say('');};
+  const press=i=>{const b=cells[i];if(done)return;if(over){fresh();return;}if(marking){mark(i);return;}if(b.classList.contains('open')||b.classList.contains('flag'))return;
+   if(!rocks)lay(i);
+   if(rocks.has(i)){over=true;rocks.forEach(j=>{cells[j].className='sg-cell rock';});b.classList.add('hit');say('You struck a rock. Press any square for a new chart.');return;}
+   show(i);if(open===N*N-R){over=done=true;rocks.forEach(j=>cells[j].classList.add('flag'));win('The channel is charted. A star for the log.');}};
+  for(let i=0;i<N*N;i++){const b=h('button','sg-cell');b.setAttribute('aria-label','square '+(i+1));
+   b.onpointerdown=e=>{held=false;clearTimeout(lp);if(e.pointerType!=='mouse')lp=setTimeout(()=>{held=true;mark(i);},450);};
+   b.onpointerup=b.onpointerleave=b.onpointercancel=()=>clearTimeout(lp);
+   b.onclick=()=>{if(held){held=false;return;}press(i);};b.oncontextmenu=e=>{e.preventDefault();mark(i);};
+   cells.push(b);body.appendChild(b);}
+  const tool=h('button','sg-tool','⚑ Mark rocks');tool.setAttribute('aria-pressed','false');tool.onclick=()=>{marking=!marking;tool.setAttribute('aria-pressed',String(marking));};body.after(tool);
+  return ()=>clearTimeout(lp);},
  pairs(body,ctx,win){const sym=['🤖','📈','🧠','🛰️','🚗','🗺️'],cards=shuffle(sym.concat(sym));let open=[],left=sym.length,turns=0,lock=false,timer=0;
   cards.forEach(s=>{const b=h('button','sg-cardx');b.dataset.s=s;b.setAttribute('aria-label','card');
    b.onclick=()=>{if(lock||b.classList.contains('up'))return;b.classList.add('up');b.textContent=s;open.push(b);if(open.length<2)return;turns++;const p=open[0],q=open[1];open=[];
@@ -48,19 +56,35 @@ const GAMES={
    b.onclick=()=>{if(b.classList.contains('ok')||at===steps.length)return;if(i!==at){say('That step comes later. Start again.');reset();return;}
     b.classList.add('ok');b.firstChild.textContent=String(++at);say('');if(at===steps.length)win('That is a study. A star for the log.');};
    body.appendChild(b);});},
- quiz(body,ctx,win,say){const short=v=>{const m=v.match(/\(([^()]+)\)(?!.*\()/);return m?m[1]:/Research Part C/.test(v)?'TR-C':v.split(/[\s:,]+/).slice(0,2).join(' ');};
-  const all=(ctx.quiz||[]).map(q=>({t:q.t,v:short(q.v)})),venues=all.map(q=>q.v).filter((v,i,a)=>a.indexOf(v)===i);
-  if(all.length<5||venues.length<4)return GAMES.pairs(body,ctx,win,say);
-  const qs=shuffle(all.slice()).slice(0,5);let n=0,right=0,timer=0;
-  const ask=()=>{body.textContent='';
-   if(n===qs.length){if(right>=qs.length-1){win(right+' of '+qs.length+'. A star for the log.');return;}
-    say(right+' of '+qs.length+'. Four are needed.');const b=h('button','chip','Try again');b.onclick=()=>{n=right=0;shuffle(qs);say('');ask();};body.appendChild(b);return;}
-   const q=qs[n],row=h('div','sg-opts');body.appendChild(h('p','sg-q',q.t));
-   shuffle([q.v].concat(shuffle(venues.filter(v=>v!==q.v)).slice(0,3))).forEach(v=>{const b=h('button','sg-opt',v);if(v===q.v)b.dataset.ok=1;
-    b.onclick=()=>{if(row.dataset.done)return;row.dataset.done=1;const ok=v===q.v;b.classList.add(ok?'ok':'no');if(ok)right++;else row.querySelector('[data-ok]').classList.add('ok');
-     say((n+1)+' of '+qs.length);timer=setTimeout(()=>{n++;ask();},ok?550:1300);};row.appendChild(b);});
-   body.appendChild(row);};
-  ask();return ()=>clearTimeout(timer);},
+ fog(body,ctx,win,say){const W=340,H=250,COLS=7,ROWS=4,GAP=4,BW=(W-20-GAP*(COLS-1))/COLS,BH=13,TOP=30,PW=66,PH=7,PY=H-16,R=5,SP=215,FOG=['#6f97bd','#86a9c9','#9dbbd5','#b4cde1'];
+  const cv=h('canvas','sg-cv'),g=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;g.scale(dpr,dpr);body.appendChild(cv);
+  let bricks,px=W/2,bx,by,vx=0,vy=0,lives,stuck=true,over=false,raf=0,last=0,L=0,Rt=0;
+  const lim=x=>Math.max(PW/2,Math.min(W-PW/2,x)),rr=(x,y,w,hh,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,hh,r);else g.rect(x,y,w,hh);g.fill();};
+  const setup=()=>{bricks=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)bricks.push({x:10+c*(BW+GAP),y:TOP+r*(BH+GAP),r});lives=3;stuck=true;};
+  const launch=()=>{if(over||!stuck)return;stuck=false;const a=Math.random()*.9-.45;vx=SP*Math.sin(a);vy=-SP*Math.cos(a);say('');};
+  const draw=()=>{const ink=getComputedStyle(cv).color;g.clearRect(0,0,W,H);
+   bricks.forEach(b=>{g.fillStyle=FOG[b.r];rr(b.x,b.y,BW,BH,4);});
+   g.fillStyle=ink;rr(px-PW/2,PY,PW,PH,3.5);for(let i=0;i<lives;i++){g.beginPath();g.arc(13+i*12,14,3.5,0,6.283);g.fill();}                       /* the paddle, and the lights left */
+   g.fillStyle='#8a8580';g.font='500 12px system-ui,sans-serif';g.textAlign='right';g.fillText((ROWS*COLS-bricks.length)+' / '+ROWS*COLS,W-8,18);
+   g.fillStyle='rgba(224,165,49,.28)';g.beginPath();g.arc(bx,by,R+3.5,0,6.283);g.fill();g.fillStyle='#e0a531';g.beginPath();g.arc(bx,by,R,0,6.283);g.fill();};   /* the light */
+  const step=dt=>{px=lim(px+(Rt-L)*320*dt);if(stuck){bx=px;by=PY-R-1;return;}
+   const n=Math.max(1,Math.ceil(SP*dt/3)),q=dt/n;                                   /* short steps, so the light never jumps through a brick */
+   for(let k=0;k<n;k++){bx+=vx*q;by+=vy*q;
+    if(bx<R){bx=R;vx=Math.abs(vx);}else if(bx>W-R){bx=W-R;vx=-Math.abs(vx);}if(by<R){by=R;vy=Math.abs(vy);}
+    if(vy>0&&by+R>=PY&&by+R<=PY+PH+5&&bx>px-PW/2-R&&bx<px+PW/2+R){const a=Math.max(-1,Math.min(1,(bx-px)/(PW/2)))*1.05;vx=SP*Math.sin(a);vy=-SP*Math.cos(a);by=PY-R;}   /* where it lands on the paddle sets the angle */
+    for(let i=0;i<bricks.length;i++){const b=bricks[i];if(bx+R>b.x&&bx-R<b.x+BW&&by+R>b.y&&by-R<b.y+BH){
+     if(Math.min(bx+R-b.x,b.x+BW-bx+R)<Math.min(by+R-b.y,b.y+BH-by+R))vx=-vx;else vy=-vy;bricks.splice(i,1);body.dataset.left=bricks.length;break;}}
+    if(!bricks.length){over=true;win('The fog has lifted. A star for the log.');return;}
+    if(by>H+R*2){if(--lives>0){stuck=true;say(lives+(lives>1?' lights':' light')+' left. Press to send one up.');}else{setup();say('The light went out. Press to light it again.');}return;}}};
+  const tick=now=>{const dt=Math.min(.034,(now-last)/1000||0);last=now;if(!over)step(dt);draw();if(!over)raf=requestAnimationFrame(tick);};
+  const at=e=>{const r=cv.getBoundingClientRect();px=lim((e.clientX-r.left)/r.width*W);};
+  cv.onpointermove=at;cv.onpointerdown=e=>{at(e);launch();};
+  const KEYS={arrowleft:'l',a:'l',arrowright:'r',d:'r'};
+  const kd=e=>{const k=e.key.toLowerCase();if(KEYS[k]){e.preventDefault();if(KEYS[k]==='l')L=1;else Rt=1;launch();}else if(k===' '||k==='arrowup'||k==='w'){e.preventDefault();launch();}};
+  const ku=e=>{const k=KEYS[e.key.toLowerCase()];if(k==='l')L=0;else if(k==='r')Rt=0;};
+  addEventListener('keydown',kd);addEventListener('keyup',ku);
+  setup();bx=px;by=PY-R-1;say('Press to send the light up.');last=performance.now();raf=requestAnimationFrame(tick);
+  return ()=>{over=true;cancelAnimationFrame(raf);removeEventListener('keydown',kd);removeEventListener('keyup',ku);};},
  grow(body,ctx,win,say){const W=17,H=12,C=20,GOAL=10,cv=h('canvas','sg-cv'),g=cv.getContext('2d'),pad=h('div','sg-pad');cv.width=W*C;cv.height=H*C;body.append(cv,pad);
   let snake,dir,next,food,score,timer=0,running=false,over=false;
   const hit=(x,y)=>snake.some(s=>s[0]===x&&s[1]===y);
