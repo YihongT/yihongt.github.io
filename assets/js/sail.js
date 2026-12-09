@@ -167,9 +167,10 @@ function sign(g,url,y){const c=document.createElement('canvas');c.width=c.height
  add(g,new T.CylinderGeometry(.14,.14,y,6),mat.wood,0,y/2,0);return sp;}
 function lump(r,s,sy){const g=new T.SphereGeometry(r,14,10),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+Math.sin(x*4.6/r+s)*Math.cos(z*4.2/r+s*1.7)*.16+Math.sin(y*6.2/r+s)*.08;p.setXYZ(i,x*k,y*k*(sy||1),z*k);}g.computeVertexNormals();return g;}
 const islandTop=(r,d)=>r*.36*Math.sqrt(Math.max(0,1-(d/r)*(d/r)))+.3;
+const bumps=(nx,nz,s)=>Math.sin(nx*3.3+s)*Math.cos(nz*2.9+s*1.7)*.15+Math.sin(nx*7.1+nz*5.3+s*2.3)*.06+Math.sin(nz*11.3-nx*9.1+s)*.025;
 function islandGeo(r,s){const g=new T.SphereGeometry(r,44,22),p=g.attributes.position,col=[];
  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),nx=x/r,nz=z/r;
-  const n=Math.sin(nx*3.3+s)*Math.cos(nz*2.9+s*1.7)*.15+Math.sin(nx*7.1+nz*5.3+s*2.3)*.06+Math.sin(nz*11.3-nx*9.1+s)*.025, k=1+n, yy=y*k*.36+.3;
+  const n=bumps(nx,nz,s), k=1+n, yy=y*k*.36+.3;
   p.setXYZ(i,x*k,yy,z*k); const hh=yy+n*5;
   if(hh<-.4) col.push(.50,.44,.34); else if(hh<1.6) col.push(.90,.82,.63); else{const m=Math.min(1,(hh-1.6)/(r*.2));col.push(.42-.1*m,.58-.08*m,.30-.06*m);}}
  g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals();return g;}

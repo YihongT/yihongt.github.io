@@ -6,7 +6,7 @@
 const h=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(tag==='button')e.type='button';return e;};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 const META={
- mines:['Chart the shoals','The computer-lab classic. Open every square of clear water; a number counts the rocks touching it. Right-click or long-press to mark a rock.'],
+ mines:['Chart the shoals','Open every square of clear water. A number counts the rocks touching it; right-click or long-press marks a rock, and pressing a number whose rocks are all marked opens the rest around it.'],
  pairs:['Find the pairs','Turn two cards at a time. Find all six pairs.'],
  signal:['Repeat the signal','Watch the lamps, then press them in the same order. One step longer each round.'],
  order:['Run the study','Press the five steps of a study in the order they happen.'],
@@ -22,10 +22,15 @@ const GAMES={
   const show=i=>{const b=cells[i];if(b.classList.contains('open'))return;b.className='sg-cell open';open++;const n=nb(i).filter(j=>rocks.has(j)).length;if(n){b.textContent=n;b.dataset.n=n;}else nb(i).forEach(show);};
   const mark=i=>{if(!over&&!cells[i].classList.contains('open'))cells[i].classList.toggle('flag');};
   const fresh=()=>{rocks=null;open=0;over=false;delete body.dataset.rocks;cells.forEach(b=>{b.className='sg-cell';b.textContent='';delete b.dataset.n;});say('');};
-  const press=i=>{const b=cells[i];if(done)return;if(over){fresh();return;}if(marking){mark(i);return;}if(b.classList.contains('open')||b.classList.contains('flag'))return;
-   if(!rocks)lay(i);
-   if(rocks.has(i)){over=true;rocks.forEach(j=>{cells[j].className='sg-cell rock';});b.classList.add('hit');say('You struck a rock. Press any square for a new chart.');return;}
-   show(i);if(open===N*N-R){over=done=true;rocks.forEach(j=>cells[j].classList.add('flag'));win('The channel is charted. A star for the log.');}};
+  const strike=i=>{over=true;rocks.forEach(j=>{cells[j].className='sg-cell rock';});cells[i].classList.add('hit');say('You struck a rock. Press any square for a new chart.');};
+  const check=()=>{if(open===N*N-R){over=done=true;rocks.forEach(j=>cells[j].classList.add('flag'));win('The channel is charted. A star for the log.');}};
+  const press=i=>{const b=cells[i];if(done)return;if(over){fresh();return;}
+   if(b.classList.contains('open')){const around=nb(i),n=+b.dataset.n||0;          /* a number with all its rocks marked: pressing it opens the rest around it */
+    if(n&&around.filter(j=>cells[j].classList.contains('flag')).length===n){const rest=around.filter(j=>!cells[j].classList.contains('flag')&&!cells[j].classList.contains('open')),bad=rest.find(j=>rocks.has(j));
+     if(bad!==undefined){strike(bad);return;}rest.forEach(show);check();}
+    return;}
+   if(marking){mark(i);return;}if(b.classList.contains('flag'))return;
+   if(!rocks)lay(i);if(rocks.has(i)){strike(i);return;}show(i);check();};
   for(let i=0;i<N*N;i++){const b=h('button','sg-cell');b.setAttribute('aria-label','square '+(i+1));
    b.onpointerdown=e=>{held=false;clearTimeout(lp);if(e.pointerType!=='mouse')lp=setTimeout(()=>{held=true;mark(i);},450);};
    b.onpointerup=b.onpointerleave=b.onpointercancel=()=>clearTimeout(lp);
