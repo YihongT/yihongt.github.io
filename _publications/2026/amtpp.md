@@ -12,7 +12,7 @@ authors:
   - Yuankai Wu
   - Zhanhong Cheng
   - Hamzeh Alizadeh
-  - Lijun Sun*
+  - Lijun Sun#
 
 topics:
   # - DS
