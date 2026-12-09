@@ -1,6 +1,6 @@
 /* Voyage: a small sailing game for the foot of the homepage.
    Needs three.js r128 (global THREE), the markup inside #sea, and window.SAIL written by index.html:
-   {stars, papers, pubsUrl, places: [{name, full, kind, logo, text, date}], games: url, hi: {x, wechat, wechatNote}, gltf: url of the glTF loader, cat: url of the cat model}.
+   {stars, pubsUrl, places: [{name, full, kind, logo, text, date}], games: url, hi: {x, wechat, wechatNote}, gltf: url of the glTF loader, cat: url of the cat model}.
    It is loaded by site.js when the visitor scrolls near it; #sea carries the class 'loading' until this file has run to its end.
    The goal: light the beacon on every island, in any order; the arrow at the top points to the nearest one still dark.
    Each island also has a small game (sail-games.js, fetched the first time one is opened) that wins a star.
@@ -218,7 +218,7 @@ const ISLES=[
  {id:'reef',build:'reef',game:'signal',x:170,z:-90,r:15,pad:11,name:'Reef',sub:'★ '+(stars.Reef||'7.6k'),text:'Infrastructure for continually self-improving agents',href:'https://github.com/Human-Agent-Society/reef',go:'GitHub'},
  {id:'coral',build:'coral',game:'grow',x:-165,z:-120,r:15,name:'CORAL',sub:'★ '+(stars.CORAL||'1.2k'),text:'Autonomous multi-agent evolution for open-ended discovery',href:'https://github.com/Human-Agent-Society/CORAL',go:'GitHub'},
  {id:'coauto',build:'coauto',game:'order',x:-110,z:180,r:14,name:'CoAutoResearch',sub:'★ '+(stars.CoAutoResearch||'119'),text:'Autonomous research experiments with human oversight',href:'https://github.com/YihongT/CoAutoResearch',go:'GitHub'},
- {id:'light',build:'light',game:'fog',x:150,z:165,r:13,name:'The Lighthouse',sub:(CFG.papers||38)+' papers',text:'Publications, newest first',href:CFG.pubsUrl||'/publications',go:'Read'}
+ {id:'light',build:'light',game:'fog',x:150,z:165,r:13,name:'The Lighthouse',sub:'publication list',text:'Publications, newest first',href:CFG.pubsUrl||'/publications',go:'Read'}
 ];
 (CFG.places||[]).forEach((p,i)=>{const a=i*2.4,xy=POS[p.name]||[Math.sin(a)*400,Math.cos(a)*400];
  ISLES.push({id:'place'+i,build:p.kind==='school'?'school':'work',game:p.kind==='school'?'mines':'pairs',x:xy[0],z:xy[1],r:12.5,name:p.name,full:p.full,sub:p.date||'',text:[p.text,p.date].filter(Boolean).join(' · '),logo:p.logo});});
