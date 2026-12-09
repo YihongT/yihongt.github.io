@@ -140,10 +140,10 @@ navbar_title: Home
   </section>
   {% endif %}
 
-  <!-- Voyage: a small sailing game. Its script and the 3D library load only when the visitor gets near it; the section stays hidden if they cannot. -->
+  <!-- Voyage: a small sailing game. The section shows as soon as scripts run; its code and the 3D library load when the visitor gets near it, and it says so if they cannot. -->
   <section id="sail" hidden>
     <h2>Voyage</h2>
-    <div class="sea" id="sea">
+    <div class="sea loading" id="sea">
       <canvas tabindex="0" aria-label="A small sailing game: a boat on a sea of islands"></canvas>
       <div class="sea-lbls" id="seaLabels"></div>
       <div class="sea-hud" id="seaHud" hidden>
@@ -158,12 +158,14 @@ navbar_title: Home
       <button class="sea-btn g" id="seaGas" type="button" aria-label="Engine: hold to motor ahead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
       <button class="sea-btn r" id="seaR" type="button" aria-label="Steer right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="sea-game" id="seaGame" hidden></div>
+      <div class="sea-wait" id="seaWait" role="status"><p>Loading the sea…</p></div>
       <div class="sea-start" id="seaStart"><p class="t">Wander my ocean</p><p class="s">Steer with ← → or A D, hold ↑ or W for the engine.</p><button class="chip" id="seaGo" type="button">Start sailing</button></div>
     </div>
   </section>
+  <script>document.getElementById('sail').hidden=false;</script>
   <script>
     window.SAIL = {
-      three: "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+      three: "{{ '/assets/js/lib/three.r128.min.js' | relative_url }}",
       script: "{{ '/assets/js/sail.js' | relative_url }}?v={{ site.time | date: '%s' }}",
       games: "{{ '/assets/js/sail-games.js' | relative_url }}?v={{ site.time | date: '%s' }}",
       gltf: "{{ '/assets/js/lib/GLTFLoader.r128.js' | relative_url }}",

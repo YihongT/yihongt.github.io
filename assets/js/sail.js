@@ -1,7 +1,7 @@
 /* Voyage: a small sailing game for the foot of the homepage.
    Needs three.js r128 (global THREE), the markup inside #sea, and window.SAIL written by index.html:
    {stars, papers, pubsUrl, places: [{name, full, kind, logo, text, date}], games: url, hi: {x, wechat, wechatNote}, gltf: url of the glTF loader, cat: url of the cat model}.
-   It is loaded by site.js only when the visitor scrolls near it.
+   It is loaded by site.js when the visitor scrolls near it; #sea carries the class 'loading' until this file has run to its end.
    The goal: light the beacon on every island, in any order; the arrow at the top points to the nearest one still dark.
    Each island also has a small game (sail-games.js, fetched the first time one is opened) that wins a star.
    The sea is a sum of trochoidal (Gerstner) waves that travel downwind at deep-water speeds; foam appears where the surface folds.
@@ -12,7 +12,7 @@ const box=document.getElementById('sea'); if(!box) return;
 const sec=box.closest('section'), T=window.THREE, canvas=box.querySelector('canvas'), CFG=window.SAIL||{};
 const $=id=>document.getElementById(id), root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, coarse=matchMedia('(pointer: coarse)').matches;
-let renderer; try{ if(!T) throw 0; renderer=new T.WebGLRenderer({canvas,antialias:!coarse,powerPreference:'high-performance'}); }catch(e){ sec.hidden=true; return; }
+let renderer; try{ if(!T) throw 0; renderer=new T.WebGLRenderer({canvas,antialias:!coarse,powerPreference:'high-performance'}); }catch(e){ if(CFG.fail)CFG.fail('This browser has WebGL turned off, so the sea cannot be drawn here.'); else sec.hidden=true; return; }
 let PR=Math.min(coarse?1.5:1.75,window.devicePixelRatio||1); renderer.setPixelRatio(PR);      /* lowered on the fly if frames run slow */
 
 const scene=new T.Scene(), cam=new T.PerspectiveCamera(50,2,.5,3000);
@@ -446,5 +446,6 @@ const hold=(el,side)=>{const off=()=>{if(side==='u')keys.u=0;else keys.l=keys.r=
  el.addEventListener('pointerdown',e=>{if(!S.active||S.docked)return;e.preventDefault();const k=side||((e.clientX-box.getBoundingClientRect().left)<box.clientWidth/2?'l':'r');if(k!=='u')keys.l=keys.r=0;keys[k]=1;setKeys();});
  el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);};
 hold($('seaL'),'l'); hold($('seaR'),'r'); hold($('seaGas'),'u'); hold(canvas,null);
+box.classList.remove('loading');                                                      /* ready: the start panel takes over from the loading note */
 loadCats();
 })();

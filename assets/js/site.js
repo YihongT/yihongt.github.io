@@ -1,6 +1,23 @@
 /* Behaviour for the homepage and the publications page. Everything readable is already in the HTML; this adds
    the theme switch, the sidebar marker, the news toggle, the figure / QR overlay, copy buttons, pointer effects,
-   fresh star counts, and loads the sailing game when the visitor gets near it. */
+   fresh star counts; the sailing game's loader comes first, on its own. */
+/* ---------- the sailing game. It stands apart from the rest of this file, so nothing here can keep it from loading.
+   The 3D library and the game's code are fetched when the visitor is within a few screens of it; if that fails, the box says why. ---------- */
+(function(){
+const sail=document.getElementById('sail'),box=document.getElementById('sea'),wait=document.getElementById('seaWait'),cfg=window.SAIL;
+if(!sail||!box||!wait||!cfg)return;
+const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no();};document.head.appendChild(s);});
+const say=(text,again)=>{wait.textContent='';const p=document.createElement('p');p.textContent=text;wait.appendChild(p);
+ if(again){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent='Try again';b.addEventListener('click',go);wait.appendChild(b);}};
+cfg.fail=text=>{box.dataset.fail='1';say(text);};                                  /* the game calls this when it cannot draw at all */
+function go(){say('Loading the sea…');let seen='';const note=e=>{seen=seen||(e&&e.message)||'';};addEventListener('error',note);
+ (window.THREE?Promise.resolve():load(cfg.three)).then(()=>load(cfg.script)).then(()=>{removeEventListener('error',note);
+  if(box.classList.contains('loading')&&!box.dataset.fail)say('The sea could not start on this device.'+(seen?' ('+seen+')':''));},   /* the code arrived but stopped before it was ready */
+  ()=>{removeEventListener('error',note);say('The sea did not load. Check the connection and try again.',true);});}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'2400px 0px'});io.observe(sail);}
+else go();
+})();
+
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -90,12 +107,4 @@ if(vsrc&&visits){const tidy=t=>(t||'').replace(/\s+/g,' ').trim();
   visits.textContent=count.replace(/Pageviews?/,m=>m.toLowerCase())+(range?' · '+range:'');visits.hidden=false;};
  new MutationObserver(read).observe(vsrc,{childList:true,subtree:true,characterData:true});read();}
 
-/* ---------- the sailing game: its 3D library and code load only when the visitor is about a screen away ---------- */
-const sail=$('#sail'),cfg=window.SAIL;
-if(sail&&cfg&&'IntersectionObserver' in window){
- const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
- const mark=sail.previousElementSibling||document.body;
- const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
-  load(cfg.three).then(()=>{sail.hidden=false;return load(cfg.script);}).catch(()=>{sail.hidden=true;});},{rootMargin:'1200px 0px'});
- io.observe(mark);}
 })();

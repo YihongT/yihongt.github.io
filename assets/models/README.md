@@ -5,4 +5,5 @@
 its two animations (Idle, Walking). `assets/js/sail.js` recolours it and reshapes its ears and tail at load time
 to make the two cats that turn up on the islands of Voyage, the sailing game on the homepage.
 
-`assets/js/lib/GLTFLoader.r128.js` is the glTF loader from three.js r128 (MIT licence), unchanged.
+`assets/js/lib/three.r128.min.js` and `assets/js/lib/GLTFLoader.r128.js` are three.js r128 and its glTF loader (MIT licence),
+unchanged. They are kept here, rather than loaded from a CDN, so the game needs nothing but this site to run.
