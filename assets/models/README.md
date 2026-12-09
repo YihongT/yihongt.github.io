@@ -5,4 +5,4 @@
 its two animations (Idle, Walking). `assets/js/sail.js` recolours it and reshapes its ears and tail at load time
 to make the two cats that turn up on the islands of Set Sail.
 
-`assets/js/vendor/GLTFLoader.r128.js` is the glTF loader from three.js r128 (MIT licence), unchanged.
+`assets/js/lib/GLTFLoader.r128.js` is the glTF loader from three.js r128 (MIT licence), unchanged.
