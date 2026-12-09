@@ -5,8 +5,8 @@ navbar_name: "Homepage"
 positions:
 - logo: /assets/images/logos/mcgill.png  # Logo is optional
   name: Ph.D. Candidate
-- logo: /assets/images/logos/snow.png  # Logo is optional
-  name: Visiting Researcher, Frontier AI Research
+- logo: /assets/images/logos/mila.png  # Logo is optional
+  name: Mila - Quebec AI Institute
 - name: 🍁 Montreal ☃️
 
 email: "yihong.tang@mail.mcgill.ca"
