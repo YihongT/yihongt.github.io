@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yihong Tang research talk</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="A fourteen-screen research talk by Yihong Tang on self-improving agents, covering CORAL, Polyphonic Agents and Reef. The viewer moves between screens with the arrow keys or the on-screen buttons, steps through the parts of a screen so that only the part being discussed stays in view, opens extra detail panels with the down arrow, enlarges figures by clicking them, and plays two animations one step at a time: a run of Polyphonic Agents and the loop of Reef. White page set in Garamond with a soft colored glow at the top and paper figures on white cards. It works like a slide deck or presentation.">
+<meta name="claude:search" content="A research talk in twelve screens plus two backup screens by Yihong Tang on self-improving agents, covering CORAL, Polyphonic Agents and Reef. The viewer moves between screens with the arrow keys or the on-screen buttons, steps through the parts of a screen so that only the part being discussed stays in view, opens extra detail panels with the down arrow, enlarges figures by clicking them, and plays two animations one step at a time: a run of Polyphonic Agents and the loop of Reef. White page set in Garamond with a soft colored glow at the top and paper figures on white cards. It works like a slide deck or presentation.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* Layout idea: a 16:9 sheet of 80 x 45 rem, where 1rem is 1/80 of the stage width, so every screen scales as one slide.
@@ -117,7 +117,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 .ctl{display:flex;align-items:center;gap:.25rem;font-variant-numeric:tabular-nums}
 .ctl button{pointer-events:auto;height:1.9rem;min-width:1.9rem;padding:0 .7rem;border:0;border-radius:999px;background:none;color:var(--muted);font:500 .8rem/1 var(--ui);transition:background-color .2s,color .2s}
 .ctl button:hover{background:var(--hover);color:var(--ink)}
-#count{min-width:3.6rem;text-align:center}
+#count{min-width:3.6rem;text-align:center;white-space:nowrap}
 
 /* enlarged figure */
 .lightbox{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:1.25rem;background:rgba(10,10,10,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:zoom-out}
@@ -345,43 +345,6 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   </div>
 </section>
 
-<!-- Polyphonic Agents 2 · Agent Stave -->
-<style>
-.pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.85rem;justify-content:center}
-.pts li{font-size:1.1rem;line-height:1.34}
-.pts b{display:block;font-size:1.38rem;font-weight:600;line-height:1.15;margin-bottom:.12rem}
-</style>
-<section class="screen" id="stave" data-sec="poly">
-  <div class="sheet">
-    <header><h2>Agent Stave: an extensible and composable infrastructure</h2></header>
-    <div class="row grow">
-      <figure class="fig" data-zoom="1.8" style="flex:0 0 37rem"><img src="assets/agent-stave-full.svg" alt="Architecture of Agent Stave: multi-agent orchestration, single-agent search and a task environment are ingested from source code as decoupled layers; a shared runtime connects them, logs every action and enforces one budget across all agents."></figure>
-      <div class="col grow" style="justify-content:center">
-        <ol class="pts">
-          <li data-f="1"><b>The question</b>Comparing these methods is hard, because they are whole systems. Most of them <mark>bundle changes at both levels</mark> and use different models and budgets. So when a system improves a result, it is unclear <mark>where the gain comes from</mark>.</li>
-          <li data-f="2" data-r="1.5,2,24.2,87.5"><b>Layers</b>So we built Agent Stave. It has <mark>three layers</mark>: multi-agent orchestration, single-agent search, and a task environment. Each layer is <mark>faithfully ingested from its source code</mark>, and ingested runs score within 3.3% of native runs.</li>
-          <li data-f="3" data-r="26,2,49.2,87.5"><b>Execution</b>Each run executes a single-agent search method on a task environment, optionally under a multi-agent orchestration method. Any ingested orchestration method can coordinate any ingested search method, so the methods are <mark>composable</mark>.</li>
-          <li data-f="4" data-r="70,2,28.6,87.5"><b>Runtime</b>One runtime serves every execution. It logs every action and enforces <mark>a shared budget across all agents</mark> in a run.</li>
-          <li data-f="5"><b>Fair evaluation</b>So an experiment can <mark>vary a single layer or module while holding all others constant</mark>, and we can attribute the score difference to that change.</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Polyphonic Agents 3 · single-agent search -->
-<section class="screen" id="single-agent" data-sec="poly">
-  <div class="sheet">
-    <header><h2>Under a constrained budget, simple designs that obtain more evaluation signals match or outperform complex search designs on most tasks</h2></header>
-    <figure class="fig grow" style="align-self:center;width:64rem"><img src="assets/module-ablation.svg" alt="Scores on cs45 when one module of CORAL or SwarmResearch is replaced by its lightweight version, and a scatter of normalized score against number of evaluated candidates across four methods and nine tasks."></figure>
-    <div class="three" style="grid-template-columns:1.2fr .9fr 1.2fr">
-      <div class="card" data-f="1" data-r="0,0,70.5,100"><p class="label">Finding · one task</p><p>On a graph partitioning task, we replace one module of CORAL or SwarmResearch at a time with a lightweight version. Replacing any single module changes the mean score by <mark>at most 0.023</mark>. And the <mark>Monophonic Agent</mark>, where all three modules are lightweight, <mark>outperforms both full methods</mark>.</p></div>
-      <div class="card" data-f="2" data-r="70.5,0,29.5,100"><p class="label">Finding · across tasks</p><p>Across tasks, higher scores are <mark>positively associated with more evaluation signals</mark>.</p></div>
-      <div class="card key" data-f="3"><p class="label">Takeaway</p><p>Heavier designs give the agent more to decide at each step. But under a constrained budget, <mark>more evaluation signals are more important and more helpful</mark>. So we use the lightweight <mark>Monophonic Agent as the worker</mark> and put the design effort into orchestration.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- Polyphonic Agents 4 · method, with the run animation -->
 <style>
 .stage{background:#fff;border-radius:1.125rem;padding:.7rem;box-shadow:var(--cardsh);flex:0 0 48rem;align-self:flex-start}
@@ -391,7 +354,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 <section class="screen" id="method" data-sec="poly">
   <div class="sheet">
     <header><h2>Polyphonic Agents: directive divergence, then selective convergence</h2></header>
-    <p class="lead" style="font-size:1.2rem;max-width:none">A hierarchy of orchestrators coordinates parallel agent tracks in isolated workspaces. Each agent track runs the Monophonic Agent.</p>
+    <p class="lead" style="font-size:1.2rem;max-width:none">A hierarchy of orchestrators coordinates parallel agent tracks in isolated workspaces. Each agent track runs the Monophonic Agent, a lightweight search method.</p>
     <div class="row grow">
       <div class="stage"><canvas id="run" aria-label="Animation of one run of Polyphonic Agents: orchestrators assign directions, nine agent tracks search in isolation, at each migration every track ignores, combines or adopts the candidates it receives, and the run then scales in width, in depth and by one more level of hierarchy."></canvas></div>
       <div class="col grow">
@@ -756,6 +719,43 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   </div>
 </section>
 
+<!-- backup 1 · Agent Stave -->
+<style>
+.pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.85rem;justify-content:center}
+.pts li{font-size:1.1rem;line-height:1.34}
+.pts b{display:block;font-size:1.38rem;font-weight:600;line-height:1.15;margin-bottom:.12rem}
+</style>
+<section class="screen" id="stave" data-sec="backup">
+  <div class="sheet">
+    <header><p class="proj"><span class="badge">Backup · Polyphonic Agents</span></p><h2>Agent Stave: an extensible and composable infrastructure</h2></header>
+    <div class="row grow">
+      <figure class="fig" data-zoom="1.8" style="flex:0 0 37rem"><img src="assets/agent-stave-full.svg" alt="Architecture of Agent Stave: multi-agent orchestration, single-agent search and a task environment are ingested from source code as decoupled layers; a shared runtime connects them, logs every action and enforces one budget across all agents."></figure>
+      <div class="col grow" style="justify-content:center">
+        <ol class="pts">
+          <li data-f="1"><b>The question</b>Comparing these methods is hard, because they are whole systems. Most of them <mark>bundle changes at both levels</mark> and use different models and budgets. So when a system improves a result, it is unclear <mark>where the gain comes from</mark>.</li>
+          <li data-f="2" data-r="1.5,2,24.2,87.5"><b>Layers</b>So we built Agent Stave. It has <mark>three layers</mark>: multi-agent orchestration, single-agent search, and a task environment. Each layer is <mark>faithfully ingested from its source code</mark>, and ingested runs score within 3.3% of native runs.</li>
+          <li data-f="3" data-r="26,2,49.2,87.5"><b>Execution</b>Each run executes a single-agent search method on a task environment, optionally under a multi-agent orchestration method. Any ingested orchestration method can coordinate any ingested search method, so the methods are <mark>composable</mark>.</li>
+          <li data-f="4" data-r="70,2,28.6,87.5"><b>Runtime</b>One runtime serves every execution. It logs every action and enforces <mark>a shared budget across all agents</mark> in a run.</li>
+          <li data-f="5"><b>Fair evaluation</b>So an experiment can <mark>vary a single layer or module while holding all others constant</mark>, and we can attribute the score difference to that change.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- backup 2 · single-agent search -->
+<section class="screen" id="single-agent" data-sec="backup">
+  <div class="sheet">
+    <header><p class="proj"><span class="badge">Backup · Polyphonic Agents</span></p><h2>Under a constrained budget, simple designs that obtain more evaluation signals match or outperform complex search designs on most tasks</h2></header>
+    <figure class="fig grow" style="align-self:center;width:64rem"><img src="assets/module-ablation.svg" alt="Scores on cs45 when one module of CORAL or SwarmResearch is replaced by its lightweight version, and a scatter of normalized score against number of evaluated candidates across four methods and nine tasks."></figure>
+    <div class="three" style="grid-template-columns:1.2fr .9fr 1.2fr">
+      <div class="card" data-f="1" data-r="0,0,70.5,100"><p class="label">Finding · one task</p><p>On a graph partitioning task, we replace one module of CORAL or SwarmResearch at a time with a lightweight version. Replacing any single module changes the mean score by <mark>at most 0.023</mark>. And the <mark>Monophonic Agent</mark>, where all three modules are lightweight, <mark>outperforms both full methods</mark>.</p></div>
+      <div class="card" data-f="2" data-r="70.5,0,29.5,100"><p class="label">Finding · across tasks</p><p>Across tasks, higher scores are <mark>positively associated with more evaluation signals</mark>.</p></div>
+      <div class="card key" data-f="3"><p class="label">Takeaway</p><p>Heavier designs give the agent more to decide at each step. But under a constrained budget, <mark>more evaluation signals are more important and more helpful</mark>. So we use the lightweight <mark>Monophonic Agent as the worker</mark> and put the design effort into orchestration.</p></div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <div class="chrome">
@@ -775,7 +775,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   'use strict';
   const deck = document.getElementById('deck');
   const screens = Array.from(deck.querySelectorAll('.screen'));
-  const NAMES = { intro: 'Intro', problem: 'Problem', coral: 'CORAL', poly: 'Polyphonic Agents', reef: 'Reef', next: 'Next' };
+  const NAMES = { intro: 'Intro', problem: 'Problem', coral: 'CORAL', poly: 'Polyphonic Agents', reef: 'Reef', next: 'Next', backup: 'Backup' };
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const state = screens.map(() => ({ d: 0, step: 0 }));
   const at = (id) => screens.findIndex((s) => s.id === id);
@@ -939,7 +939,8 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   function render() {
     const s = screens[idx], st = state[idx], ds = details(idx);
     s.dataset.d = st.d;
-    count.textContent = (idx + 1) + ' / ' + screens.length;
+    const main = screens.filter((x) => x.dataset.sec !== 'backup').length;      // backup screens are counted on their own
+    count.textContent = idx < main ? (idx + 1) + ' / ' + main : 'Backup ' + (idx - main + 1) + ' / ' + (screens.length - main);
     chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', b.dataset.sec === s.dataset.sec ? 'true' : 'false'));
     pill();
     if (!ds.length) more.hidden = true;
