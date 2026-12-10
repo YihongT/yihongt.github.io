@@ -196,20 +196,20 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   <div class="sheet">
     <header><h2>What we study: automated discovery with LLM agents</h2></header>
     <div class="col" data-f="1" style="gap:.7rem">
-      <p class="lead" style="max-width:none">We give an agent a problem where <mark>the best answer is unknown</mark>, and an evaluator that can score any candidate solution. The agent keeps searching for a better solution.</p>
+      <p class="lead" style="max-width:none">We give an agent a problem where <mark>the best answer is unknown</mark>, but each candidate solution <mark>can be properly evaluated</mark>. The agent keeps searching for a better solution, based on its previous trials and experience.</p>
       <p class="names">It is also called <span class="badge">open-ended discovery</span><span class="badge">LLM evolutionary search</span></p>
     </div>
     <div class="card eg1" data-f="2">
       <p class="label">Example</p>
       <h3>Make a kernel faster</h3>
-      <p>This is Anthropic’s kernel task. A candidate is a program, and its score is the number of cycles it takes.</p>
+      <p>This is Anthropic’s kernel task. A candidate is a program, and its score is the number of cycles it takes: the lower, the better.</p>
     </div>
     <div class="col grow" style="justify-content:center;gap:.7rem">
       <p class="wl">This talk covers three works on this problem.</p>
       <div class="three works">
-        <div class="card" data-f="3"><h3>CORAL</h3><p class="label">COLM 2026 · core contributor</p><p>CORAL replaces fixed evolutionary rules with long-running agents that <mark>make the search decisions themselves</mark>.</p></div>
-        <div class="card" data-f="4"><h3>Polyphonic Agents</h3><p class="label">First author</p><p>Polyphonic Agents finds what limits existing multi-agent methods, and <mark>scales multi-agent discovery</mark> with a new orchestration design.</p></div>
-        <div class="card" data-f="5"><h3>Reef</h3><p class="label">Open source · core contributor</p><p>Reef takes the loop from one search run to deployed agents that <mark>keep improving from their own use</mark>.</p></div>
+        <div class="card" data-f="3"><h3>CORAL</h3><p class="label">COLM 2026 · core contributor</p><p>CORAL replaces fixed evolutionary rules with long-running agents that <mark>make the search decisions themselves</mark>, and explores multi-agent search with a <mark>shared memory</mark>.</p></div>
+        <div class="card" data-f="4"><h3>Polyphonic Agents</h3><p class="label">First author</p><p>Polyphonic Agents <mark>diagnoses existing multi-agent methods</mark>, and <mark>scales multi-agent discovery</mark> with a new orchestration design.</p></div>
+        <div class="card" data-f="5"><h3>Reef</h3><p class="label">Open source · core contributor</p><p>Reef is a <mark>continual learning infrastructure</mark>: deployed agents keep improving from their own use.</p></div>
       </div>
     </div>
   </div>
