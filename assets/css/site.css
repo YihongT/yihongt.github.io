@@ -235,9 +235,14 @@ section.sub{padding-top:40px}
 .sea:not(.on) .sea-lbl b{font-size:17px}
 .sea-lbl.seen b::after{content:" ✓";color:var(--gold)}
 .sea-lbl.won b::after{content:" ★";color:var(--gold)}
+.sea-cat{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:3px;padding:8px 12px 9px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--cardsh);color:var(--ink);text-align:center;white-space:nowrap;opacity:0;transition:opacity .25s}
+.sea-cat.on{opacity:1}
+.sea-cat b{font:500 20px/1.05 var(--serif)}
+.sea-cat span{font-size:12px;color:var(--muted)}
 .sea-start{position:absolute;inset:0;display:grid;place-content:end center;justify-items:center;gap:6px;padding:0 20px 26px;text-align:center;color:#fff;background:linear-gradient(transparent 28%,rgba(6,14,24,.72))}
 .sea-start .t{margin:0;font:400 clamp(28px,4.4vw,42px)/1.05 var(--serif);text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .sea-start .s{margin:0 0 8px;max-width:62ch;font-size:14px;color:rgba(255,255,255,.9);text-wrap:balance}
+.sea-start{pointer-events:none}.sea-start .chip{pointer-events:auto}   /* so the cats can be clicked before the start too */
 .sea-start .chip{padding:10px 16px;font-size:14px;background:#fff;color:#141414}
 .sea-hud{position:absolute;left:12px;top:12px;display:flex;gap:8px;pointer-events:none}
 .sea-chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 2px 10px var(--shadow);font-variant-numeric:tabular-nums}
