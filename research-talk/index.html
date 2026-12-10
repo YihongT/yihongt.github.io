@@ -339,7 +339,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
     <figure class="fig grow" style="align-self:center;width:66rem"><img src="assets/multi-agent.svg" alt="Three panels. (a) On three tasks, adding agents helps on some and hurts on others. (b) Fork-and-Flush keeps the best fork and discards the different changes of the others. (c) In a shared workspace, all CORAL agents build on one candidate after 2% of the budget."></figure>
     <div class="pair">
       <div class="card" data-f="2" data-r="61,0,39,100"><h3>Continuous sharing causes early convergence</h3><p>In this CORAL run, all three agents build on <mark>one candidate after 2% of the budget</mark>, and the other approaches stop developing.</p></div>
-      <div class="card" data-f="3" data-r="22.5,0,38.5,100"><h3>Winner-take-all selection discards developing solutions</h3><p>On a polygon enclosure task, Fork-and-Flush runs four branches in parallel and keeps only the best one. It discards a runner-up that <mark>trails by 0.004</mark>, along with its distinct improvements.</p></div>
+      <div class="card" data-f="3" data-r="22.5,0,38.5,100"><h3>Winner-take-all selection discards developing solutions</h3><p>On a geometry task (enclosing target points in a polygon), Fork-and-Flush runs four branches in parallel and keeps only the best one. It discards a runner-up that <mark>trails by 0.004</mark>, along with its distinct improvements.</p></div>
     </div>
     <p class="goal" data-f="4">So the challenge is to let agents <mark>develop distinct approaches in isolation</mark> while still <mark>benefiting from each other’s progress</mark>.</p>
   </div>
