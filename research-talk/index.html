@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yihong Tang research talk</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A thirteen-screen research talk by Yihong Tang on self-improving agents, covering CORAL, Polyphonic Agents and Reef. The viewer moves between screens with the arrow keys or the on-screen buttons, steps through the parts of a screen so that only the part being discussed stays in view, opens extra detail panels with the down arrow, enlarges figures by clicking them, and plays two animations one step at a time: a run of Polyphonic Agents and the loop of Reef. White page set in Garamond with a soft colored glow at the top and paper figures on white cards. It works like a slide deck or presentation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout idea: a 16:9 sheet of 80 x 45 rem, where 1rem is 1/80 of the stage width, so every screen scales as one slide.
+   Look: the light theme of yihongt.github.io (site.css): Garamond on white, Inter for small labels, navy links, a soft aura. */
+@font-face{font-family:"EB Garamond Local";src:url(assets/fonts/eb-garamond-latin-wght-normal.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond Local";src:url(assets/fonts/eb-garamond-latin-wght-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter Local";src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --ink:#141414; --muted:#666462; --line:#e6e4e1; --ul:#c4c2be; --link:#1d4f75; --gold:#b07d12; --mark:#a03729;
+  --hover:#f4f3f1; --card:#ffffff; --glass:rgba(255,255,255,.72); --aura:.13; --dot:rgba(0,0,0,.09); --shadow:rgba(0,0,0,.08); --pill:#ffffff; --grain:.07; --dot2:rgba(0,0,0,.2); --tint:rgba(29,79,117,.045);
+  --cardsh:0 .375rem 1.5rem rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.06); --pillsh:0 3px 14px rgba(0,0,0,.13),0 1px 3px rgba(0,0,0,.06);
+  --serif:"EB Garamond Local","EB Garamond","Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --ui:"Inter Local","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+html{height:100%;font-size:min(1.25vw,2.2222vh)}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:400 1.16rem/1.38 var(--serif);overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+b,strong{font-weight:600}
+:focus-visible{outline:.14rem solid var(--link);outline-offset:.14rem}
+
+/* background, as on the homepage: three soft hues drifting at the top, a dot grid, a paper grain, and dots that light up around the pointer */
+.aura{position:fixed;inset:0 0 auto 0;height:86vh;overflow:hidden;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+.aura i{position:absolute;top:-20rem;width:40rem;max-width:46vw;aspect-ratio:1;border-radius:50%;filter:blur(5rem);opacity:var(--aura);animation:drift 24s ease-in-out infinite alternate}
+.aura i:nth-child(1){left:4%;background:#6fa8ff}
+.aura i:nth-child(2){right:2%;background:#ffab7d;animation-delay:-9s;animation-duration:29s}
+.aura i:nth-child(3){left:36%;top:-26rem;width:28.75rem;max-width:34vw;background:#c3a6ff;opacity:calc(var(--aura)*.75);animation-delay:-16s;animation-duration:34s}
+.aura::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--dot) 1px,transparent 1.5px);background-size:1.375rem 1.375rem;-webkit-mask-image:radial-gradient(70% 95% at 50% 0,#000,transparent 72%);mask-image:radial-gradient(70% 95% at 50% 0,#000,transparent 72%)}
+@keyframes drift{from{transform:translate3d(-5%,0,0) scale(1)}to{transform:translate3d(8%,2.5rem,0) scale(1.14)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--grain);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.spot{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;background-image:radial-gradient(var(--dot2) 1.1px,transparent 1.6px),radial-gradient(21rem circle at var(--px,50%) var(--py,30%),var(--tint),transparent 70%);background-size:1.375rem 1.375rem,auto;-webkit-mask-image:radial-gradient(16rem circle at var(--px,50%) var(--py,30%),#000,transparent 72%);mask-image:radial-gradient(16rem circle at var(--px,50%) var(--py,30%),#000,transparent 72%)}
+.spot.on{opacity:1}
+
+/* deck: a native sideways scroller, one snap child per screen */
+.deck{position:relative;z-index:1;height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.deck::-webkit-scrollbar{display:none}
+.screen{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden;position:relative}
+.sheet{width:80rem;height:45rem;position:relative;padding:4.2rem 3.6rem 3.7rem;display:flex;flex-direction:column;gap:1rem}
+.detail{position:absolute;left:50%;top:50%;width:80rem;height:45rem;transform:translate(-50%,-50%);padding:4.2rem 3.6rem 3.7rem;background:var(--bg);display:none;flex-direction:column;gap:1rem;z-index:2}
+.screen[data-d="1"] .detail[data-n="1"],.screen[data-d="2"] .detail[data-n="2"]{display:flex}
+
+/* shared pieces */
+.eyebrow,.label{font:500 .82rem/1.2 var(--ui);color:var(--muted);margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;text-wrap:balance}
+h2{font-weight:500;font-size:2.35rem;line-height:1.12;letter-spacing:-.01em;margin-top:.45rem}
+h3{font-weight:600;font-size:1.42rem;line-height:1.15}
+p{margin:0}
+.lead{font-size:1.32rem;line-height:1.34;max-width:68rem}
+.muted{color:var(--muted)}
+.cap{font-size:1rem;line-height:1.3;color:var(--muted)}
+.row{display:flex;gap:1.4rem;min-height:0}
+.col{display:flex;flex-direction:column;gap:.9rem;min-width:0}
+.grow{flex:1 1 0;min-height:0;min-width:0}
+.fig{margin:0;background:#fff;border-radius:1.125rem;padding:1rem;box-shadow:var(--cardsh);display:flex;cursor:zoom-in;min-height:0}
+.fig img{display:block;width:100%;height:100%;object-fit:contain;max-width:100%}
+.card{background:var(--card);border-radius:1.125rem;padding:1rem 1.3rem;box-shadow:var(--cardsh)}
+.card.key{background:color-mix(in srgb,var(--link) 6%,var(--card))}
+.num{font:500 2.7rem/1 var(--serif);color:var(--link);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.tag{display:inline-block;font:500 .75rem/1 var(--ui);padding:.42rem .62rem;border-radius:999px;background:var(--hover);color:var(--muted);vertical-align:.12em}
+.tag.hot{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+/* the key phrase of a block: a highlighter stroke in the homepage's gold */
+mark{color:inherit;font-weight:600;padding:.02em .16em;margin:0 -.06em;border-radius:.2em;background:color-mix(in srgb,var(--gold) 30%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h2 mark,h3 mark,.goal mark,.thread mark{padding:0 .05em;margin:0;border-radius:0;background:linear-gradient(transparent 54%,color-mix(in srgb,var(--gold) 42%,transparent) 54% 93%,transparent 93%)}
+/* focus steps: the part being talked about stays, the rest fades; a figure keeps only its matching region */
+[data-f]{cursor:pointer;transition:opacity .35s}
+.screen.focusing [data-f]:not(.fon){opacity:.2}
+.fig{position:relative;overflow:hidden;transition:opacity .35s}
+.fig.off{opacity:0;pointer-events:none}
+.figstack{display:grid;min-height:0;min-width:0}
+.figstack>.fig{grid-area:1/1;min-height:0;min-width:0}
+.fig>img{transition:opacity .35s}
+.fig.lit>img:first-child{opacity:.1}
+.fig.zoomed>img:first-child{opacity:0}
+.fig>.figtop{position:absolute;max-width:none;pointer-events:none;transition:clip-path .55s cubic-bezier(.3,.9,.35,1),left .55s cubic-bezier(.3,.9,.35,1),top .55s cubic-bezier(.3,.9,.35,1),width .55s cubic-bezier(.3,.9,.35,1),height .55s cubic-bezier(.3,.9,.35,1)}
+.pills{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;font:500 .8rem/1 var(--ui);color:var(--muted)}
+.pills i{font-style:normal;border-radius:.4rem;padding:.4rem .6rem;background:var(--hover);color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.three .card{display:flex;flex-direction:column;gap:.35rem}
+.three p{font-size:1.1rem;line-height:1.3}
+/* the first screen of a project: its name and facts as badges above the heading */
+.proj{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:0}
+.proj .pname{font:600 1.55rem/1 var(--serif);color:var(--link);margin-right:.45rem}
+.badge{display:inline-flex;align-items:center;gap:.35rem;font:500 .88rem/1 var(--ui);padding:.48rem .78rem;border-radius:999px;background:var(--hover);color:var(--ink);white-space:nowrap}
+.badge.gold{color:#6f4e06;background:color-mix(in srgb,var(--gold) 24%,transparent)}
+.goal{font-size:1.42rem;font-weight:500;line-height:1.3;text-align:center;text-wrap:balance}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pair .card{display:flex;flex-direction:column;gap:.4rem}
+.pair h3{font-size:1.5rem;font-weight:500;line-height:1.18}
+.pair p{font-size:1.12rem;line-height:1.36}
+.pair.say p:not(.label){font-size:1.26rem;line-height:1.34}
+
+/* navigation: the homepage's dock, with a soft-shadowed pill on the current item */
+.chrome{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:10}
+.chrome-in{width:80rem;max-width:100%;height:100%;position:relative}
+.dock{position:absolute;top:.5rem;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;padding:.28rem;border-radius:999px;display:flex;align-items:center;justify-content:center;pointer-events:auto;background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 .375rem 1.25rem var(--shadow);font:500 .875rem/1 var(--ui)}
+.dock nav{position:relative;display:flex}
+.dock nav button{position:relative;z-index:1;border:0;background:none;padding:.58rem .82rem;border-radius:999px;color:var(--muted);white-space:nowrap;transition:color .2s}
+.dock nav button:hover,.dock nav button[aria-current="true"]{color:var(--ink)}
+.ind{position:absolute;top:0;left:0;width:0;height:0;border-radius:999px;background:var(--pill);box-shadow:var(--pillsh);transition:transform .4s cubic-bezier(.3,1.25,.4,1),width .4s cubic-bezier(.3,1.25,.4,1),height .4s}
+.bot{position:absolute;bottom:.5rem;left:3.6rem;right:3.6rem;display:flex;align-items:center;justify-content:flex-end;gap:1rem;font:500 .78rem/1 var(--ui);color:var(--muted)}
+.more{position:absolute;left:50%;transform:translateX(-50%);pointer-events:auto;border:0;border-radius:.5rem;padding:.42rem .7rem;font:500 .8rem/1 var(--ui);color:var(--link);background:color-mix(in srgb,var(--link) 9%,transparent);transition:background-color .15s,color .15s}
+.more:hover{background:var(--link);color:var(--bg)}
+.ctl{display:flex;align-items:center;gap:.25rem;font-variant-numeric:tabular-nums}
+.ctl button{pointer-events:auto;height:1.9rem;min-width:1.9rem;padding:0 .7rem;border:0;border-radius:999px;background:none;color:var(--muted);font:500 .8rem/1 var(--ui);transition:background-color .2s,color .2s}
+.ctl button:hover{background:var(--hover);color:var(--ink)}
+#count{min-width:3.6rem;text-align:center}
+
+/* enlarged figure */
+.lightbox{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:1.25rem;background:rgba(10,10,10,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:zoom-out}
+.lightbox.on{display:grid}
+.lightbox img{width:76rem;height:41rem;max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:.875rem;padding:1.25rem}
+
+/* step lists that drive an animation */
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.15rem}
+.steps button,.hsteps button{width:100%;text-align:left;border:0;background:none;border-radius:.875rem;position:relative;color:var(--muted);transition:background-color .2s,color .2s}
+.steps button{padding:.4rem .8rem .46rem 2.75rem}
+#steps b{font-size:1.2rem}
+#steps span{font-size:1rem;line-height:1.22;margin-top:.08rem}
+#steps button::before{top:.46rem}
+.steps button:hover,.hsteps button:hover{background:var(--hover)}
+.steps button::before,.hsteps button::before{content:attr(data-step);position:absolute;left:.75rem;top:.58rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--hover);font:600 .74rem/1.4rem var(--ui);text-align:center;color:var(--muted)}
+.steps b,.hsteps b{display:block;font:600 1.26rem/1.15 var(--serif)}
+.steps span,.hsteps span{display:block;font-size:1.04rem;line-height:1.26;margin-top:.15rem}
+.steps button.done,.hsteps button.done{color:var(--ink)}
+.steps button.on,.hsteps button.on{background:var(--pill);box-shadow:var(--pillsh);color:var(--ink)}
+.steps button.on::before,.hsteps button.on::before{background:var(--link);color:#fff}
+.hsteps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.hsteps button{height:100%;padding:.6rem .8rem .7rem 2.75rem}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+<main class="deck" id="deck" tabindex="0" aria-label="Talk screens">
+
+<!-- 1 · intro -->
+<style>
+.intro{justify-content:center;gap:3.4rem}
+.intro h1{font-weight:400;font-size:5.4rem;line-height:1.02;letter-spacing:-.012em}
+.role{margin-top:.7rem;font-size:2rem;line-height:1.2;color:var(--muted)}
+.pos{display:flex;flex-wrap:nowrap;align-items:center;gap:.5rem .85rem;margin-top:1.5rem;color:var(--ink);font-size:1.28rem;white-space:nowrap}
+.pos span{display:inline-flex;align-items:center;gap:.55rem}
+.pos span:not(:last-child)::after{content:"";width:1px;height:1em;background:var(--ul);margin-left:.4rem}
+.pos .tag{margin-left:.1rem;font-style:normal}
+.pos img{width:1.55rem;height:1.55rem;object-fit:contain}
+.areas ul{margin:.9rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 2.6rem}
+.areas li{font-size:2.05rem;line-height:1.2;color:var(--link)}
+</style>
+<section class="screen" id="intro" data-sec="intro">
+  <div class="sheet intro">
+    <div>
+      <h1>Yihong Tang</h1>
+      <p class="role">Ph.D. candidate</p>
+      <p class="pos">
+        <span><img src="assets/mcgill.png" alt="">McGill University</span>
+        <span><img src="assets/mila.png" alt="">Mila – Quebec AI Institute</span>
+        <span><img src="assets/snow.png" alt="">ServiceNow AI Research</span>
+        <span><img src="assets/borealis.png" alt="" style="border-radius:.32rem">RBC Borealis AI<i class="tag hot">incoming · Feb – May 2027 · tentative</i></span>
+      </p>
+    </div>
+    <div class="areas">
+      <p class="label">Research areas</p>
+      <ul><li>LLM Agents</li><li>Recursive Self-Improvement</li><li>Embodied AI</li><li>Forecasting</li><li>Computational Science</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- the problem -->
+<style>
+.loop{background:#fff;border-radius:1.125rem;padding:1rem 1.2rem .6rem;box-shadow:var(--cardsh)}
+.loop svg{display:block;width:100%;height:auto}
+.loop .bx{fill:#fff;stroke:var(--ink);stroke-width:1.3}
+.loop .ar{fill:none;stroke:var(--link);stroke-width:2}
+.loop text{font-family:var(--serif);fill:var(--ink)}
+.loop .t1{font-size:23px;font-weight:600}
+.loop .t2{font-size:17px;fill:var(--muted)}
+.loop .t3{font-size:19px;font-weight:500;fill:var(--link)}
+.facts{display:flex;gap:.45rem;flex-wrap:wrap}
+.facts .tag{font-size:.8rem;padding:.5rem .75rem}
+.harder{display:flex;flex-direction:column;justify-content:center;gap:.75rem;padding:1.2rem 1.5rem}
+.harder h3{font-size:1.55rem}
+.harder p{font-size:1.2rem;line-height:1.36}
+.lv{display:flex;flex-direction:column;gap:.55rem}
+.lv .label{font-size:.95rem;color:var(--ink)}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.levels p{font-size:1.14rem;line-height:1.3;margin-top:.25rem}
+</style>
+<section class="screen" id="problem" data-sec="problem">
+  <div class="sheet">
+    <header><h2>Automated discovery is a search problem</h2></header>
+    <p class="lead" data-f="1" style="font-size:1.2rem;max-width:none">In automated discovery, <mark>the best answer is unknown</mark>. An agent proposes a candidate solution, an evaluator scores it, and the agent uses the feedback to propose a better one.</p>
+    <div class="row grow">
+      <div class="col" data-f="1" style="flex:0 0 37rem;justify-content:center">
+        <div class="loop">
+          <svg viewBox="0 0 640 212" role="img" aria-label="An agent proposes a candidate solution, an evaluator returns a score and feedback, and the agent uses the feedback to propose a better candidate.">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1d4f75"/></marker></defs>
+            <rect class="bx" x="24" y="62" width="196" height="88" rx="14"/>
+            <text class="t1" x="122" y="102" text-anchor="middle">Agent</text>
+            <text class="t2" x="122" y="127" text-anchor="middle">e.g. a coding agent</text>
+            <rect class="bx" x="420" y="62" width="196" height="88" rx="14"/>
+            <text class="t1" x="518" y="102" text-anchor="middle">Evaluator</text>
+            <text class="t2" x="518" y="127" text-anchor="middle">scores the candidate</text>
+            <path class="ar" d="M228 80 C290 40 350 40 412 80" marker-end="url(#ah)"/>
+            <text class="t3" x="320" y="34" text-anchor="middle">proposes a candidate solution</text>
+            <path class="ar" d="M412 132 C350 172 290 172 228 132" marker-end="url(#ah)"/>
+            <text class="t3" x="320" y="196" text-anchor="middle">score and feedback</text>
+            <text class="t2" x="320" y="112" text-anchor="middle">until the budget is spent</text>
+          </svg>
+        </div>
+        <div class="facts"><span class="tag">Also called open-ended discovery</span><span class="tag">No known optimum</span><span class="tag">A candidate is anything the evaluator can score</span><span class="tag">A fixed budget, e.g. in tokens</span></div>
+      </div>
+      <div class="card key grow harder" data-f="2">
+        <h3>Why multi-agent is harder here</h3>
+        <p>Tasks like building software can be broken down and divided among agents.</p>
+        <p>A discovery task often cannot, because it needs <mark>one solution that is better than anything known</mark>.</p>
+        <div class="pills"><i>Agent</i><i>Agent</i><i>Agent</i>→ same task, same evaluator</div>
+        <p>So the agents all search the same problem in parallel, and more agents help only if they <mark>explore different ideas</mark>.</p>
+      </div>
+    </div>
+    <div class="lv" data-f="3">
+      <p class="label">Existing methods make their design choices at two levels.</p>
+      <div class="levels">
+        <div class="card"><h3>Single-agent search</h3><p>This is how one agent improves a candidate over rounds.</p></div>
+        <div class="card"><h3>Multi-agent orchestration</h3><p>This is how several agents work together, and <mark>how they share progress</mark>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORAL: the idea -->
+<section class="screen" id="coral" data-sec="coral">
+  <div class="sheet">
+    <header><p class="proj"><span class="badge">COLM 2026</span><span class="badge gold">★ 1.1k+ GitHub stars</span><span class="badge">Core contributor</span></p><h2>CORAL: move the search decisions from fixed rules to the agent</h2></header>
+    <figure class="fig grow" style="align-self:center;width:58rem"><img src="assets/coral-fig1.webp" alt="Three paradigms side by side: fixed evolutionary search, autonomous single-agent evolution and autonomous multi-agent evolution, compared on the four steps retrieve, propose, evaluate and update."></figure>
+    <div class="three">
+      <div class="card" data-f="1" data-r="9,0,30.5,92;0,49,9,43"><h3>Fixed evolutionary search</h3><p>This is how methods such as FunSearch, AlphaEvolve and OpenEvolve work. <mark>Fixed rules</mark> select the context, trigger the evaluation and update the memory. The model only proposes.</p></div>
+      <div class="card" data-f="2" data-r="39.5,0,30,92;0,49,9,43"><h3>Autonomous single-agent evolution</h3><p>In CORAL, a long-running coding <mark>agent makes these decisions itself</mark>: what to inspect, when to evaluate and what to store.</p></div>
+      <div class="card key" data-f="3" data-r="69.5,0,30.5,92;0,49,9,43"><h3>Autonomous multi-agent evolution</h3><p>With several agents, they propose in parallel, and they all read and write <mark>one shared memory</mark>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · CORAL: design and result -->
+<style>
+.mech{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.38rem;counter-reset:m}
+.mech li{font-size:1.1rem;line-height:1.3;padding-left:2.1rem;position:relative;counter-increment:m}
+.mech li::before{content:counter(m);position:absolute;left:0;top:.08rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--hover);color:var(--ink);font:600 .74rem/1.4rem var(--ui);text-align:center}
+.res{display:flex;gap:1rem;align-items:center}
+.res p{font-size:1.1rem;line-height:1.28}
+</style>
+<section class="screen" id="coral-design" data-sec="coral">
+  <div class="sheet">
+    <header><h2>How CORAL works: one loop per agent, one shared memory</h2></header>
+    <div class="row grow">
+      <figure class="fig" data-zoom="2.3" style="flex:0 0 32rem"><img src="assets/coral-fig2.webp" alt="Overview of the CORAL framework: a manager starts four agents, each running its own loop in a private workspace; a heartbeat monitor triggers reflection, consolidation and redirection; all agents read and write a shared persistent memory of attempts, notes and skills."></figure>
+      <div class="col grow">
+        <ol class="mech">
+          <li data-f="1" data-r="49.5,58,50.5,41.5"><b>Shared persistent memory.</b> The memory holds attempts, notes and skills. They are stored as files, and agents read and write them through a command-line interface.</li>
+          <li data-f="2" data-r="0,21.5,47.8,78.5"><b>Asynchronous multi-agent execution.</b> Each agent runs its own loop in its own worktree. The agents coordinate only through the shared memory.</li>
+          <li data-f="3" data-r="49.5,23,50.5,32"><b>Heartbeat interventions.</b> A heartbeat interrupts the agents. It asks them to reflect, to consolidate their notes into skills, and to change direction when they stop improving.</li>
+          <li data-f="4" data-r="9.5,0,81,22.5"><b>Infrastructure.</b> CORAL isolates each workspace, keeps the evaluator separate from the agents, and manages resources, sessions and agent health.</li>
+        </ol>
+        <div class="card" data-f="5">
+          <div class="res"><span class="num">1,363 → 1,103</span><p>On Anthropic’s kernel task, four co-evolving agents (Claude Opus 4.6) push the best known score from 1,363 to 1,103 cycles.</p></div>
+          <p style="font-size:1.1rem;margin-top:.45rem">CORAL reaches a <mark>3–10× higher improvement rate</mark> than fixed evolutionary search, with far fewer evaluations.</p>
+        </div>
+        <div class="card key" data-f="6">
+          <p class="label">What CORAL leaves open</p>
+          <p style="margin-top:.3rem">The agents start identical and share continuously through one memory. <mark>So how should several agents be organised?</mark></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Polyphonic Agents 1 · what goes wrong with several agents -->
+<section class="screen" id="findings" data-sec="poly">
+  <div class="sheet">
+    <header><p class="proj"><span class="pname">Polyphonic Agents</span><span class="badge">First author</span><span class="badge">2026</span></p><h2>Multi-agent orchestration lacks consistent gains</h2></header>
+    <p class="lead" data-f="1" data-r="0,0,22.5,100" style="font-size:1.2rem;max-width:none">With the single-agent search method fixed, three CORAL agents change the score by <mark>−39% to +31%</mark> across eight tasks, and Fork-and-Flush by −14% to +13%.</p>
+    <figure class="fig grow" style="align-self:center;width:66rem"><img src="assets/multi-agent.svg" alt="Three panels. (a) On three tasks, adding agents helps on some and hurts on others. (b) Fork-and-Flush keeps the best fork and discards the different changes of the others. (c) In a shared workspace, all CORAL agents build on one candidate after 2% of the budget."></figure>
+    <div class="pair">
+      <div class="card" data-f="2" data-r="61,0,39,100"><h3>Continuous sharing causes early convergence</h3><p>In this CORAL run, all three agents build on <mark>one candidate after 2% of the budget</mark>, and the other approaches stop developing.</p></div>
+      <div class="card" data-f="3" data-r="22.5,0,38.5,100"><h3>Winner-take-all selection discards developing solutions</h3><p>On a polygon enclosure task, Fork-and-Flush runs four branches in parallel and keeps only the best one. It discards a runner-up that <mark>trails by 0.004</mark>, along with its distinct improvements.</p></div>
+    </div>
+    <p class="goal" data-f="4">So the challenge is to let agents <mark>develop distinct approaches in isolation</mark> while still <mark>benefiting from each other’s progress</mark>.</p>
+  </div>
+</section>
+
+<!-- Polyphonic Agents 2 · Agent Stave -->
+<style>
+.pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.85rem;justify-content:center}
+.pts li{font-size:1.1rem;line-height:1.34}
+.pts b{display:block;font-size:1.38rem;font-weight:600;line-height:1.15;margin-bottom:.12rem}
+</style>
+<section class="screen" id="stave" data-sec="poly">
+  <div class="sheet">
+    <header><h2>Agent Stave: an extensible and composable infrastructure</h2></header>
+    <div class="row grow">
+      <figure class="fig" data-zoom="1.8" style="flex:0 0 37rem"><img src="assets/agent-stave-full.svg" alt="Architecture of Agent Stave: multi-agent orchestration, single-agent search and a task environment are ingested from source code as decoupled layers; a shared runtime connects them, logs every action and enforces one budget across all agents."></figure>
+      <div class="col grow" style="justify-content:center">
+        <ol class="pts">
+          <li data-f="1"><b>The question</b>Comparing these methods is hard, because they are whole systems. Most of them <mark>bundle changes at both levels</mark> and use different models and budgets. So when a system improves a result, it is unclear <mark>where the gain comes from</mark>.</li>
+          <li data-f="2" data-r="1.5,2,24.2,87.5"><b>Layers</b>So we built Agent Stave. It has <mark>three layers</mark>: multi-agent orchestration, single-agent search, and a task environment. Each layer is <mark>faithfully ingested from its source code</mark>, and ingested runs score within 3.3% of native runs.</li>
+          <li data-f="3" data-r="26,2,49.2,87.5"><b>Execution</b>Each run executes a single-agent search method on a task environment, optionally under a multi-agent orchestration method. Any ingested orchestration method can coordinate any ingested search method, so the methods are <mark>composable</mark>.</li>
+          <li data-f="4" data-r="70,2,28.6,87.5"><b>Runtime</b>One runtime serves every execution. It logs every action and enforces <mark>a shared budget across all agents</mark> in a run.</li>
+          <li data-f="5"><b>Fair evaluation</b>So an experiment can <mark>vary a single layer or module while holding all others constant</mark>, and we can attribute the score difference to that change.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Polyphonic Agents 3 · single-agent search -->
+<section class="screen" id="single-agent" data-sec="poly">
+  <div class="sheet">
+    <header><h2>Under a constrained budget, simple designs that obtain more evaluation signals match or outperform complex search designs on most tasks</h2></header>
+    <figure class="fig grow" style="align-self:center;width:64rem"><img src="assets/module-ablation.svg" alt="Scores on cs45 when one module of CORAL or SwarmResearch is replaced by its lightweight version, and a scatter of normalized score against number of evaluated candidates across four methods and nine tasks."></figure>
+    <div class="three" style="grid-template-columns:1.2fr .9fr 1.2fr">
+      <div class="card" data-f="1" data-r="0,0,70.5,100"><p class="label">Finding · one task</p><p>On a graph partitioning task, we replace one module of CORAL or SwarmResearch at a time with a lightweight version. Replacing any single module changes the mean score by <mark>at most 0.023</mark>. And the <mark>Monophonic Agent</mark>, where all three modules are lightweight, <mark>outperforms both full methods</mark>.</p></div>
+      <div class="card" data-f="2" data-r="70.5,0,29.5,100"><p class="label">Finding · across tasks</p><p>Across tasks, higher scores are <mark>positively associated with more evaluation signals</mark>.</p></div>
+      <div class="card key" data-f="3"><p class="label">Takeaway</p><p>Heavier designs give the agent more to decide at each step. But under a constrained budget, <mark>more evaluation signals are more important and more helpful</mark>. So we use the lightweight <mark>Monophonic Agent as the worker</mark> and put the design effort into orchestration.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Polyphonic Agents 4 · method, with the run animation -->
+<style>
+.stage{background:#fff;border-radius:1.125rem;padding:.7rem;box-shadow:var(--cardsh);flex:0 0 48rem;align-self:flex-start}
+.stage canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:.7rem}
+.quote{font-style:italic;font-size:1.2rem;line-height:1.36}
+</style>
+<section class="screen" id="method" data-sec="poly">
+  <div class="sheet">
+    <header><h2>Polyphonic Agents: directive divergence, then selective convergence</h2></header>
+    <p class="lead" style="font-size:1.2rem;max-width:none">A hierarchy of orchestrators coordinates parallel agent tracks in isolated workspaces. Each agent track runs the Monophonic Agent.</p>
+    <div class="row grow">
+      <div class="stage"><canvas id="run" aria-label="Animation of one run of Polyphonic Agents: orchestrators assign directions, nine agent tracks search in isolation, at each migration every track ignores, combines or adopts the candidates it receives, and the run then scales in width, in depth and by one more level of hierarchy."></canvas></div>
+      <div class="col grow">
+        <ol class="steps" id="steps">
+          <li><button data-step="1"><b>Directive divergence</b><span>Orchestrators assign each agent track a distinct direction at the start.</span></button></li>
+          <li><button data-step="2"><b>Search in isolation</b><span>Each agent track searches in isolation along its assigned direction.</span></button></li>
+          <li><button data-step="3"><b>Selective convergence</b><span>At a migration, each track’s orchestrator decides to ignore, combine, or adopt each migrant.</span></button></li>
+          <li><button data-step="4"><b>The run continues</b><span>Migrations are frequent within a group, and less frequent across groups.</span></button></li>
+          <li><button data-step="5"><b>Scaling width and depth</b><span>A run can use more agent tracks, the width, or more rounds per track, the depth.</span></button></li>
+          <li><button data-step="6"><b>Extending the hierarchy</b><span>The hierarchy can extend to more levels.</span></button></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="detail" data-n="1" data-title="Figure 4 and an example direction">
+    <header><h2>Upper orchestrators assign directions; each agent track orchestrator ignores, combines or adopts each migrant</h2></header>
+    <figure class="fig grow" style="align-self:center;width:60rem"><img src="assets/polyphonic-agents.svg" alt="Figure 4. (a) Upper orchestrators assign directions hierarchically, first to groups and then to agent tracks. (b) Each row is an agent track and each dot a candidate; at a migration each agent track orchestrator ignores, combines or adopts each migrant."></figure>
+    <div class="pair">
+      <div class="card"><p class="label">Example of a direction · berth scheduling</p><p class="quote">“Build a complete schedule on berth bands, then use simulated annealing to change band assignments, visit order within bands, and sailing speeds.”</p></div>
+      <div class="card"><p class="label">The three decisions</p><p><b>Ignore</b> leaves the workspace unchanged. <b>Combine</b> pairs the migrant with the track’s best candidate for the next round. <b>Adopt</b> adds the migrant to the workspace. The track keeps its direction in every case.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · results -->
+<style>
+.results{border-collapse:collapse;width:100%;font:400 .82rem/1.3 var(--ui);font-variant-numeric:tabular-nums}
+.results th,.results td{padding:.3rem .5rem;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.results thead th{font-weight:600;border-bottom:1px solid var(--ink)}
+.results tbody th,.results th.method{text-align:left;font-weight:500;white-space:nowrap}
+.results .gloss{display:block;font-weight:400;font-size:.66rem;line-height:1.2;color:var(--muted)}
+.results .m{display:block}
+.results .sd{display:block;font-size:.66rem;color:var(--muted)}
+.results .gap{width:1.2rem;border-bottom:0}
+.results tr.ours{background:color-mix(in srgb,var(--link) 8%,transparent)}
+.results tr.ours th{font-weight:700}
+.results tr.vs td,.results tr.vs th{border-bottom:0;font-weight:600;color:var(--link)}
+.results u{text-decoration-thickness:.06em;text-underline-offset:.15em}
+.tablewrap{background:#fff;border-radius:1.125rem;padding:.7rem 1.1rem;box-shadow:var(--cardsh)}
+</style>
+<section class="screen" id="results" data-sec="poly">
+  <div class="sheet">
+    <header><h2>Polyphonic Agents outperform all existing methods under the same token budget</h2></header>
+    <figure class="fig grow" style="align-self:center;width:60rem"><img src="assets/teaser.svg" alt="Figure 1. (a) Kernel cycles against tokens: Polyphonic Agents reach 906 cycles, below CORAL at 966 and earlier reported results. (b) Polyomino packing: Polyphonic Agents reach 99.1% mean density."></figure>
+    <div class="three">
+      <div class="card" data-f="1" data-r="0,0,50.5,100"><span class="num">906 cycles</span><p>On <b>Anthropic’s kernel task</b>, Polyphonic Agents reach 906 cycles. That is 6.2% below CORAL, the best existing method on this task, and they pass CORAL’s final score after 14% of the budget.</p></div>
+      <div class="card" data-f="2" data-r="50.5,0,49.5,100"><span class="num">99.1%</span><p>On <b>polyomino packing</b>, they reach a mean density of 99.1% on the official instances, with Claude Code and Claude Sonnet 5.5.</p></div>
+      <div class="card key" data-f="3"><span class="num">8 of 8 tasks</span><p>On <b>FrontierCS and FrontierOR</b>, they outperform all existing methods on all eight tasks. Each track’s worker is the Monophonic Agent, so the gains over it, on seven of the eight tasks, come from orchestration.</p></div>
+    </div>
+  </div>
+  <div class="detail" data-n="1" data-title="Table 1 · eight tasks">
+    <header><h2>FrontierCS and FrontierOR, gpt-6-luna, 200M tokens. Higher is better.</h2></header>
+    <div class="tablewrap"><table class="results t-main">
+<colgroup><col class="c-method"><col span="4"><col class="c-gap"><col span="4"></colgroup>
+<thead>
+<tr class="group"><th rowspan="2" scope="col" class="method">Method</th><th colspan="4" scope="colgroup">FrontierCS ↑</th><th class="gap" aria-hidden="true"></th><th colspan="4" scope="colgroup">FrontierOR ↑</th></tr>
+<tr><th scope="col">cs0<span class="gloss">polyomino<br>packing</span></th><th scope="col">cs45<span class="gloss">graph<br>partitioning</span></th><th scope="col">cs46<span class="gloss">job shop<br>scheduling</span></th><th scope="col">cs167<span class="gloss">polygon<br>enclosure</span></th><th class="gap" aria-hidden="true"></th><th scope="col">martin<span class="gloss">berth<br>scheduling</span></th><th scope="col">wang<span class="gloss">freight<br>routing</span></th><th scope="col">wu<span class="gloss">lot<br>sizing</span></th><th scope="col">roberti<span class="gloss">fixed-charge<br>transportation</span></th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">EvoX</th><td><span class="m">0.827</span><span class="sd">± 0.007</span></td><td><span class="m">0.431</span><span class="sd">± 0.035</span></td><td><span class="m">0.085</span><span class="sd">± 0.001</span></td><td><span class="m">0.536</span><span class="sd">± 0.005</span></td><td class="gap" aria-hidden="true"></td><td><span class="m">0.647</span><span class="sd">± 0.356</span></td><td><span class="m">0.897</span><span class="sd">± 0.047</span></td><td><span class="m">0.816</span><span class="sd">± 0.041</span></td><td><span class="m">1.262</span><span class="sd">± 0.451</span></td></tr>
+<tr><th scope="row">CORAL</th><td><span class="m">0.790</span><span class="sd">± 0.037</span></td><td><span class="m">0.340</span><span class="sd">± 0.047</span></td><td><span class="m">0.077</span><span class="sd">± 0.015</span></td><td><span class="m">0.506</span><span class="sd">± 0.076</span></td><td class="gap" aria-hidden="true"></td><td><span class="m">0.461</span><span class="sd">± 0.145</span></td><td><span class="m">0.895</span><span class="sd">± 0.026</span></td><td><span class="m">0.482</span><span class="sd">± 0.474</span></td><td><span class="m">0.910</span><span class="sd">± 0.042</span></td></tr>
+<tr><th scope="row">CORAL (3 agents)</th><td><span class="m">0.820</span><span class="sd">± 0.008</span></td><td><span class="m">0.445</span><span class="sd">± 0.006</span></td><td><span class="m">0.066</span><span class="sd">± 0.008</span></td><td><span class="m">0.457</span><span class="sd">± 0.060</span></td><td class="gap" aria-hidden="true"></td><td><span class="m">0.298</span><span class="sd">± 0.042</span></td><td><span class="m">0.862</span><span class="sd">± 0.023</span></td><td><span class="m">0.292</span><span class="sd">± 0.301</span></td><td><span class="m">1.020</span><span class="sd">± 0.182</span></td></tr>
+<tr><th scope="row">SwarmResearch</th><td><span class="m">0.812</span><span class="sd">± 0.003</span></td><td><span class="m">0.453</span><span class="sd">± 0.001</span></td><td><span class="m">0.083</span><span class="sd">± 0.007</span></td><td><span class="m">0.508</span><span class="sd">± 0.003</span></td><td class="gap" aria-hidden="true"></td><td><span class="m">0.751</span><span class="sd">± 0.170</span></td><td><span class="m">0.890</span><span class="sd">± 0.037</span></td><td><span class="m">0.973</span><span class="sd">± 0.155</span></td><td><span class="m">1.158</span><span class="sd">± 0.012</span></td></tr>
+<tr><th scope="row">Fork-and-Flush</th><td><span class="m"><u>0.853</u></span><span class="sd">± 0.000</span></td><td><span class="m">0.455</span><span class="sd">± 0.003</span></td><td><span class="m">0.082</span><span class="sd">± 0.002</span></td><td><span class="m"><u>0.558</u></span><span class="sd">± 0.022</span></td><td class="gap" aria-hidden="true"></td><td><span class="m"><u>0.831</u></span><span class="sd">± 0.267</span></td><td><span class="m"><u>0.914</u></span><span class="sd">± 0.006</span></td><td><span class="m"><u>1.080</u></span><span class="sd">± 0.002</span></td><td><span class="m"><u>1.274</u></span><span class="sd">± 0.138</span></td></tr>
+<tr class="ours"><th scope="row">Monophonic Agent</th><td><span class="m">0.837</span><span class="sd">± 0.004</span></td><td><span class="m"><strong>0.464</strong></span><span class="sd">± 0.001</span></td><td><span class="m"><u>0.095</u></span><span class="sd">± 0.002</span></td><td><span class="m">0.536</span><span class="sd">± 0.046</span></td><td class="gap" aria-hidden="true"></td><td><span class="m">0.744</span><span class="sd">± 0.221</span></td><td><span class="m">0.881</span><span class="sd">± 0.071</span></td><td><span class="m">0.957</span><span class="sd">± 0.200</span></td><td><span class="m">1.269</span><span class="sd">± 0.162</span></td></tr>
+<tr class="ours"><th scope="row">Polyphonic Agents</th><td><span class="m"><strong>0.860</strong></span><span class="sd">± 0.008</span></td><td><span class="m"><u>0.462</u></span><span class="sd">± 0.001</span></td><td><span class="m"><strong>0.098</strong></span><span class="sd">± 0.001</span></td><td><span class="m"><strong>0.567</strong></span><span class="sd">± 0.003</span></td><td class="gap" aria-hidden="true"></td><td><span class="m"><strong>0.883</strong></span><span class="sd">± 0.125</span></td><td><span class="m"><strong>0.920</strong></span><span class="sd">± 0.004</span></td><td><span class="m"><strong>1.130</strong></span><span class="sd">± 0.032</span></td><td><span class="m"><strong>1.367</strong></span><span class="sd">± 0.012</span></td></tr>
+<tr class="vs"><th scope="row">vs. best existing</th><td class="delta">+4.0%</td><td class="delta">+1.9%</td><td class="delta">+15.0%</td><td class="delta">+5.8%</td><td class="gap" aria-hidden="true"></td><td class="delta">+17.6%</td><td class="delta">+2.6%</td><td class="delta">+16.1%</td><td class="delta">+8.3%</td></tr>
+</tbody>
+</table></div>
+    <p class="cap">Mean ± standard deviation. Bold: best. Underline: second best. Shaded: Polyphonic Agents. Last row: change from the best of EvoX, CORAL and SwarmResearch. Nine agent tracks in three groups.</p>
+  </div>
+  <div class="detail" data-n="2" data-title="Table 2 · kernel task">
+    <header><h2>Anthropic’s kernel task: processor cycles after each number of tokens. Lower is better.</h2></header>
+    <div class="tablewrap"><table class="results t-kernel">
+<colgroup><col class="c-method"><col span="4"><col span="3"></colgroup>
+<thead>
+<tr class="group"><th rowspan="2" scope="col" class="method">Method</th><th colspan="4" scope="colgroup">gpt-6.1-sol ↓</th><th colspan="3" scope="colgroup">gpt-6-luna ↓</th></tr>
+<tr><th scope="col">100M</th><th scope="col">200M</th><th scope="col">500M</th><th scope="col">1B</th><th scope="col">100M</th><th scope="col">200M</th><th scope="col">500M</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">EvoX</th><td><span class="m">1,033.5</span><span class="sd">± 0.7</span></td><td><span class="m">1,033.5</span><span class="sd">± 0.7</span></td><td><span class="m">1,033.5</span><span class="sd">± 0.7</span></td><td><span class="m">1,033.5</span><span class="sd">± 0.7</span></td><td><span class="m">2,120.5</span><span class="sd">± 0.7</span></td><td><span class="m">2,120.5</span><span class="sd">± 0.7</span></td><td><span class="m">2,120.5</span><span class="sd">± 0.7</span></td></tr>
+<tr><th scope="row">CORAL</th><td><span class="m">1,024.5</span><span class="sd">± 24.7</span></td><td><span class="m">1,013.5</span><span class="sd">± 29.0</span></td><td><span class="m">970.0</span><span class="sd">± 5.7</span></td><td><span class="m">966.0</span><span class="sd">± 2.8</span></td><td><span class="m">2,010.0</span><span class="sd">± 7.1</span></td><td><span class="m">1,923.5</span><span class="sd">± 17.7</span></td><td><span class="m">1,845.0</span><span class="sd">± 7.1</span></td></tr>
+<tr><th scope="row">CORAL (3 agents)</th><td><span class="m">1,077.0</span><span class="sd">± 21.2</span></td><td><span class="m">1,007.5</span><span class="sd">± 20.5</span></td><td><span class="m">983.0</span><span class="sd">± 17.0</span></td><td><span class="m">974.5</span><span class="sd">± 9.2</span></td><td><span class="m">1,830.0</span><span class="sd">± 106.1</span></td><td><span class="m">1,739.5</span><span class="sd">± 208.6</span></td><td><span class="m">1,479.0</span><span class="sd">± 33.9</span></td></tr>
+<tr><th scope="row">SwarmResearch</th><td><span class="m">1,104.5</span><span class="sd">± 4.9</span></td><td><span class="m">1,066.5</span><span class="sd">± 47.4</span></td><td><span class="m">1,009.0</span><span class="sd">± 49.5</span></td><td><span class="m">995.0</span><span class="sd">± 43.8</span></td><td><span class="m">1,921.0</span><span class="sd">± 340.8</span></td><td><span class="m">1,752.5</span><span class="sd">± 290.6</span></td><td><span class="m">1,572.0</span><span class="sd">± 195.2</span></td></tr>
+<tr><th scope="row">Fork-and-Flush</th><td><span class="m"><u>971.0</u></span><span class="sd">± 9.9</span></td><td><span class="m">968.0</span><span class="sd">± 11.3</span></td><td><span class="m"><u>959.5</u></span><span class="sd">± 3.5</span></td><td><span class="m"><u>954.0</u></span><span class="sd">± 2.8</span></td><td><span class="m"><u>1,491.0</u></span><span class="sd">± 11.3</span></td><td><span class="m"><u>1,370.0</u></span><span class="sd">± 38.2</span></td><td><span class="m"><u>1,367.0</u></span><span class="sd">± 36.8</span></td></tr>
+<tr class="ours"><th scope="row">Monophonic Agent</th><td><span class="m"><strong>965.0</strong></span><span class="sd">± 26.9</span></td><td><span class="m"><u>964.0</u></span><span class="sd">± 28.3</span></td><td><span class="m">963.5</span><span class="sd">± 29.0</span></td><td><span class="m">963.5</span><span class="sd">± 29.0</span></td><td><span class="m">1,593.0</span><span class="sd">± 261.6</span></td><td><span class="m">1,469.5</span><span class="sd">± 87.0</span></td><td><span class="m">1,416.0</span><span class="sd">± 86.3</span></td></tr>
+<tr class="ours"><th scope="row">Polyphonic Agents</th><td><span class="m">973.5</span><span class="sd">± 17.7</span></td><td><span class="m"><strong>957.5</strong></span><span class="sd">± 6.4</span></td><td><span class="m"><strong>931.5</strong></span><span class="sd">± 19.1</span></td><td><span class="m"><strong>906.0</strong></span><span class="sd">± 2.8</span></td><td><span class="m"><strong>1,453.5</strong></span><span class="sd">± 20.5</span></td><td><span class="m"><strong>1,291.0</strong></span><span class="sd">± 121.6</span></td><td><span class="m"><strong>1,264.0</strong></span><span class="sd">± 110.3</span></td></tr>
+<tr class="vs"><th scope="row">vs. best existing</th><td class="delta">−5.0%</td><td class="delta">−5.5%</td><td class="delta">−4.0%</td><td class="delta">−6.2%</td><td class="delta">−20.6%</td><td class="delta">−25.8%</td><td class="delta">−14.5%</td></tr>
+</tbody>
+</table></div>
+    <p class="cap">Mean ± standard deviation. gpt-6.1-sol runs use 1B tokens and gpt-6-luna runs 500M; columns at lower budgets are read from the same runs. Last row: change from the best of EvoX, CORAL and SwarmResearch.</p>
+  </div>
+</section>
+
+<!-- 9 · why it works -->
+<section class="screen" id="why" data-sec="poly">
+  <div class="sheet">
+    <header><h2>Convergence on a shared candidate does not mean convergence in search strategy</h2></header>
+    <div class="figstack grow" style="align-self:center;width:64rem">
+      <figure class="fig"><img src="assets/martin-case.svg" alt="A run on a berth scheduling task with migration from round 25. Thin curves show the best score of each agent track, the thick curve the best score of the run, and a gray curve the control without migration."></figure>
+      <figure class="fig" data-zoom="2.2"><img src="assets/diversity-ablation.svg" alt="Figure 5. (a) On berth scheduling, the agent tracks of Polyphonic Agents sustain one approach across long stretches while SwarmResearch repeatedly picks up and drops approaches. (b) Migration yields larger gains with directions than without. (c) Without selective convergence the score falls on all eight tasks."></figure>
+    </div>
+    <div class="pair say">
+      <div class="card" data-f="1"><p class="label">Finding</p><p>This is one run on a berth scheduling task. By round 38, all four agent tracks build on one candidate, and <mark>each extends it along its own direction</mark>. The run ends at 0.89, compared with 0.59 without migration.</p></div>
+      <div class="card key" data-f="2" data-fig="1" data-r="0,0,67,100"><p class="label">Takeaway</p><p>Assigned directions keep the approaches <mark>distinct and persistent</mark>. And with directions, migration raises the score by <mark>10.7% on average</mark>, compared with 1.4% without them.</p></div>
+    </div>
+  </div>
+  <div class="detail" data-n="1" data-title="Ablations">
+    <header><h2>Ablations: both mechanisms are effective</h2></header>
+    <figure class="fig grow" style="align-self:center;width:66rem"><img src="assets/diversity-ablation.svg" alt="Figure 5. (a) On berth scheduling, the agent tracks of Polyphonic Agents sustain one approach across long stretches while SwarmResearch repeatedly picks up and drops approaches. (b) Migration yields larger gains with directions than without. (c) Without selective convergence the score falls on all eight tasks."></figure>
+    <div class="pair">
+      <div class="card"><h3>Directive divergence</h3><p>With assigned directions, migration raises the score by <mark>10.7% on average</mark>, compared with 1.4% without them. So distinct directions are needed for migration to yield large gains.</p></div>
+      <div class="card"><h3>Selective convergence</h3><p>We replace the receiving orchestrator with a score rule, so every migrant joins the receiving agent track. <mark>Scores then fall on all eight tasks</mark>, by 2.6% to 24.1%.</p></div>
+    </div>
+  </div>
+  <div class="detail" data-n="2" data-title="Width and depth">
+    <header><h2>Width is the safer choice</h2></header>
+    <figure class="fig grow" style="align-self:center;width:68rem"><img src="assets/width-depth-persist.svg" alt="Figure 7. Mean best score on martin and cs45 for different numbers of agent tracks and rounds per track, and the gain of four agent tracks over one after 100 evaluations and at the end across all eight tasks."></figure>
+    <div class="pair">
+      <div class="card"><p class="label">Finding</p><p>The downside is asymmetric. Using too few tracks loses <mark>5% to 20%</mark> of the best score on berth scheduling and job shop scheduling, whereas using too many loses <mark>only about 1%</mark> on polyomino packing and graph partitioning.</p></div>
+      <div class="card key"><p class="label">Takeaway</p><p><mark>The need for width shows early.</mark> The advantage of four tracks at 100 evaluations persists to the end on six of the eight tasks. So a short pilot run reveals whether a task benefits from many directions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Reef: the loop, played one step at a time -->
+<style>
+.reefbox{cursor:default;align-self:center;width:64rem}
+.reefbox svg{display:block;width:100%;height:100%}
+</style>
+<section class="screen" id="reef" data-sec="reef">
+  <div class="sheet">
+    <header><p class="proj"><span class="badge gold">★ 7.5k+ GitHub stars</span><span class="badge gold">↗ GitHub Trending</span><span class="badge">Open source</span><span class="badge">Core contributor</span></p><h2>Reef: from one search run to continual self-improvement</h2></header>
+    <p class="lead" style="font-size:1.2rem">A discovery run stops when its budget is spent. But a deployed agent keeps working, and <mark>its use produces feedback it can learn from</mark>, such as a test result, a grader score or a user rating.</p>
+    <div class="fig grow reefbox" data-nozoom><svg role="img" aria-label="The loop of Reef: inference, sample, train and evaluate around a ring, then a chain of versions in which one fails evaluation and is rolled back." xmlns="http://www.w3.org/2000/svg" width="1760" height="600" viewBox="0 0 880 300" font-family="'DM Sans', ui-sans-serif, system-ui, sans-serif">
+  <style>
+@font-face{font-family:'DM Sans';font-weight:100 1000;font-style:normal;src:url(data:font/woff2;base64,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) format('woff2')}
+
+    text { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; fill: #22363E; }
+    .m { fill: #7A929A; } .f { fill: #AABDC3; } .a { fill: #0E7490; } .c { fill: #D65F4A; }
+    .lab { font-size: 14px; } .sm { font-size: 12.5px; } .xs { font-size: 11.5px; }
+    .draw { stroke: #22363E; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .draw-f { stroke: #AABDC3; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .draw-a { stroke: #0E7490; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .draw-c { stroke: #D65F4A; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .dash { stroke-dasharray: 5 6; }
+    .arc { stroke-dasharray: 150; stroke-dashoffset: 0; }
+    @keyframes k1 { 0%,1.11% {opacity:0} 3.06%,95.5% {opacity:1} 100% {opacity:0} }
+    .g1 { animation: k1 12s linear infinite; }
+    @keyframes k2 { 0%,3.33% {opacity:0} 5.28%,95.5% {opacity:1} 100% {opacity:0} }
+    @keyframes d2 { 0%,3.33% {stroke-dashoffset:150} 11.11%,100% {stroke-dashoffset:0} }
+    .g2 { animation: k2 12s linear infinite, d2 12s linear infinite; }
+    @keyframes k3 { 0%,8.33% {opacity:0} 10.28%,95.5% {opacity:1} 100% {opacity:0} }
+    .g3 { animation: k3 12s linear infinite; }
+    @keyframes k4 { 0%,11.39% {opacity:0} 13.33%,95.5% {opacity:1} 100% {opacity:0} }
+    .g4 { animation: k4 12s linear infinite; }
+    @keyframes k5 { 0%,12.22% {opacity:0} 14.17%,95.5% {opacity:1} 100% {opacity:0} }
+    .g5 { animation: k5 12s linear infinite; }
+    @keyframes k6 { 0%,14.44% {opacity:0} 16.39%,95.5% {opacity:1} 100% {opacity:0} }
+    @keyframes d6 { 0%,14.44% {stroke-dashoffset:150} 22.22%,100% {stroke-dashoffset:0} }
+    .g6 { animation: k6 12s linear infinite, d6 12s linear infinite; }
+    @keyframes k7 { 0%,19.44% {opacity:0} 21.39%,95.5% {opacity:1} 100% {opacity:0} }
+    .g7 { animation: k7 12s linear infinite; }
+    @keyframes k8 { 0%,22.5% {opacity:0} 24.44%,95.5% {opacity:1} 100% {opacity:0} }
+    .g8 { animation: k8 12s linear infinite; }
+    @keyframes k9 { 0%,23.33% {opacity:0} 25.28%,95.5% {opacity:1} 100% {opacity:0} }
+    .g9 { animation: k9 12s linear infinite; }
+    @keyframes k10 { 0%,25.56% {opacity:0} 27.5%,95.5% {opacity:1} 100% {opacity:0} }
+    @keyframes d10 { 0%,25.56% {stroke-dashoffset:150} 33.33%,100% {stroke-dashoffset:0} }
+    .g10 { animation: k10 12s linear infinite, d10 12s linear infinite; }
+    @keyframes k11 { 0%,30.56% {opacity:0} 32.5%,95.5% {opacity:1} 100% {opacity:0} }
+    .g11 { animation: k11 12s linear infinite; }
+    @keyframes k12 { 0%,33.61% {opacity:0} 35.56%,95.5% {opacity:1} 100% {opacity:0} }
+    .g12 { animation: k12 12s linear infinite; }
+    @keyframes k13 { 0%,34.44% {opacity:0} 36.39%,95.5% {opacity:1} 100% {opacity:0} }
+    .g13 { animation: k13 12s linear infinite; }
+    @keyframes k14 { 0%,36.67% {opacity:0} 38.61%,95.5% {opacity:1} 100% {opacity:0} }
+    @keyframes d14 { 0%,36.67% {stroke-dashoffset:150} 44.44%,100% {stroke-dashoffset:0} }
+    .g14 { animation: k14 12s linear infinite, d14 12s linear infinite; }
+    @keyframes k15 { 0%,41.67% {opacity:0} 43.61%,95.5% {opacity:1} 100% {opacity:0} }
+    .g15 { animation: k15 12s linear infinite; }
+    @keyframes k16 { 0%,44.72% {opacity:0} 46.67%,95.5% {opacity:1} 100% {opacity:0} }
+    .g16 { animation: k16 12s linear infinite; }
+    @keyframes k17 { 0%,46.11% {opacity:0} 48.06%,95.5% {opacity:1} 100% {opacity:0} }
+    .g17 { animation: k17 12s linear infinite; }
+    @keyframes k18 { 0%,48.89% {opacity:0} 50.83%,95.5% {opacity:1} 100% {opacity:0} }
+    .g18 { animation: k18 12s linear infinite; }
+    @keyframes k19 { 0%,51.11% {opacity:0} 53.06%,95.5% {opacity:1} 100% {opacity:0} }
+    .g19 { animation: k19 12s linear infinite; }
+    @keyframes k20 { 0%,52.5% {opacity:0} 54.44%,95.5% {opacity:1} 100% {opacity:0} }
+    .g20 { animation: k20 12s linear infinite; }
+    @keyframes k21 { 0%,53.89% {opacity:0} 55.83%,95.5% {opacity:1} 100% {opacity:0} }
+    .g21 { animation: k21 12s linear infinite; }
+    @keyframes k22 { 0%,55.28% {opacity:0} 57.22%,95.5% {opacity:1} 100% {opacity:0} }
+    .g22 { animation: k22 12s linear infinite; }
+    @keyframes k23 { 0%,58.33% {opacity:0} 60.28%,95.5% {opacity:1} 100% {opacity:0} }
+    .g23 { animation: k23 12s linear infinite; }
+    @keyframes k24 { 0%,62.22% {opacity:0} 64.17%,95.5% {opacity:1} 100% {opacity:0} }
+    .g24 { animation: k24 12s linear infinite; }
+    @keyframes k25 { 0%,66.67% {opacity:0} 68.61%,95.5% {opacity:1} 100% {opacity:0} }
+    .g25 { animation: k25 12s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      g[class^="g"] { animation: none !important; }
+      .arc { stroke-dashoffset: 0 !important; }
+    }
+  </style>
+  <defs>
+    <marker id="l-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#22363E"/>
+    </marker>
+    <marker id="l-faint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#AABDC3"/>
+    </marker>
+    <marker id="l-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0E7490"/>
+    </marker>
+    <marker id="l-cor" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#D65F4A"/>
+    </marker>
+  </defs>
+
+  <g class="g1"><circle cx="195" cy="65" r="5" fill="#0E7490"/><text x="195" y="45" text-anchor="middle" class="lab" font-weight="600">inference</text></g>
+  <g class="g2"><path d="M195 65 A95 95 0 0 1 290 160" class="draw-a arc"/></g>
+  <g class="g3"><text x="294" y="64" text-anchor="middle" class="xs f">agent trajectories</text><text x="294" y="78" text-anchor="middle" class="xs f">+ feedback</text></g>
+  <g class="g4"><path d="M249.5 82.2 A95 95 0 0 1 262.2 92.8" class="draw-a" marker-end="url(#l-acc)"/></g>
+  <g class="g5"><circle cx="290" cy="160" r="5" fill="#0E7490"/><text x="304" y="166" text-anchor="start" class="lab" font-weight="600">sample</text></g>
+  <g class="g6"><path d="M290 160 A95 95 0 0 1 195 255" class="draw-a arc"/></g>
+  <g class="g7"><text x="296" y="248" text-anchor="middle" class="xs f">turn reports into</text><text x="296" y="262" text-anchor="middle" class="xs f">training samples</text></g>
+  <g class="g8"><path d="M272.8 214.5 A95 95 0 0 1 262.2 227.2" class="draw-a" marker-end="url(#l-acc)"/></g>
+  <g class="g9"><circle cx="195" cy="255" r="5" fill="#0E7490"/><text x="195" y="282" text-anchor="middle" class="lab" font-weight="600">train</text></g>
+  <g class="g10"><path d="M195 255 A95 95 0 0 1 100 160" class="draw-a arc"/></g>
+  <g class="g11"><text x="100" y="248" text-anchor="middle" class="xs f">new weights</text><text x="100" y="262" text-anchor="middle" class="xs f">or a new harness</text></g>
+  <g class="g12"><path d="M140.5 237.8 A95 95 0 0 1 127.8 227.2" class="draw-a" marker-end="url(#l-acc)"/></g>
+  <g class="g13"><circle cx="100" cy="160" r="5" fill="#0E7490"/><text x="86" y="166" text-anchor="end" class="lab" font-weight="600">evaluate</text></g>
+  <g class="g14"><path d="M100 160 A95 95 0 0 1 195 65" class="draw-a arc"/></g>
+  <g class="g15"><text x="92" y="64" text-anchor="middle" class="xs f">publish a new version</text><text x="92" y="78" text-anchor="middle" class="xs f">if it passes eval</text></g>
+  <g class="g16"><path d="M117.2 105.5 A95 95 0 0 1 127.8 92.8" class="draw-a" marker-end="url(#l-acc)"/></g>
+  <g class="g17"><text x="195" y="165" text-anchor="middle" class="sm m">keeps serving</text></g>
+  <g class="g18"><path d="M 420 160 H 462" class="draw" marker-end="url(#l-ink)"/><text x="441" y="145" text-anchor="middle" class="sm m">each lap</text></g>
+  <g class="g19"><circle cx="529" cy="160" r="15" class="draw-f"/><text x="529" y="165" text-anchor="middle" class="sm f">v1</text></g>
+  <g class="g20"><path d="M548 160 H574" class="draw-f" marker-end="url(#l-faint)"/><circle cx="593" cy="160" r="15" class="draw-f"/><text x="593" y="165" text-anchor="middle" class="sm f">v2</text></g>
+  <g class="g21"><path d="M612 160 H638" class="draw" marker-end="url(#l-ink)"/><circle cx="657" cy="160" r="15" class="draw"/><text x="657" y="165" text-anchor="middle" class="sm">v3</text></g>
+  <g class="g22"><path d="M676 160 H702" class="draw" marker-end="url(#l-ink)"/><circle cx="721" cy="160" r="15" class="draw-a"/><text x="721" y="165" text-anchor="middle" class="sm a" font-weight="600">v4</text></g>
+  <g class="g23"><path d="M740 160 H774" class="draw-a dash" marker-end="url(#l-acc)"/><text x="797" y="165" class="sm a" font-weight="600">v5…</text></g>
+  <g class="g24"><path d="M731 146 L748 124" class="draw-c dash" marker-end="url(#l-cor)"/><circle cx="763" cy="110" r="13" class="draw-c dash"/><path d="M757 104 L769 116 M769 104 L757 116" class="draw-c"/><text x="763" y="86" text-anchor="middle" class="xs c">didn&#8217;t pass eval</text></g>
+  <g class="g25"><path d="M514 202 V211 H672 V202" class="draw-f"/><path d="M723 181 C722 199, 705 213, 687 211" class="draw-f dash" marker-end="url(#l-faint)"/><text x="593" y="234" text-anchor="middle" class="sm f">roll back to a past version</text></g>
+</svg></div>
+    <ol class="hsteps" id="reefsteps">
+      <li><button data-step="1"><b>Inference</b><span>Reef serves the agent’s requests and records each call with its feedback.</span></button></li>
+      <li><button data-step="2"><b>Sample</b><span>It turns the reports, and the calls they refer to, into training samples.</span></button></li>
+      <li><button data-step="3"><b>Train</b><span>It trains new model weights, or a new harness: the prompts, rules and skills.</span></button></li>
+      <li><button data-step="4"><b>Evaluate</b><span>It decides whether the new version serves, while the agent keeps running.</span></button></li>
+      <li><button data-step="5"><b>Versions</b><span>Each lap adds a version, and one that fails evaluation is rolled back.</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Reef: a drawn example, and the contribution -->
+<style>
+.ex{display:grid;grid-template-columns:17rem 1.3rem 16.6rem 1.3rem 1fr;gap:.45rem;flex:1;min-height:0;align-items:stretch}
+.exc{background:var(--card);border-radius:1.125rem;box-shadow:var(--cardsh);padding:1.15rem 1.15rem 1.3rem;display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.exc .hd{display:flex;align-items:center;gap:.5rem}
+.exc .hd i{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--link);color:#fff;font:600 .8rem/1.6rem var(--ui);text-align:center}
+.exc .hd b{font:600 1.65rem/1.1 var(--serif)}
+.exc .sub{font:500 .84rem/1.3 var(--ui);color:var(--muted);margin-top:-.3rem}
+.exc p{font-size:1.22rem;line-height:1.3}
+.ex .arr{align-self:center;justify-self:center;font:400 1.5rem/1 var(--ui);color:var(--link)}
+.bub{max-width:92%;padding:.6rem .85rem;border-radius:1rem;font-size:1.2rem!important;line-height:1.24!important}
+.bub.c{align-self:flex-start;background:var(--hover);border-bottom-left-radius:.2rem}
+.bub.a{align-self:flex-end;background:color-mix(in srgb,var(--link) 11%,#fff);border-bottom-right-radius:.2rem}
+.cut{display:flex;align-items:center;gap:.5rem;font:500 .8rem/1 var(--ui)!important;color:var(--muted);margin-top:.15rem}
+.cut::after{content:"";flex:1;height:1px;background:var(--line)}
+.rep{display:flex;flex-wrap:wrap;gap:.35rem}
+.rep span{font:500 .9rem/1 var(--ui);padding:.5rem .7rem;border-radius:.5rem;background:var(--hover)}
+.rep .bad{color:var(--mark);background:color-mix(in srgb,var(--mark) 10%,transparent)}
+.path{border:1px solid var(--line);border-radius:.9rem;padding:.75rem .85rem .85rem;display:flex;flex-direction:column;gap:.4rem}
+.path b{font:600 1.4rem/1.15 var(--serif)}
+.path small{font:500 .8rem/1.2 var(--ui);color:var(--muted)}
+.path q{quotes:none;display:block;font:400 .94rem/1.4 var(--ui);background:var(--hover);border-radius:.5rem;padding:.5rem .65rem}
+.path q u{text-decoration:none;font-weight:600;color:var(--link)}
+.path.ok b{color:var(--link)}
+.path.no b{color:var(--mark)}
+.or{align-self:center;font:500 .78rem/1 var(--ui);color:var(--muted)}
+.vers{display:flex;align-items:center;gap:.45rem;font:600 1.05rem/1 var(--ui)}
+.vers span{padding:.6rem .8rem;border-radius:.55rem;background:var(--hover);color:var(--muted)}
+.vers .new{background:var(--link);color:#fff}
+.vers em{font-style:normal;color:var(--link)}
+.back{display:flex;align-items:center;gap:.6rem;font:500 .84rem/1 var(--ui);color:var(--link)}
+.back::before,.back::after{content:"";flex:1;border-top:1.5px dashed color-mix(in srgb,var(--link) 45%,transparent)}
+.part{margin:.9rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1.5rem}
+.part li{font-size:1.14rem;line-height:1.36}
+.part b{display:block;font-size:1.45rem;font-weight:500;line-height:1.2;margin-bottom:.15rem}
+</style>
+<section class="screen" id="reef-example" data-sec="reef">
+  <div class="sheet">
+    <header><h2>Example: a customer-service agent in production that improves from its own use</h2></header>
+    <div class="row grow">
+      <div class="col" style="flex:0 0 50.5rem;gap:.7rem">
+        <div class="ex">
+          <div class="exc" data-f="1">
+            <div class="hd"><i>1</i><b>Collect</b></div>
+            <p class="sub">Once the agent is deployed, Reef records each call and the report on it.</p>
+            <p class="cut">the call</p>
+            <p class="bub c">My order arrived damaged. Can I get a refund?</p>
+            <p class="bub a">I’m sorry. Let me pass you to a colleague.</p>
+            <p class="cut">the report on it</p>
+            <div class="rep"><span class="bad">Escalated</span><span class="bad">Rating 2 / 5</span><span>Policy check ✓</span></div>
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="exc" data-f="2">
+            <div class="hd"><i>2</i><b>Learn</b></div>
+            <p class="sub">The recipe then takes one of two paths.</p>
+            <div class="path"><b>Evolve the harness</b><small>the prompts, rules and skills</small><q><u>+ rule</u> For a damaged item, offer a refund or a replacement first.</q></div>
+            <span class="or">or</span>
+            <div class="path"><b>Train the model</b><small>the weights</small><q>Train on the conversations that were resolved and rated well.</q></div>
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="exc" data-f="3">
+            <div class="hd"><i>3</i><b>Evaluate</b></div>
+            <p class="sub">Before v2 serves, Reef tests it on held-out tickets.</p>
+            <div class="vers"><span>v1</span><em>→</em><span class="new">v2 ?</span></div>
+            <div class="path ok"><b>✓ Passes</b><q><mark>v2 serves</mark> the next customer.</q></div>
+            <div class="path no"><b>✕ Fails</b><q>Reef rolls back to v1.</q></div>
+          </div>
+        </div>
+        <p class="back" data-f="3">↺ The agent keeps serving in production, and the next customer talks to the new version.</p>
+        <p class="cap"><span class="tag">Illustrative example</span> A report is the feedback on a call. A recipe is how one workload learns.</p>
+      </div>
+      <div class="card key grow" data-f="4" style="display:flex;flex-direction:column;gap:.6rem;padding:1.2rem 1.4rem">
+        <p class="label">Core contributor</p>
+        <ul class="part">
+          <li><b>Ideation</b></li>
+          <li><b>Harness evolution</b>I integrated CORAL and Meta-Harness as harness methods, and I designed Reefine, which changes a coding harness from plain-language requests.</li>
+          <li><b>Post-training</b>I am now reproducing weight-training methods inside Reef’s loop, such as SDPO.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- next -->
+<style>
+.next{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:1rem;flex:1;min-height:0}
+.next .card{display:flex;flex-direction:column;justify-content:center;gap:.55rem;padding:1.2rem 1.7rem}
+.next .label{font-size:.95rem;color:var(--link)}
+.next h3{font-size:2.05rem;font-weight:500;line-height:1.16}
+.next p{font-size:1.16rem;line-height:1.3;color:var(--muted)}
+.thread{font-size:1.6rem;font-weight:500;line-height:1.3;text-align:center;text-wrap:balance;margin-top:.3rem}
+.bye{text-align:center;font:500 .82rem/1.2 var(--ui);color:var(--muted)}
+</style>
+<section class="screen" id="next" data-sec="next">
+  <div class="sheet">
+    <header><h2>What I want to work on next: self-improving agents in real workflows</h2></header>
+    <div class="next">
+      <div class="card" data-f="1"><p class="label">Signal</p><h3>Where does the <mark>evaluation signal</mark> come from?</h3><p>Discovery tasks come with an evaluator. Real workflows often do not: outcomes arrive late, and feedback is implicit.</p></div>
+      <div class="card" data-f="2"><p class="label">Target</p><h3>What should change: <mark>the harness or the weights</mark>?</h3><p>Harness edits are usually cheaper and easier to inspect, and weight updates can change more. Which one fits which kind of feedback?</p></div>
+      <div class="card" data-f="3"><p class="label">Collaboration</p><h3>The other kind of multi-agent: agents that <mark>divide the work</mark></h3><p>For example, teams that each have their own agents, goals and permissions, with approvals and safety checks.</p></div>
+      <div class="card" data-f="4"><p class="label">Prerequisite</p><h3><mark>Agent-native</mark> workflows</h3><p>All of this needs software and processes that agents can call and check, in the spirit of <span style="white-space:nowrap">CLI-Anything</span>.</p></div>
+    </div>
+    <p class="thread" data-f="5">The common thread: <mark>get the evaluation signal right first</mark>, then design the search.</p>
+    <p class="bye">Thank you · yihong.tang@mail.mcgill.ca · yihongt.github.io</p>
+  </div>
+</section>
+
+</main>
+
+<div class="chrome">
+  <div class="chrome-in">
+    <div class="dock"><nav id="chips" aria-label="Sections"><span class="ind" id="ind"></span></nav></div>
+    <div class="bot">
+      <button class="more" id="more" hidden></button>
+      <span class="ctl"><button id="prev" aria-label="Previous screen">←</button><span id="count">1 / 12</span><button id="nextb" aria-label="Next screen">→</button><button id="full">Full screen</button></span>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged figure"><img id="lightimg" alt=""></div>
+
+<script src="assets/run.js"></script>
+<script>
+(function () {
+  'use strict';
+  const deck = document.getElementById('deck');
+  const screens = Array.from(deck.querySelectorAll('.screen'));
+  const NAMES = { intro: 'Intro', problem: 'Problem', coral: 'CORAL', poly: 'Polyphonic Agents', reef: 'Reef', next: 'Next' };
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const state = screens.map(() => ({ d: 0, step: 0 }));
+  const at = (id) => screens.findIndex((s) => s.id === id);
+  let idx = 0;
+
+  // ---- section links, with the homepage's pill on the current one -------------------------------------------------
+  const chips = document.getElementById('chips'), ind = document.getElementById('ind');
+  const firstOf = {};
+  screens.forEach((s, i) => { if (!(s.dataset.sec in firstOf)) firstOf[s.dataset.sec] = i; });
+  Object.keys(firstOf).forEach((sec) => {
+    const b = document.createElement('button');
+    b.textContent = NAMES[sec]; b.dataset.sec = sec;
+    b.addEventListener('click', () => go(firstOf[sec]));
+    chips.appendChild(b);
+  });
+  function pill() {
+    const b = chips.querySelector('button[aria-current="true"]');
+    if (!b) return;
+    ind.style.width = b.offsetWidth + 'px'; ind.style.height = b.offsetHeight + 'px';
+    ind.style.transform = 'translate(' + b.offsetLeft + 'px,' + b.offsetTop + 'px)';
+  }
+
+  // ---- animations played one chapter per step. A player has the chapters [from, to] in seconds, a rest time, the
+  // buttons of its steps, and seek(t), which shows the frame at t. --------------------------------------------------
+  const players = {};
+  function player(id, chapters, rest, buttons, seek) {
+    const i = at(id);
+    let t = rest, raf = 0;
+    const p = {
+      count: chapters.length,
+      stop() { cancelAnimationFrame(raf); raf = 0; },
+      show() { seek(t); },
+      set(k, play) {
+        p.stop(); state[i].step = k;
+        buttons.forEach((b, j) => { b.classList.toggle('on', j + 1 === k); b.classList.toggle('done', j + 1 < k); });
+        if (k === 0) { t = rest; seek(t); return; }
+        const from = chapters[k - 1][0], to = chapters[k - 1][1];
+        if (!play || calm.matches) { t = to; seek(t); return; }
+        t = from; let last = performance.now();
+        const tick = (now) => {
+          t = Math.min(to, t + Math.min(0.1, (now - last) / 1000)); last = now; seek(t);
+          raf = t < to ? requestAnimationFrame(tick) : 0;
+        };
+        raf = requestAnimationFrame(tick);
+      },
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => p.set(+b.dataset.step, true)));
+    players[id] = p;
+    return p;
+  }
+
+  // The run of Polyphonic Agents: a canvas painted by run.js, a pure function of time.
+  const canvas = document.getElementById('run'), ctx = canvas.getContext('2d');
+  const Run = window.PolyphonicRun, OPEN = Run ? Run.STILL - 19 : 0;   // the run starts after the title card
+  let runT = 0;
+  function paint() { if (Run && canvas.width) Run.draw(ctx, OPEN + runT, canvas.width / Run.W, 'light'); }
+  function sizeCanvas() {
+    const w = canvas.clientWidth, ratio = Math.min(window.devicePixelRatio || 1, 3);
+    if (!w) return;
+    canvas.width = Math.round(w * ratio); canvas.height = Math.round(w * ratio * 9 / 16); paint();
+  }
+  const runPlayer = player('method', [[0, 2.85], [2.9, 5.15], [5.2, 9.8], [9.9, 19], [19.1, 25.9], [26, 31.85]], 0,
+    Array.from(document.querySelectorAll('#steps button')), (t) => { runT = t; paint(); });
+
+  // The loop of Reef: an inline SVG whose CSS animations are paused and moved to the time of the step.
+  const reefSvg = document.querySelector('#reef svg');
+  let reefAnims = [];
+  function reefSeek(t) {
+    if (!reefSvg) return;
+    if (!reefAnims.length) { reefAnims = reefSvg.getAnimations({ subtree: true }); reefAnims.forEach((a) => a.pause()); }
+    reefAnims.forEach((a) => { a.currentTime = t * 1000; });
+  }
+  const reefPlayer = player('reef', [[0.37, 1.34], [1.34, 2.68], [2.68, 4.01], [4.01, 5.86], [5.86, 9]], 9,
+    Array.from(document.querySelectorAll('#reefsteps button')), reefSeek);
+
+  // ---- focus steps: a screen whose parts carry data-f="1", "2", ... is told one part at a time. The part of the step
+  // stays, the others fade, and a figure keeps only the region named in data-r (x,y,w,h in percent of the image; a
+  // second rectangle after ";"). The arrow keys step through them; pointing at a part or at its region previews it.
+  screens.forEach((screen, i) => {
+    const els = Array.from(screen.querySelectorAll('.sheet [data-f]'));
+    if (!els.length || players[screen.id]) return;
+    const count = Math.max.apply(null, els.map((e) => +e.dataset.f));
+    const sheet = screen.querySelector('.sheet');
+    const F = Array.from(sheet.querySelectorAll('.fig:not([data-nozoom])')).map((fig) => ({ fig: fig, base: fig.querySelector('img'), top: null, zoom: fig.dataset.zoom ? +fig.dataset.zoom : 0 }));
+    const rects = {}, figOf = {};     // per step: the rectangles to keep, and which figure it is about (the first by default)
+    els.forEach((e) => {
+      const k = +e.dataset.f;
+      if (e.dataset.r) rects[k] = e.dataset.r.split(';').map((r) => r.split(',').map(Number));
+      if (e.dataset.fig) figOf[k] = +e.dataset.fig;
+    });
+    let shown = 0, hover = 0;
+    F.forEach((o, j) => {
+      if (!o.base || !Object.keys(rects).some((k) => (figOf[k] || 0) === j)) return;
+      o.top = o.base.cloneNode(); o.top.className = 'figtop'; o.top.alt = ''; o.top.setAttribute('aria-hidden', 'true'); o.fig.appendChild(o.top);
+      o.base.addEventListener('load', () => clip(shown));
+    });
+    function box(o) {               // where the image is drawn inside its element (object-fit: contain)
+      const bw = o.base.clientWidth, bh = o.base.clientHeight, nw = o.base.naturalWidth, nh = o.base.naturalHeight;
+      if (!bw || !nw) return null;
+      const sc = Math.min(bw / nw, bh / nh), w = nw * sc, h = nh * sc;
+      return { x: (bw - w) / 2, y: (bh - h) / 2, w: w, h: h, bw: bw, bh: bh };
+    }
+    function clip(k) {
+      const cur = figOf[k] || 0;
+      F.forEach((o, j) => {
+        if (F.length > 1) o.fig.classList.toggle('off', j !== cur);
+        if (!o.top) return;
+        const b = box(o); if (!b) return;
+        const rs = j === cur ? rects[k] : undefined, base = o.base, top = o.top;
+        const px = (r) => [b.x + r[0] / 100 * b.w, b.y + r[1] / 100 * b.h, b.x + (r[0] + r[2]) / 100 * b.w, b.y + (r[1] + r[3]) / 100 * b.h];   // x0, y0, x1, y1
+        let L = base.offsetLeft, T = base.offsetTop, W = b.bw, H = b.bh;
+        if (rs && o.zoom) {         // a dense figure also enlarges the region, up to its data-zoom factor
+          const q = rs.map(px), x0 = Math.min.apply(null, q.map((c) => c[0])), y0 = Math.min.apply(null, q.map((c) => c[1]));
+          const x1 = Math.max.apply(null, q.map((c) => c[2])), y1 = Math.max.apply(null, q.map((c) => c[3]));
+          const sc = Math.min(o.zoom, b.bw / (x1 - x0), b.bh / (y1 - y0));
+          W = b.bw * sc; H = b.bh * sc; L += b.bw / 2 - sc * (x0 + x1) / 2; T += b.bh / 2 - sc * (y0 + y1) / 2;
+        }
+        top.style.left = L + 'px'; top.style.top = T + 'px'; top.style.width = W + 'px'; top.style.height = H + 'px';
+        const corners = (r) => {    // in percent of the element, so the outline keeps its place while the image grows
+          const c = px(r), a = c[0] / b.bw * 100, t = c[1] / b.bh * 100, z = c[2] / b.bw * 100, d = c[3] / b.bh * 100;
+          return [[a, t], [z, t], [z, d], [a, d], [a, t]];
+        };
+        const all = [[0, 0], [100, 0], [100, 100], [0, 100], [0, 0]];
+        const pts = rs ? corners(rs[0]).concat(corners(rs[1] || rs[0])) : all.concat(all);   // always ten points, so it can animate
+        top.style.clipPath = 'polygon(' + pts.map((c) => c[0].toFixed(2) + '% ' + c[1].toFixed(2) + '%').join(',') + ')';
+        o.fig.classList.toggle('lit', !!rs); o.fig.classList.toggle('zoomed', !!rs && o.zoom > 0);
+      });
+    }
+    function apply(k) {
+      shown = k;
+      screen.classList.toggle('focusing', k > 0);
+      els.forEach((e) => e.classList.toggle('fon', +e.dataset.f === k));
+      clip(k);
+    }
+    const p = { count: count, stop() {}, show() { apply(state[i].step); }, layout() { clip(shown); }, set(k) { hover = 0; state[i].step = k; apply(k); } };
+    players[screen.id] = p;
+    els.forEach((e) => e.addEventListener('click', () => p.set(+e.dataset.f)));
+    let lx = -1, ly = -1;
+    sheet.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || (e.clientX === lx && e.clientY === ly)) return;   // only a real movement of the mouse
+      lx = e.clientX; ly = e.clientY;
+      const el = e.target.closest('[data-f]');
+      let k = el ? +el.dataset.f : 0;
+      const one = F.length === 1 && F[0].top && !F[0].zoom ? F[0] : null;   // a single plain figure: its regions answer to the pointer too
+      if (!k && one && e.target.closest('.fig') === one.fig) {
+        const b = box(one), r = one.base.getBoundingClientRect();
+        if (b) {
+          const x = (e.clientX - r.left - b.x) / b.w * 100, y = (e.clientY - r.top - b.y) / b.h * 100;
+          Object.keys(rects).some((key) => { const a = rects[key][0]; if (x >= a[0] && x <= a[0] + a[2] && y >= a[1] && y <= a[1] + a[3]) { k = +key; return true; } return false; });
+        }
+      }
+      if (k !== hover) { hover = k; apply(k || state[i].step); }
+    });
+    sheet.addEventListener('pointerleave', () => { if (hover) { hover = 0; apply(state[i].step); } });
+  });
+  function relayout() { Object.keys(players).forEach((id) => { if (players[id].layout) players[id].layout(); }); }
+
+  // ---- moving ----------------------------------------------------------------------------------------------------
+  const count = document.getElementById('count'), more = document.getElementById('more');
+  function details(i) { return Array.from(screens[i].querySelectorAll('.detail')); }
+  function render() {
+    const s = screens[idx], st = state[idx], ds = details(idx);
+    s.dataset.d = st.d;
+    count.textContent = (idx + 1) + ' / ' + screens.length;
+    chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', b.dataset.sec === s.dataset.sec ? 'true' : 'false'));
+    pill();
+    if (!ds.length) more.hidden = true;
+    else {
+      more.hidden = false;
+      more.textContent = st.d === 0 ? '↓ ' + ds[0].dataset.title : st.d < ds.length ? '↓ ' + ds[st.d].dataset.title + '   ·   ↑ back' : '↑ back';
+    }
+    try { history.replaceState(null, '', '#' + s.id); } catch (e) { /* the hash is a convenience only */ }
+  }
+  function settle(i) {              // the screen in view changed, by a key, a button or the viewer's own scroll
+    if (i === idx) return;
+    const leaving = players[screens[idx].id]; if (leaving) leaving.stop();
+    idx = i; render();
+    if (screens[idx].id === 'method') requestAnimationFrame(sizeCanvas);
+    requestAnimationFrame(relayout);
+  }
+  let ticking = false, moving = 0;   // `moving`: until when a move made by a key or a button is still scrolling
+  function go(i) {
+    i = Math.max(0, Math.min(screens.length - 1, i));
+    const near = Math.abs(i - idx) === 1 && !calm.matches;
+    state[idx].d = 0; screens[idx].dataset.d = 0;
+    moving = performance.now() + 800;
+    deck.scrollTo({ left: i * deck.clientWidth, behavior: near ? 'smooth' : 'auto' });
+    settle(i);
+  }
+  function next() {
+    const st = state[idx], p = players[screens[idx].id];
+    if (st.d === 0 && p && st.step < p.count) { p.set(st.step + 1, true); return; }
+    go(idx + 1);
+  }
+  function prev() {
+    const st = state[idx], p = players[screens[idx].id];
+    if (st.d > 0) { st.d = 0; render(); return; }
+    if (p && st.step > 0) { p.set(st.step - 1, false); return; }
+    go(idx - 1);
+  }
+  function down() { const st = state[idx]; if (st.d < details(idx).length) { st.d += 1; render(); } }
+  function up() { const st = state[idx]; if (st.d > 0) { st.d -= 1; render(); } }
+
+  deck.addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (performance.now() < moving) { if (Math.abs(deck.scrollLeft - idx * deck.clientWidth) < 2) moving = 0; return; }
+      settle(Math.round(deck.scrollLeft / deck.clientWidth));
+    });
+  });
+  window.addEventListener('resize', () => { deck.scrollTo({ left: idx * deck.clientWidth, behavior: 'auto' }); sizeCanvas(); pill(); relayout(); });
+
+  // ---- enlarged figures ------------------------------------------------------------------------------------------
+  const lightbox = document.getElementById('lightbox'), lightimg = document.getElementById('lightimg');
+  function closeLight() { lightbox.classList.remove('on'); }
+  document.querySelectorAll('.fig').forEach((f) => {
+    if (f.hasAttribute('data-nozoom')) return;
+    f.addEventListener('click', () => { const im = f.querySelector('img'); lightimg.src = im.src; lightimg.alt = im.alt; lightbox.classList.add('on'); });
+  });
+  lightbox.addEventListener('click', closeLight);
+
+  // ---- the dots that light up around the pointer, as on the homepage -----------------------------------------------
+  const spot = document.getElementById('spot');
+  let sx = 0, sy = 0, sq = false;
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    sx = e.clientX; sy = e.clientY;
+    if (!sq) { sq = true; requestAnimationFrame(() => { spot.style.setProperty('--px', sx + 'px'); spot.style.setProperty('--py', sy + 'px'); spot.classList.add('on'); sq = false; }); }
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => spot.classList.remove('on'));
+
+  // ---- controls --------------------------------------------------------------------------------------------------
+  document.getElementById('prev').addEventListener('click', () => go(idx - 1));    // the buttons turn the page; the arrow keys also step
+  document.getElementById('nextb').addEventListener('click', () => go(idx + 1));
+  more.addEventListener('click', () => { const st = state[idx]; if (st.d < details(idx).length) down(); else { st.d = 0; render(); } });
+  document.getElementById('full').addEventListener('click', () => {
+    const el = document.documentElement;
+    try {
+      const p = document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen();
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) { /* the frame may refuse full screen */ }
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const open = lightbox.classList.contains('on');
+    if (e.key === 'Escape') { if (open) closeLight(); else if (state[idx].d) { state[idx].d = 0; render(); } return; }
+    if (open) { closeLight(); e.preventDefault(); return; }
+    const k = e.key;
+    if ((k === ' ' || k === 'Enter') && e.target.closest && e.target.closest('button')) return;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') next();
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') prev();
+    else if (k === 'ArrowDown') down();
+    else if (k === 'ArrowUp') up();
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(screens.length - 1);
+    else return;
+    e.preventDefault();
+  });
+  document.addEventListener('click', (e) => {   // after a click on a control, the arrow keys go on working
+    if (e.target.closest && e.target.closest('button')) { try { deck.focus({ preventScroll: true }); } catch (err) { /* a convenience only */ } }
+  });
+
+  // ---- start -----------------------------------------------------------------------------------------------------
+  const start = screens.findIndex((s) => '#' + s.id === location.hash);
+  if (start > 0) { deck.scrollTo({ left: start * deck.clientWidth, behavior: 'auto' }); idx = start; }
+  render(); sizeCanvas(); runPlayer.set(0, false); reefPlayer.set(0, false); relayout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { paint(); pill(); relayout(); });
+  if (document.fonts && document.fonts.load) {
+    Promise.all([document.fonts.load('400 24px "IBM Plex Sans"'), document.fonts.load('500 24px "IBM Plex Sans"'), document.fonts.load('400 16px "IBM Plex Mono"')]).then(paint, paint);
+  }
+  window.addEventListener('hashchange', () => { const i = screens.findIndex((s) => '#' + s.id === location.hash); if (i >= 0 && i !== idx) go(i); });
+  try { deck.focus({ preventScroll: true }); } catch (e) { /* focus is a convenience only */ }
+})();
+</script>
+</body>
+</html>
