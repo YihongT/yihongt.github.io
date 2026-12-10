@@ -180,44 +180,15 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   </div>
 </section>
 
-<!-- the problem 1 · what we study, one example, and the three works of the talk -->
+<!-- the problem 1 · what we study, one example, why it is a search problem, and the three works of the talk -->
 <style>
 .names{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font:500 .92rem/1 var(--ui);color:var(--muted)}
-.eg1{flex-direction:row;align-items:center;gap:1.4rem;padding:1rem 1.5rem}
-.eg1 h3{font-size:1.55rem;font-weight:600;white-space:nowrap}
-.eg1 p:not(.label){font-size:1.22rem;line-height:1.34}
-.eg1 .label{font-size:.9rem}
-.works .card{gap:.35rem;padding:1.2rem 1.4rem 1.3rem}
-.works h3{font-size:1.75rem;font-weight:600;color:var(--link)}
-.works p:not(.label){font-size:1.22rem;line-height:1.34;margin-top:.25rem}
-.wl{font:500 1rem/1.2 var(--ui);color:var(--ink)}
-</style>
-<section class="screen" id="problem" data-sec="problem">
-  <div class="sheet">
-    <header><h2>What we study: automated discovery with LLM agents</h2></header>
-    <div class="col" data-f="1" style="gap:.7rem">
-      <p class="lead" style="max-width:none">We give an agent a problem where <mark>the best answer is unknown</mark>, but each candidate solution <mark>can be properly evaluated</mark>. The agent keeps searching for a better solution, based on its previous trials and experience.</p>
-      <p class="names">It is also called <span class="badge">open-ended discovery</span><span class="badge">LLM evolutionary search</span></p>
-    </div>
-    <div class="card eg1" data-f="2">
-      <p class="label">Example</p>
-      <h3>Make a kernel faster</h3>
-      <p>This is Anthropic’s kernel task. A candidate is a program, and its score is the number of cycles it takes: the lower, the better.</p>
-    </div>
-    <div class="col grow" style="justify-content:center;gap:.7rem">
-      <p class="wl">This talk covers three works on this problem.</p>
-      <div class="three works">
-        <div class="card" data-f="3"><h3>CORAL</h3><p class="label">COLM 2026 · core contributor</p><p>CORAL replaces fixed evolutionary rules with long-running agents that <mark>make the search decisions themselves</mark>, and explores multi-agent search with a <mark>shared memory</mark>.</p></div>
-        <div class="card" data-f="4"><h3>Polyphonic Agents</h3><p class="label">First author</p><p>Polyphonic Agents <mark>diagnoses existing multi-agent methods</mark>, and <mark>scales multi-agent discovery</mark> with a new orchestration design.</p></div>
-        <div class="card" data-f="5"><h3>Reef</h3><p class="label">Open source · core contributor</p><p>Reef is a <mark>continual learning infrastructure</mark>: deployed agents keep improving from their own use.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- the problem 2 · a search problem, why several agents are harder here, and the two levels of design -->
-<style>
-.loop{background:#fff;border-radius:1.125rem;padding:.8rem 1.1rem .5rem;box-shadow:var(--cardsh)}
+.eg1{gap:.2rem;padding:.85rem 1.4rem .95rem}
+.eg1 h3{font-size:1.45rem;font-weight:600}
+.eg1 p:not(.label){font-size:1.16rem;line-height:1.32}
+.sp h3{font-size:1.55rem;font-weight:600}
+.sp p{font-size:1.18rem;line-height:1.34;margin-top:.3rem}
+.loop{background:#fff;border-radius:1.125rem;padding:.7rem 1rem .4rem;box-shadow:var(--cardsh)}
 .loop svg{display:block;width:100%;height:auto}
 .loop .bx{fill:#fff;stroke:var(--ink);stroke-width:1.3}
 .loop .ar{fill:none;stroke:var(--link);stroke-width:2}
@@ -225,55 +196,90 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 .loop .t1{font-size:23px;font-weight:600}
 .loop .t2{font-size:17px;fill:var(--muted)}
 .loop .t3{font-size:19px;font-weight:500;fill:var(--link)}
-.facts{display:flex;gap:.45rem;flex-wrap:wrap}
-.facts .tag{font-size:.8rem;padding:.5rem .75rem}
-.sp{font-size:1.24rem;line-height:1.38}
-.harder{display:flex;flex-direction:column;justify-content:center;gap:.7rem;padding:1.3rem 1.6rem}
-.harder h3{font-size:1.6rem}
-.harder p{font-size:1.24rem;line-height:1.36}
-.lv{display:flex;flex-direction:column;gap:.55rem}
-.lv .label{font-size:1rem;color:var(--ink)}
-.levels{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.levels h3{font-size:1.5rem}
-.levels p{font-size:1.18rem;line-height:1.32;margin-top:.25rem}
+.works .card{gap:.25rem;padding:.95rem 1.3rem 1.05rem}
+.works h3{font-size:1.6rem;font-weight:600;color:var(--link)}
+.works p:not(.label){font-size:1.16rem;line-height:1.32;margin-top:.2rem}
+.wl{font:500 .95rem/1.2 var(--ui);color:var(--ink)}
+.wh{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+.wh .label{font-size:.8rem}
 </style>
-<section class="screen" id="search" data-sec="problem">
-  <div class="sheet">
-    <header><h2>Automated discovery is a search problem</h2></header>
-    <div class="row grow">
-      <div class="col" data-f="1" style="flex:0 0 36rem;justify-content:center;gap:.8rem">
-        <div class="loop">
-          <svg viewBox="0 0 640 212" role="img" aria-label="An agent proposes a candidate solution, an evaluator returns a score and feedback, and the agent uses the feedback to propose a better candidate.">
-            <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1d4f75"/></marker></defs>
-            <rect class="bx" x="24" y="62" width="196" height="88" rx="14"/>
-            <text class="t1" x="122" y="102" text-anchor="middle">Agent</text>
-            <text class="t2" x="122" y="127" text-anchor="middle">e.g. a coding agent</text>
-            <rect class="bx" x="420" y="62" width="196" height="88" rx="14"/>
-            <text class="t1" x="518" y="102" text-anchor="middle">Evaluator</text>
-            <text class="t2" x="518" y="127" text-anchor="middle">scores the candidate</text>
-            <path class="ar" d="M228 80 C290 40 350 40 412 80" marker-end="url(#ah)"/>
-            <text class="t3" x="320" y="34" text-anchor="middle">proposes a candidate solution</text>
-            <path class="ar" d="M412 132 C350 172 290 172 228 132" marker-end="url(#ah)"/>
-            <text class="t3" x="320" y="196" text-anchor="middle">score and feedback</text>
-            <text class="t2" x="320" y="112" text-anchor="middle">until the budget is spent</text>
-          </svg>
+<section class="screen" id="problem" data-sec="problem">
+  <div class="sheet" style="gap:.85rem">
+    <header><h2>What we study: automated discovery with LLM agents</h2></header>
+    <div class="col" data-f="1" style="gap:.6rem">
+      <p class="lead" style="max-width:none">We give an agent a problem where <mark>the best answer is unknown</mark>, but each candidate solution <mark>can be properly evaluated</mark>. The agent keeps searching for a better solution, based on its previous trials and experience.</p>
+      <p class="names">It is also called <span class="badge">open-ended discovery</span><span class="badge">LLM evolutionary search</span></p>
+    </div>
+    <div class="row" style="align-items:center;flex:none">
+      <div class="col grow" style="gap:.9rem">
+        <div class="card eg1" data-f="2">
+          <div class="wh"><h3>Make a kernel faster</h3><span class="label">Example</span></div>
+          <p>This is Anthropic’s kernel task. A candidate is a program, and its score is the number of cycles it takes: the lower, the better.</p>
         </div>
-        <p class="sp">The agent proposes a candidate solution, the evaluator scores it, and the agent uses the feedback to propose a better one, <mark>until the budget is spent</mark>.</p>
-        <div class="facts"><span class="tag">No known optimum</span><span class="tag">A fixed budget, e.g. in tokens</span></div>
+        <div class="sp" data-f="3" style="padding:0 1.4rem">
+          <h3>It is essentially a search problem</h3>
+          <p>The agent proposes a candidate solution, the evaluator scores it, and the agent uses the feedback to propose a better one, <mark>until the budget is spent</mark>.</p>
+        </div>
       </div>
-      <div class="card key grow harder" data-f="2">
-        <h3>Why multi-agent is harder here</h3>
-        <p>Tasks like building software can be <mark>broken down and divided</mark> among agents.</p>
-        <p>A discovery task often cannot, because it needs <mark>one solution that is better than anything known</mark>.</p>
-        <div class="pills"><i>Agent</i><i>Agent</i><i>Agent</i>→ same task, same evaluator</div>
-        <p>So the agents all search the same problem in parallel, and more agents help only if they <mark>explore different ideas</mark>.</p>
+      <div class="loop" data-f="3" style="flex:0 0 31rem">
+        <svg viewBox="0 0 640 212" role="img" aria-label="An agent proposes a candidate solution, an evaluator returns a score and feedback, and the agent uses the feedback to propose a better candidate.">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1d4f75"/></marker></defs>
+          <rect class="bx" x="24" y="62" width="196" height="88" rx="14"/>
+          <text class="t1" x="122" y="102" text-anchor="middle">Agent</text>
+          <text class="t2" x="122" y="127" text-anchor="middle">e.g. a coding agent</text>
+          <rect class="bx" x="420" y="62" width="196" height="88" rx="14"/>
+          <text class="t1" x="518" y="102" text-anchor="middle">Evaluator</text>
+          <text class="t2" x="518" y="127" text-anchor="middle">scores the candidate</text>
+          <path class="ar" d="M228 80 C290 40 350 40 412 80" marker-end="url(#ah)"/>
+          <text class="t3" x="320" y="34" text-anchor="middle">proposes a candidate solution</text>
+          <path class="ar" d="M412 132 C350 172 290 172 228 132" marker-end="url(#ah)"/>
+          <text class="t3" x="320" y="196" text-anchor="middle">score and feedback</text>
+          <text class="t2" x="320" y="112" text-anchor="middle">until the budget is spent</text>
+        </svg>
       </div>
     </div>
-    <div class="lv" data-f="3">
-      <p class="label">Existing methods make their design choices at two levels.</p>
-      <div class="levels">
-        <div class="card"><h3>Single-agent search</h3><p>This is how one agent improves a candidate over rounds.</p></div>
-        <div class="card"><h3>Multi-agent orchestration</h3><p>This is how several agents work together, and <mark>how they share progress</mark>.</p></div>
+    <div class="col grow" style="justify-content:flex-end;gap:.55rem">
+      <p class="wl">This talk covers three works on this problem.</p>
+      <div class="three works">
+        <div class="card" data-f="4"><div class="wh"><h3>CORAL</h3><span class="label">COLM 2026 · core contributor</span></div><p>CORAL replaces fixed evolutionary rules with long-running agents that <mark>make the search decisions themselves</mark>, and explores multi-agent search with a <mark>shared memory</mark>.</p></div>
+        <div class="card" data-f="5"><div class="wh"><h3>Polyphonic Agents</h3><span class="label">First author</span></div><p>Polyphonic Agents <mark>diagnoses existing multi-agent methods</mark>, and <mark>scales multi-agent discovery</mark> with a new orchestration design.</p></div>
+        <div class="card" data-f="6"><div class="wh"><h3>Reef</h3><span class="label">Open source · core contributor</span></div><p>Reef is a <mark>continual learning infrastructure</mark>: deployed agents keep improving from their own use.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- the problem 2 · why several agents are harder here, and the two levels of design -->
+<style>
+.harder{display:flex;flex-direction:column;justify-content:center;gap:.9rem;padding:1.5rem 1.8rem}
+.harder p{font-size:1.5rem;line-height:1.34}
+.lv{display:flex;flex-direction:column;gap:.6rem}
+.lv .label{font-size:1.05rem;color:var(--ink)}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.levels .card{padding:1.1rem 1.5rem}
+.levels h3{font-size:1.6rem}
+.levels p{font-size:1.24rem;line-height:1.34;margin-top:.3rem}
+</style>
+<section class="screen" id="multi" data-sec="problem">
+  <div class="sheet">
+    <header><h2>Why multi-agent is harder in automated discovery</h2></header>
+    <div class="col grow" style="justify-content:center;gap:1.6rem">
+      <div class="pair">
+        <div class="card harder" data-f="1">
+          <p>Tasks like building software can be <mark>broken down and divided</mark> among agents.</p>
+          <p>A discovery task often cannot, because it needs <mark>one solution that is better than anything known</mark>.</p>
+        </div>
+        <div class="card key harder" data-f="2">
+          <div class="pills"><i>Agent</i><i>Agent</i><i>Agent</i>→ same task, same evaluator</div>
+          <p>So the agents all search the same problem in parallel, and more agents help only if they <mark>explore different ideas</mark>.</p>
+        </div>
+      </div>
+      <div class="lv" data-f="3">
+        <p class="label">Existing methods make their design choices at two levels.</p>
+        <div class="levels">
+          <div class="card"><h3>Single-agent search</h3><p>This is how one agent improves a candidate over rounds.</p></div>
+          <div class="card"><h3>Multi-agent orchestration</h3><p>This is how several agents work together, and <mark>how they share progress</mark>.</p></div>
+        </div>
       </div>
     </div>
   </div>
