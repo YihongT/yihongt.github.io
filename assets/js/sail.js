@@ -281,8 +281,8 @@ new ResizeObserver(resize).observe(box); resize();
    recoloured, ears enlarged, the Sphynx's tail thinned, eyes added. Its own Idle and Walking animations move it. ---------- */
 /* colours are taken from a photograph of the two: the white of muzzle and paws, the Devon's coat, the inside of the ears. Gavin's pink keeps the photograph's hue with more
    saturation, and the eyes keep theirs but are brightened: at this size the sampled values read as white and as black. */
-const BREEDS=[{name:'Gavin',about:'My Sphynx · pink, hairless, one blue eye and one green',col:{Grey:0xdbb1b4,White:0xdedbd6,Pink:0x9a7667},eyes:[0x6f8fb5,0x84917a],up:2.5,w:1.6,out:.35,back:.1,tail:.55,shine:20,size:[.62,.63,.78]},   /* Gavin, the Sphynx: dusty pink, white muzzle and paws, one blue eye and one green, stout, a whip of a tail */
-              {name:'Donkey',about:'My Devon Rex · white, blue-eyed, mostly ears',col:{Grey:0xe1d6ce,White:0xe8e1d7,Pink:0xa3877a},eyes:[0x5f8fc4,0x5f8fc4],up:2.9,w:1.7,out:.45,back:0,tail:.75,shine:6,size:[.54,.55,.54]}];        /* the Devon Rex: warm white, blue eyes, slighter, with the bigger ears */
+const BREEDS=[{name:'Gavin',about:['My Sphynx','Pink and hairless','One blue eye, one green'],col:{Grey:0xdbb1b4,White:0xdedbd6,Pink:0x9a7667},eyes:[0x6f8fb5,0x84917a],up:2.5,w:1.6,out:.35,back:.1,tail:.55,shine:20,size:[.62,.63,.78]},   /* Gavin, the Sphynx: dusty pink, white muzzle and paws, one blue eye and one green, stout, a whip of a tail */
+              {name:'Donkey',about:['My Devon Rex','White, with blue eyes','Mostly ears'],col:{Grey:0xe1d6ce,White:0xe8e1d7,Pink:0xa3877a},eyes:[0x5f8fc4,0x5f8fc4],up:2.9,w:1.7,out:.45,back:0,tail:.75,shine:6,size:[.54,.55,.54]}];        /* the Devon Rex: warm white, blue eyes, slighter, with the bigger ears */
 const cats=[]; let catIsle=null;
 function makeCat(gl,B){const o=gl.scene,g=new T.Group(),H0=.0302,mats=[];g.rotation.order='YXZ';
  o.traverse(m=>{if(!m.isMesh)return;m.frustumCulled=false;const c=B.col[m.material.name]||B.col.Grey;m.material=new T.MeshPhongMaterial({color:c,emissive:c,emissiveIntensity:0,skinning:true,flatShading:true,shininess:B.shine,specular:0x222222});mats.push(m.material);
@@ -352,7 +352,8 @@ function moveCats(dt,t){if(!cats[0]||!cats[1])return;let near=S.docked,best=1e9;
   c.g.scale.setScalar(c.k*(1+.3*Math.sin(Math.min(1,c.k)*3.1416)));});}
 
 /* a click or tap on a cat says who it is: a small tag that follows it for a few seconds */
-const tags=BREEDS.map(B=>{const e=document.createElement('div'),b=document.createElement('b'),sp=document.createElement('span');e.className='sea-cat';b.textContent=B.name;sp.textContent=B.about;e.append(b,sp);lbls.appendChild(e);return e;});
+const tags=BREEDS.map(B=>{const e=document.createElement('div'),b=document.createElement('b');e.className='sea-cat';b.textContent=B.name;e.appendChild(b);
+ B.about.forEach(line=>{const sp=document.createElement('span');sp.textContent=line;e.appendChild(sp);});lbls.appendChild(e);return e;});   /* the name, then a short line each for the breed and what it looks like */
 let tagOf=-1,tagTill=0;
 function catAt(px,py){const W=box.clientWidth,H=box.clientHeight;let hit=-1,best=1e9;                 /* which cat, if any, is under a point of the box; small on screen, so the target is generous */
  cats.forEach((c,i)=>{if(!c||!c.g.visible||c.k<.5)return;c.g.getWorldPosition(v3);v3.y+=1;const far=v3.distanceTo(cam.position);v3.project(cam);if(v3.z>1)return;
