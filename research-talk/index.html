@@ -183,7 +183,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 <!-- the problem 1 · what we study, one example, why it is a search problem, and the three works of the talk -->
 <style>
 .names{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font:500 .92rem/1 var(--ui);color:var(--muted)}
-.eg1{gap:.2rem;padding:.85rem 1.4rem .95rem}
+.eg1{gap:.15rem;padding:.7rem 1.4rem .8rem}
 .eg1 h3{font-size:1.45rem;font-weight:600}
 .eg1 p:not(.label){font-size:1.16rem;line-height:1.32}
 .sp h3{font-size:1.55rem;font-weight:600}
@@ -196,22 +196,24 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 .loop .t1{font-size:23px;font-weight:600}
 .loop .t2{font-size:17px;fill:var(--muted)}
 .loop .t3{font-size:19px;font-weight:500;fill:var(--link)}
-.works .card{gap:.25rem;padding:.95rem 1.3rem 1.05rem}
+.works .card{gap:.2rem;padding:.75rem 1.3rem .85rem}
 .works h3{font-size:1.6rem;font-weight:600;color:var(--link)}
 .works p:not(.label){font-size:1.16rem;line-height:1.32;margin-top:.2rem}
 .wl{font:500 .95rem/1.2 var(--ui);color:var(--ink)}
 .wh{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
 .wh .label{font-size:.8rem}
+.fx{display:flex;flex-wrap:wrap;gap:.3rem;margin:.1rem 0 .05rem}
+.fx .tag{font-size:.74rem;padding:.36rem .55rem}
 </style>
 <section class="screen" id="problem" data-sec="problem">
-  <div class="sheet" style="gap:.85rem">
+  <div class="sheet" style="gap:.7rem">
     <header><h2>What we study: automated discovery with LLM agents</h2></header>
     <div class="col" data-f="1" style="gap:.6rem">
       <p class="lead" style="max-width:none">We give an agent a problem where <mark>the best answer is unknown</mark>, but each candidate solution <mark>can be properly evaluated</mark>. The agent keeps searching for a better solution, based on its previous trials and experience.</p>
       <p class="names">It is also called <span class="badge">open-ended discovery</span><span class="badge">LLM evolutionary search</span></p>
     </div>
     <div class="row" style="align-items:center;flex:none">
-      <div class="col grow" style="gap:.9rem">
+      <div class="col grow" style="gap:.75rem">
         <div class="card eg1" data-f="2">
           <div class="wh"><h3>Make a kernel faster</h3><span class="label">Example</span></div>
           <p>This is Anthropic’s kernel task. A candidate is a program, and its score is the number of cycles it takes: the lower, the better.</p>
@@ -238,12 +240,12 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
         </svg>
       </div>
     </div>
-    <div class="col grow" style="justify-content:flex-end;gap:.55rem">
+    <div class="col" style="gap:.45rem;margin-top:.15rem">
       <p class="wl">This talk covers three works on this problem.</p>
       <div class="three works">
-        <div class="card" data-f="4"><div class="wh"><h3>CORAL</h3><span class="label">COLM 2026 · core contributor</span></div><p>CORAL replaces fixed evolutionary rules with long-running agents that <mark>make the search decisions themselves</mark>, and explores multi-agent search with a <mark>shared memory</mark>.</p></div>
-        <div class="card" data-f="5"><div class="wh"><h3>Polyphonic Agents</h3><span class="label">First author</span></div><p>Polyphonic Agents <mark>diagnoses existing multi-agent methods</mark>, and <mark>scales multi-agent discovery</mark> with a new orchestration design.</p></div>
-        <div class="card" data-f="6"><div class="wh"><h3>Reef</h3><span class="label">Open source · core contributor</span></div><p>Reef is a <mark>continual learning infrastructure</mark>: deployed agents keep improving from their own services.</p></div>
+        <div class="card" data-f="4"><div class="wh"><h3>CORAL</h3><span class="label">Core contributor</span></div><p class="fx"><span class="tag">COLM 2026</span><span class="tag">100+ citations</span><span class="tag hot">★ 1.2k stars</span></p><p>CORAL replaces fixed evolutionary rules with long-running agents that <mark>make the search decisions themselves</mark>, and explores multi-agent search with a <mark>shared memory</mark>.</p></div>
+        <div class="card" data-f="5"><div class="wh"><h3>Polyphonic Agents</h3><span class="label">First author</span></div><p class="fx"><span class="tag">Accepted at two AAAI workshops</span></p><p>Polyphonic Agents <mark>diagnoses existing multi-agent methods</mark>, and <mark>scales multi-agent discovery</mark> with a new orchestration design.</p></div>
+        <div class="card" data-f="6"><div class="wh"><h3>Reef</h3><span class="label">Core contributor</span></div><p class="fx"><span class="tag hot">★ 7.6k stars</span><span class="tag hot">↗ GitHub Trending</span><span class="tag">Open source</span></p><p>Reef is a <mark>continual learning infrastructure</mark>: deployed agents keep improving from their own services.</p></div>
       </div>
     </div>
   </div>
@@ -288,7 +290,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 <!-- CORAL: the idea -->
 <section class="screen" id="coral" data-sec="coral">
   <div class="sheet">
-    <header><p class="proj"><span class="badge">COLM 2026</span><span class="badge gold">★ 1.1k+ GitHub stars</span><span class="badge">Core contributor</span></p><h2 style="font-size:2.08rem;white-space:nowrap">CORAL: Towards Autonomous Multi-Agent Evolution for Open-Ended Discovery</h2></header>
+    <header><p class="proj"><span class="badge">COLM 2026</span><span class="badge">100+ citations</span><span class="badge gold">★ 1.2k GitHub stars</span><span class="badge">Core contributor</span></p><h2 style="font-size:2.08rem;white-space:nowrap">CORAL: Towards Autonomous Multi-Agent Evolution for Open-Ended Discovery</h2></header>
     <figure class="fig grow" style="align-self:center;width:58rem"><img src="assets/coral-fig1.webp" alt="Three paradigms side by side: fixed evolutionary search, autonomous single-agent evolution and autonomous multi-agent evolution, compared on the four steps retrieve, propose, evaluate and update."></figure>
     <div class="three">
       <div class="card" data-f="1" data-r="9,0,30.5,92;0,49,9,43"><h3>Fixed evolutionary search</h3><p>This is how methods such as FunSearch, AlphaEvolve and OpenEvolve work. <mark>Fixed rules</mark> select the context, trigger the evaluation and update the memory. The model only proposes.</p></div>
@@ -334,7 +336,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 <!-- Polyphonic Agents 1 · what goes wrong with several agents -->
 <section class="screen" id="findings" data-sec="poly">
   <div class="sheet">
-    <header><p class="proj"><span class="pname">Polyphonic Agents</span><span class="badge">First author</span><span class="badge">2026</span></p><h2>Multi-agent orchestration lacks consistent gains</h2></header>
+    <header><p class="proj"><span class="pname">Polyphonic Agents</span><span class="badge">First author</span><span class="badge">Accepted at two AAAI workshops</span></p><h2>Multi-agent orchestration lacks consistent gains</h2></header>
     <p class="lead" data-f="1" data-r="0,0,22.5,100" style="font-size:1.2rem;max-width:none">With the single-agent search method fixed, three CORAL agents change the score by <mark>−39% to +31%</mark> across eight tasks, and Fork-and-Flush by −14% to +13%.</p>
     <figure class="fig grow" style="align-self:center;width:66rem"><img src="assets/multi-agent.svg" alt="Three panels. (a) On three tasks, adding agents helps on some and hurts on others. (b) Fork-and-Flush keeps the best fork and discards the different changes of the others. (c) In a shared workspace, all CORAL agents build on one candidate after 2% of the budget."></figure>
     <div class="pair">
@@ -500,7 +502,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 </style>
 <section class="screen" id="reef" data-sec="reef">
   <div class="sheet" style="gap:.85rem">
-    <header><p class="proj"><span class="badge gold">★ 7.5k+ GitHub stars</span><span class="badge gold">↗ GitHub Trending</span><span class="badge">Open source</span><span class="badge">Core contributor</span></p><h2>Reef: Infrastructure for continually self-improving agents</h2></header>
+    <header><p class="proj"><span class="badge gold">★ 7.6k GitHub stars</span><span class="badge gold">↗ GitHub Trending</span><span class="badge">Open source</span><span class="badge">Core contributor</span></p><h2>Reef: Infrastructure for continually self-improving agents</h2></header>
     <p class="lead" style="font-size:1.2rem;max-width:none">Reef works with an agent that is deployed in production. It <mark>collects data</mark> from the agent’s use, <mark>trains</mark> a new version of the model or of the harness, and <mark>releases the next version if it is better</mark>.</p>
     <div class="row grow">
       <div class="fig archbox" data-nozoom><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 550" role="img" aria-label="Reef architecture: your agent calls the model through Reef inference, which records each call, and reports each run. The recipe's four parts learn from them: the report type checks a report, the samples class makes samples and a job, the algorithm trains the job, and the evaluation accepts the candidate, which then serves the next call.">
