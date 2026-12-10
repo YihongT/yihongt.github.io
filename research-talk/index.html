@@ -393,17 +393,22 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 .results tr.ours th{font-weight:700}
 .results tr.vs td,.results tr.vs th{border-bottom:0;font-weight:600;color:var(--link)}
 .results u{text-decoration-thickness:.06em;text-underline-offset:.15em}
+.resstack .card{padding:.75rem 1.25rem .85rem;gap:.25rem}
+.resstack .num{font-size:2.05rem}
+.resstack p{font-size:1.08rem;line-height:1.3}
 .tablewrap{background:#fff;border-radius:1.125rem;padding:.7rem 1.1rem;box-shadow:var(--cardsh)}
 </style>
 <section class="screen" id="results" data-sec="poly">
   <div class="sheet">
-    <header><h2>Polyphonic Agents outperform all existing methods under the same token budget</h2></header>
-    <figure class="fig grow" style="align-self:center;width:60rem"><img src="assets/teaser.svg" alt="Figure 1. (a) Kernel cycles against tokens: Polyphonic Agents reach 906 cycles, below CORAL at 966 and earlier reported results. (b) Polyomino packing: Polyphonic Agents reach 99.1% mean density."></figure>
-    <div class="three">
-      <div class="card" data-f="1" data-r="0,0,50.5,100"><span class="num">906 cycles</span><p>On <b>Anthropic’s kernel task</b>, Polyphonic Agents reach 906 cycles. That is 6.2% below CORAL, the best existing method on this task, and they pass CORAL’s final score after 14% of the budget.</p></div>
-      <div class="card" data-f="2" data-r="50.5,0,49.5,100"><span class="num">99.1%</span><p>On <b>polyomino packing</b>, they reach a mean density of 99.1% on the official instances, with Claude Code and Claude Sonnet 5.5.</p></div>
+    <header><h2>Polyphonic Agents set the best reported results on two challenges</h2></header>
+    <div class="row grow">
+    <figure class="fig" style="flex:0 0 46.5rem;align-self:center"><img src="assets/teaser.webp" alt="Figure 1. (a) Anthropic’s kernel task, cycles against tokens, lower is better: Polyphonic Agents reach 906 cycles, below CORAL at 966, SwarmResearch at 995 and earlier reported results. (b) Polyomino packing, higher is better: polyominoes are packed without overlap into the smallest rectangle, and Polyphonic Agents reach 99.08% mean density."></figure>
+    <div class="three grow resstack" style="grid-template-columns:1fr;align-content:center;gap:.75rem">
+      <div class="card" data-f="1" data-r="0,0,50.3,100"><span class="num">906 cycles</span><p>On <b>Anthropic’s kernel task</b>, Polyphonic Agents reach 906 cycles, <mark>the best reported result to date</mark>. That is 6.2% below CORAL, the best existing method, and they pass CORAL’s final score after 14% of the budget.</p></div>
+      <div class="card" data-f="2" data-r="50.3,0,49.7,100"><span class="num">99.1%</span><p>On <b>polyomino packing</b>, they reach a mean density of 99.1% on the official instances, also <mark>the best reported result to date</mark>, with Claude Code and Claude Sonnet 5.5.</p></div>
       <div class="card key" data-f="3"><span class="num">8 of 8 tasks</span><p>On <b>FrontierCS and FrontierOR</b>, they outperform all existing methods on all eight tasks. Each track’s worker is the Monophonic Agent, so the gains over it, on seven of the eight tasks, come from orchestration.</p></div>
     </div>
+  </div>
   </div>
   <div class="detail" data-n="1" data-title="Table 1 · eight tasks">
     <header><h2>FrontierCS and FrontierOR, gpt-6-luna, 200M tokens. Higher is better.</h2></header>
@@ -791,13 +796,13 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   <div class="sheet">
     <header><p class="proj"><span class="badge">Backup · Polyphonic Agents</span></p><h2>Agent Stave: an extensible and composable infrastructure</h2></header>
     <div class="row grow">
-      <figure class="fig" data-zoom="1.8" style="flex:0 0 37rem"><img src="assets/agent-stave-full.svg" alt="Architecture of Agent Stave: multi-agent orchestration, single-agent search and a task environment are ingested from source code as decoupled layers; a shared runtime connects them, logs every action and enforces one budget across all agents."></figure>
+      <figure class="fig" data-zoom="1.8" style="flex:0 0 37rem"><img src="assets/agent-stave-full.webp" alt="Agent Stave in full. Left: each layer, orchestration, search and task environment, ingested from its source. Center: one execution combines one layer of each kind, and the orchestration method reaches the search method through an assignment. Right: the shared runtime with its event log, lifecycle and budget."></figure>
       <div class="col grow" style="justify-content:center">
         <ol class="pts">
           <li data-f="1"><b>The question</b>Comparing these methods is hard, because they are whole systems. Most of them <mark>bundle changes at both levels</mark> and use different models and budgets. So when a system improves a result, it is unclear <mark>where the gain comes from</mark>.</li>
-          <li data-f="2" data-r="1.5,2,24.2,87.5"><b>Layers</b>So we built Agent Stave. It has <mark>three layers</mark>: multi-agent orchestration, single-agent search, and a task environment. Each layer is <mark>faithfully ingested from its source code</mark>, and ingested runs score within 3.3% of native runs.</li>
-          <li data-f="3" data-r="26,2,49.2,87.5"><b>Execution</b>Each run executes a single-agent search method on a task environment, optionally under a multi-agent orchestration method. Any ingested orchestration method can coordinate any ingested search method, so the methods are <mark>composable</mark>.</li>
-          <li data-f="4" data-r="70,2,28.6,87.5"><b>Runtime</b>One runtime serves every execution. It logs every action and enforces <mark>a shared budget across all agents</mark> in a run.</li>
+          <li data-f="2" data-r="0,0,24.8,90.5"><b>Layers</b>So we built Agent Stave. It has <mark>three layers</mark>: multi-agent orchestration, single-agent search, and a task environment. Each layer is <mark>faithfully ingested from its source code</mark>, and ingested runs score within 3.3% of native runs.</li>
+          <li data-f="3" data-r="25.2,0,50.6,90.5"><b>Execution</b>Each run executes a single-agent search method on a task environment, optionally under a multi-agent orchestration method. Any ingested orchestration method can coordinate any ingested search method, so the methods are <mark>composable</mark>.</li>
+          <li data-f="4" data-r="70.4,0,29.6,90.5"><b>Runtime</b>Every run records its resource usage against <mark>a budget shared by all its agents</mark>. The runtime also logs every action and evaluation.</li>
           <li data-f="5"><b>Fair evaluation</b>So an experiment can <mark>vary a single layer or module while holding all others constant</mark>, and we can attribute the score difference to that change.</li>
         </ol>
       </div>
