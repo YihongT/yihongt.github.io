@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UrbanX HKSTS talk</title>
+<meta name="claude:search" content="A thirteen-screen conference talk on UrbanX, a framework that uses multimodal large language models to discover road safety factors from street view images, prepared for the 30th HKSTS International Conference. It works like a slide deck: the arrow keys step through the parts of each screen so that only the part being discussed stays lit, the down arrow opens backup panels, and a click enlarges a figure. White page set in Garamond with a soft colored glow at the top and paper figures on white cards.">
+<style>
+/* UrbanX talk for HKSTS 2026. One 16:9 sheet per screen in a native sideways scroller.
+   Look: the light theme of yihongt.github.io, as in the research talk: Garamond on white, Inter for small labels,
+   navy links, a gold highlighter, a soft aura. Layout idea: figure on one side, the spoken text on the other, told one part at a time. */
+@font-face{font-family:"EB Garamond Local";src:url(assets/fonts/eb-garamond-latin-wght-normal.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond Local";src:url(assets/fonts/eb-garamond-latin-wght-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter Local";src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --ink:#141414; --muted:#666462; --line:#e6e4e1; --ul:#c4c2be; --link:#1d4f75; --gold:#b07d12; --mark:#a03729;
+  --hover:#f4f3f1; --card:#ffffff; --glass:rgba(255,255,255,.72); --aura:.13; --dot:rgba(0,0,0,.09); --shadow:rgba(0,0,0,.08); --pill:#ffffff; --grain:.07; --dot2:rgba(0,0,0,.2); --tint:rgba(29,79,117,.045);
+  --c1:#2f78ad; --c2:#b07d12; --c3:#a03729;   /* the three outcomes of the audit: correct, partially correct, incorrect */
+  --cardsh:0 .375rem 1.5rem rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.06); --pillsh:0 3px 14px rgba(0,0,0,.13),0 1px 3px rgba(0,0,0,.06);
+  --serif:"EB Garamond Local","EB Garamond","Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --ui:"Inter Local","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{height:100%;font-size:min(1.25vw,2.2222vh)}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:400 1.16rem/1.38 var(--serif);overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:lining-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+sup{font-size:.62em;line-height:0}
+
+/* background, as on the homepage: three soft hues drifting at the top, a dot grid, a paper grain, and dots that light up around the pointer */
+.aura{position:fixed;inset:0 0 auto 0;height:86vh;overflow:hidden;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+.aura i{position:absolute;top:-20rem;width:40rem;max-width:46vw;aspect-ratio:1;border-radius:50%;filter:blur(5rem);opacity:var(--aura);animation:drift 24s ease-in-out infinite alternate}
+.aura i:nth-child(1){left:4%;background:#6fa8ff}
+.aura i:nth-child(2){right:2%;background:#ffab7d;animation-delay:-9s;animation-duration:29s}
+.aura i:nth-child(3){left:36%;top:-26rem;width:28.75rem;max-width:34vw;background:#c3a6ff;opacity:calc(var(--aura)*.75);animation-delay:-16s;animation-duration:34s}
+.aura::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--dot) 1px,transparent 1.5px);background-size:1.375rem 1.375rem;-webkit-mask-image:radial-gradient(70% 95% at 50% 0,#000,transparent 72%);mask-image:radial-gradient(70% 95% at 50% 0,#000,transparent 72%)}
+@keyframes drift{from{transform:translate3d(-5%,0,0) scale(1)}to{transform:translate3d(8%,2.5rem,0) scale(1.14)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--grain);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.spot{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;background-image:radial-gradient(var(--dot2) 1.1px,transparent 1.6px),radial-gradient(21rem circle at var(--px,50%) var(--py,30%),var(--tint),transparent 70%);background-size:1.375rem 1.375rem,auto;-webkit-mask-image:radial-gradient(16rem circle at var(--px,50%) var(--py,30%),#000,transparent 72%);mask-image:radial-gradient(16rem circle at var(--px,50%) var(--py,30%),#000,transparent 72%)}
+.spot.on{opacity:1}
+
+/* deck: a native sideways scroller, one snap child per screen */
+.deck{position:relative;z-index:1;height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.deck::-webkit-scrollbar{display:none}
+.screen{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden;position:relative}
+.sheet{width:80rem;height:45rem;position:relative;padding:4.2rem 3.6rem 3.7rem;display:flex;flex-direction:column;gap:1rem}
+.detail{position:absolute;left:50%;top:50%;width:80rem;height:45rem;transform:translate(-50%,-50%);padding:4.2rem 3.6rem 3.7rem;background:var(--bg);display:none;flex-direction:column;gap:1rem;z-index:2}
+.screen[data-d="1"] .detail[data-n="1"],.screen[data-d="2"] .detail[data-n="2"]{display:flex}
+
+/* type */
+h2{font-weight:500;font-size:2.35rem;line-height:1.12;letter-spacing:-.01em;margin-top:.45rem;text-wrap:balance}
+h3{font-weight:600;font-size:1.42rem;line-height:1.15}
+.lead{font-size:1.32rem;line-height:1.34}
+.cap{font-size:1rem;color:var(--muted)}
+.label{font:500 .82rem/1.2 var(--ui);color:var(--muted)}
+.m{font-style:italic}
+mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;border-radius:.2em;background:color-mix(in srgb,var(--link) 11%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* layout pieces */
+.row{display:flex;gap:1.4rem;min-height:0}
+.col{display:flex;flex-direction:column;gap:.9rem;min-width:0}
+.grow{flex:1 1 0;min-height:0;min-width:0}
+.mid{justify-content:center}
+.tight{gap:.6rem}
+.tight .card{padding:.78rem 1.2rem;gap:.22rem}
+.roomy .card p,.card.roomy p{font-size:1.25rem;line-height:1.32}
+.nb{white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.card{background:var(--card);border-radius:1.125rem;padding:1rem 1.3rem;box-shadow:var(--cardsh);display:flex;flex-direction:column;gap:.32rem}
+.card.key{background:color-mix(in srgb,var(--link) 6%,var(--card))}
+.card p{font-size:1.12rem;line-height:1.3;text-wrap:pretty}
+.num{font:500 2.7rem/1 var(--serif);color:var(--link);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.goal{font-size:1.42rem;font-weight:500;line-height:1.3;text-align:center;text-wrap:balance}
+.tag{display:inline-block;font:500 .75rem/1 var(--ui);padding:.42rem .62rem;border-radius:999px;background:var(--hover);color:var(--muted)}
+.fig{margin:0;background:#fff;border-radius:1.125rem;padding:1rem;box-shadow:var(--cardsh);display:flex;cursor:zoom-in;min-height:0;position:relative;overflow:hidden;transition:opacity .35s}
+.fig[data-nolight]{cursor:default}
+.fig[data-f]{cursor:pointer}
+.fig img{display:block;width:100%;height:100%;object-fit:contain;max-width:100%}
+.mech{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.6rem;counter-reset:m}
+.mech li{font-size:1.14rem;line-height:1.3;padding-left:2.1rem;position:relative;counter-increment:m}
+.mech.big li{font-size:1.25rem;line-height:1.3}
+.mech.big{gap:.75rem}
+.mech li::before{content:counter(m);position:absolute;left:0;top:.08rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--hover);color:var(--ink);font:600 .74rem/1.4rem var(--ui);text-align:center}
+
+/* focus steps: the part being told stays, the rest fades; a figure keeps only the region named by the step */
+[data-f]{cursor:pointer;transition:opacity .35s}
+.screen.focusing [data-f]:not(.fon){opacity:.2}
+.fig.off{opacity:0;pointer-events:none}
+.figstack{display:grid;min-height:0;min-width:0}
+.figstack>.fig{grid-area:1/1;min-height:0;min-width:0}
+.fig>img{transition:opacity .35s}
+.fig.lit>img:first-child{opacity:.1}
+.fig.zoomed>img:first-child{opacity:0}
+.fig>.figtop{position:absolute;max-width:none;pointer-events:none;transition:clip-path .55s cubic-bezier(.3,.9,.35,1),left .55s cubic-bezier(.3,.9,.35,1),top .55s cubic-bezier(.3,.9,.35,1),width .55s cubic-bezier(.3,.9,.35,1),height .55s cubic-bezier(.3,.9,.35,1)}
+
+/* navigation: a plain line of section names at the top left, in line with the headings; a short navy rule slides under the current one */
+.chrome{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:10}
+.chrome-in{width:80rem;max-width:100%;height:100%;position:relative}
+.dock{position:absolute;top:1.3rem;left:3.6rem;right:3.6rem;display:flex;font:500 .8rem/1 var(--ui)}
+.dock nav{position:relative;display:flex;gap:1.75rem;pointer-events:auto}
+.dock nav button{border:0;background:none;padding:.4rem 0 .6rem;color:var(--muted);white-space:nowrap;transition:color .2s}
+.dock nav button:hover,.dock nav button[aria-current="true"]{color:var(--ink)}
+.ind{position:absolute;left:0;bottom:0;width:0;height:2px;border-radius:2px;background:var(--link);transition:transform .4s cubic-bezier(.3,1.1,.4,1),width .4s cubic-bezier(.3,1.1,.4,1)}
+.bot{position:absolute;bottom:.5rem;left:3.6rem;right:3.6rem;display:flex;align-items:center;gap:1rem;font:500 .78rem/1 var(--ui);color:var(--muted)}
+.more{position:absolute;left:50%;transform:translateX(-50%);pointer-events:auto;border:0;border-radius:.5rem;padding:.42rem .7rem;font:500 .8rem/1 var(--ui);color:var(--link);background:color-mix(in srgb,var(--link) 9%,transparent);transition:background-color .15s,color .15s}
+.more:hover{background:var(--link);color:var(--bg)}
+.ctl{margin-left:auto;display:flex;align-items:center;gap:.25rem;font-variant-numeric:tabular-nums}
+.ctl button{pointer-events:auto;height:1.9rem;min-width:1.9rem;padding:0 .7rem;border:0;border-radius:999px;background:none;color:var(--muted);font:500 .8rem/1 var(--ui);transition:background-color .2s,color .2s}
+.ctl button:hover{background:var(--hover);color:var(--ink)}
+#count{min-width:3.6rem;text-align:center}
+.lightbox{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:1.25rem;background:rgba(10,10,10,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:zoom-out}
+.lightbox.on{display:grid}
+.lightbox img{width:76rem;height:41rem;max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:.875rem;padding:1.25rem}
+
+/* 1 · title */
+.intro{justify-content:center;gap:2.6rem}
+.venue{font:500 .95rem/1.2 var(--ui);color:var(--muted)}
+.intro h1{font-weight:400;font-size:4.5rem;line-height:1.04;letter-spacing:-.012em;margin-top:1.1rem}
+.sub{margin-top:.8rem;font-size:2.12rem;line-height:1.2;color:var(--muted)}
+.authors{font-size:1.5rem;line-height:1.3}
+.authors b{font-weight:600}
+.pos{display:flex;flex-wrap:nowrap;align-items:center;gap:.5rem .85rem;margin-top:1.1rem;font-size:1.28rem;white-space:nowrap}
+.pos span{display:inline-flex;align-items:center;gap:.5rem}
+.pos span:not(:last-child)::after{content:"";width:1px;height:1em;background:var(--ul);margin-left:.4rem}
+.pos img{height:1.95rem;width:auto}
+.pos sup{color:var(--muted);margin-right:-.25rem}
+.pub{font-size:1.2rem;color:var(--muted)}
+.pub i{color:var(--ink)}
+
+/* 4 · the objective: one equation, told term by term */
+.eq{align-self:center;width:60rem;padding:2rem 4rem 3.3rem;cursor:default}
+.eq .tl{position:absolute;bottom:1.05rem;transform:translateX(-50%);font:500 .82rem/1 var(--ui);color:var(--muted)}
+
+/* 6 · setup */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid2 .card{gap:.45rem;padding:1.15rem 1.4rem}
+.fr{display:inline-flex;align-items:center;gap:.6rem;font-size:1.2rem;white-space:nowrap}
+.fr .q{display:inline-flex;flex-direction:column;text-align:center;line-height:1.25}
+.fr .q span:first-child{border-bottom:1.5px solid var(--ink);padding:0 .5rem .12rem}
+.fr .q span:last-child{padding:.12rem .5rem 0}
+
+/* 7 · the results table: rules only, one block per family of methods */
+.tbl{cursor:default;flex-direction:column;justify-content:center;gap:.55rem;padding:1.3rem 1.5rem}
+.t{display:flex;flex-direction:column}
+.tr{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;align-items:baseline;padding:.4rem .8rem}
+.tr>span{text-align:right;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.tr>span:first-child{text-align:left;font-size:1.25rem}
+.th{font:600 .84rem/1.2 var(--ui);color:var(--muted);border-bottom:1.5px solid var(--ink);padding-bottom:.6rem}
+.th>span:first-child{font-size:.84rem}
+.tg{padding:.55rem 0 .5rem;border-bottom:1px solid var(--line)}
+.tg.ours{background:color-mix(in srgb,var(--link) 7%,transparent);border-radius:.7rem;border-bottom:0}
+.tgh{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.15rem .8rem .2rem;font-weight:600;font-size:1.24rem}
+.tgh .tag{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.tr b{font-weight:500;font-size:1.46rem}
+.tr i{font-style:normal;font-size:.95rem;color:var(--muted);margin-left:.4rem}
+.tr .best b{font-weight:700;color:var(--link)}
+
+/* 9 · backup: the list of hypotheses */
+.hyp{margin:0;padding:0;list-style:none;columns:3;column-gap:1.6rem;font-size:.9rem;line-height:1.2}
+.hyp li{break-inside:avoid;position:relative;padding:.12rem 0 .12rem 1.8rem}
+.hyp li::before{content:attr(data-i);position:absolute;left:0;top:.28rem;width:1.4rem;text-align:right;font:500 .7rem/1 var(--ui);color:var(--muted);font-variant-numeric:tabular-nums}
+.hyp li.top{color:var(--link);font-weight:600}
+
+/* 11 · the audit: one thin bar for the split, the figures in the cards below it */
+.seg{display:flex;gap:2px;height:1.15rem}
+.seg i{display:block;min-width:0}
+.seg i:first-child{border-radius:4px 0 0 4px}
+.seg i:last-child{border-radius:0 4px 4px 0}
+.segcap{display:flex;justify-content:space-between;font:500 .8rem/1 var(--ui);color:var(--muted)}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:.2rem;margin-right:.45rem;vertical-align:-.02em}
+.stat{display:flex;align-items:baseline;gap:.8rem}
+
+/* 12 · conclusion */
+.thread{font-size:1.6rem;font-weight:500;line-height:1.3;text-align:center;text-wrap:balance;margin-top:.2rem}
+
+/* 13 · thank you */
+.ty{font-weight:400;font-size:5.6rem;line-height:1.02;letter-spacing:-.012em}
+.contact{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.6rem 1.5rem;font-size:1.6rem;line-height:1.25}
+.contact .who{grid-column:1/-1;font-weight:600;font-size:1.9rem;margin-bottom:.15rem}
+.contact .label{font-size:.9rem}
+.contact a{color:var(--link);text-decoration:underline;text-decoration-color:var(--ul);text-decoration-thickness:1px;text-underline-offset:.18em}
+.contact a:hover{text-decoration-color:var(--link)}
+.logos{display:flex;align-items:center;gap:1.6rem}
+.logos img{height:2.7rem;width:auto}
+.qr{width:20rem;height:20rem;padding:1.1rem}
+.scan{font-size:1.4rem;font-weight:500;line-height:1.35;text-align:center;white-space:nowrap}
+.scan span{color:var(--muted);font-weight:400}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<main class="deck" id="deck" tabindex="0" aria-label="Talk screens">
+
+<!-- 1 · title -->
+<section class="screen" id="title" data-sec="intro">
+  <div class="sheet intro">
+    <div>
+      <p class="venue">30th HKSTS International Conference · Hong Kong · 14–15 December 2026</p>
+      <h1>From Street Views to Urban Science</h1>
+      <p class="sub">Discovering Road Safety Factors with Multimodal Large Language Models</p>
+    </div>
+    <div>
+      <p class="authors"><b>Yihong Tang</b><sup>1,2</sup>, Ao Qu<sup>3</sup>, Xujing Yu<sup>4</sup>, Weipeng Deng<sup>4</sup>, Jun Ma<sup>4</sup>, Jinhua Zhao<sup>3</sup>, Lijun Sun<sup>1</sup></p>
+      <p class="pos">
+        <span><img src="assets/mcgill.png" alt=""><sup>1</sup>McGill University</span>
+        <span><img src="assets/mila.png" alt=""><sup>2</sup>Mila – Quebec AI Institute</span>
+        <span><img src="assets/mit.png" alt=""><sup>3</sup>MIT</span>
+        <span><img src="assets/hku.png" alt=""><sup>4</sup>The University of Hong Kong</span>
+      </p>
+    </div>
+    <p class="pub"><i>Transportation Research Part C</i>, vol. 188, 2026 · github.com/YihongT/UrbanX</p>
+  </div>
+</section>
+
+<!-- 2 · the challenge -->
+<section class="screen" id="challenge" data-sec="challenge">
+  <div class="sheet">
+    <header><h2>Urban research struggles to discover new, interpretable factors</h2></header>
+    <div class="row grow">
+      <div class="col mid" style="flex:0 0 33rem">
+        <figure class="fig" data-f="1" data-nolight><img src="assets/svi.jpg" alt="A panoramic street view image of a Manhattan intersection, with crosswalks, lane markings, parked cars, pedestrians and tall buildings."></figure>
+        <p class="lead" data-f="1">Urban and transportation science asks <mark>how the built environment shapes societal outcomes</mark>, such as traffic safety, walkability and equity. Much of the relevant information sits in unstructured data, like this street view image.</p>
+      </div>
+      <div class="col grow mid roomy">
+        <div class="card" data-f="2"><h3>Manual hypothesis generation</h3><p>Hypothesis generation is typically <mark>manual and cognitively intensive</mark>. It relies on domain expertise and prior assumptions, so it is slow and susceptible to confirmation bias.</p></div>
+        <div class="card" data-f="3"><h3>Limited interpretability</h3><p>Deep learning methods predict well, but they operate through <mark>latent feature spaces</mark>. This hinders interpretability and reduces scientific transparency.</p></div>
+        <div class="card" data-f="4"><h3>Underutilized unstructured data</h3><p>Street view images hold rich visual cues about the built environment. But current models struggle to turn them into <mark>structured, meaningful variables</mark>.</p></div>
+      </div>
+    </div>
+    <p class="goal" data-f="5">Multimodal LLMs offer a new capability: <mark>generating structured, interpretable variables directly from raw visual inputs</mark>.</p>
+  </div>
+</section>
+
+<!-- 3 · the framework -->
+<section class="screen" id="framework" data-sec="urbanx">
+  <div class="sheet">
+    <header><h2>UrbanX: an interpretable, MLLM-powered framework for hypothesis-driven urban discovery</h2></header>
+    <div class="row grow">
+      <figure class="fig" style="flex:0 0 38rem;align-self:center"><img src="assets/overview.png" alt="Overview of UrbanX. Urban data enters a loop of three modules, Hypothesis Generation, Embedding Construction and Hypothesis Assessment, and the loop explains societal outcomes."></figure>
+      <div class="col grow mid">
+        <ol class="mech big">
+          <li data-f="1" data-r="0,0,14.5,100"><b>Urban data.</b> The input is unstructured urban data. In this work, it is street view images of road segments.</li>
+          <li data-f="2" data-r="19.5,25,22,27.5;45,8,10,16.5"><b>Hypothesis Generation.</b> An LLM proposes natural-language hypotheses about visually observable variables.</li>
+          <li data-f="3" data-r="58.8,25,22,27.5;70,56.5,7,26"><b>Embedding Construction.</b> An MLLM answers every hypothesis on every image. The answers form an interpretable embedding.</li>
+          <li data-f="4" data-r="38.8,55,22,27.5;21,62.5,10,16"><b>Hypothesis Assessment.</b> An interpretable statistical model tests which hypotheses explain the outcome. Its feedback guides the next round of generation.</li>
+          <li data-f="5" data-r="85.5,0,14.5,100"><b>Societal outcomes.</b> The result is a set of human-readable factors that explain an outcome. Here, the outcome is the road crash rate.</li>
+        </ol>
+        <div class="card key roomy" data-f="6"><p>So UrbanX <mark>proposes, tests and validates hypotheses</mark> from raw street view images, without manual annotation or expert-defined features.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · the formulation -->
+<section class="screen" id="formulation" data-sec="urbanx">
+  <div class="sheet">
+    <header><h2>Discovery as posterior inference over a hypothesis space</h2></header>
+    <div class="col grow mid" style="gap:1.4rem">
+      <figure class="fig eq" data-nolight>
+        <img src="assets/eq.svg" alt="H star equals the arg max, over subsets H prime of H, of P of H prime given D, which is proportional to P of D given H prime times P of H prime.">
+        <span class="tl" data-f="1" style="left:calc(4rem + (100% - 8rem)*.41)">posterior</span>
+        <span class="tl" data-f="2" style="left:calc(4rem + (100% - 8rem)*.71)">likelihood</span>
+        <span class="tl" data-f="3" style="left:calc(4rem + (100% - 8rem)*.93)">prior</span>
+      </figure>
+      <div class="three roomy">
+        <div class="card" data-f="1" data-r="0,0,51,100"><h3>The objective</h3><p><span class="m">D</span> is the set of street view images with their crash rates. <span class="m">H</span> is the space of all natural-language questions about visually observable variables. We look for the <mark>subset of hypotheses with the highest posterior</mark>.</p></div>
+        <div class="card" data-f="2" data-r="59.5,0,23,100"><h3>Likelihood</h3><p>The likelihood captures <mark>how well the hypothesis-derived variables explain the variation in crash rates</mark>. We assess it with a regression model.</p></div>
+        <div class="card" data-f="3" data-r="86,0,14,100"><h3>Prior</h3><p>The prior encodes preferences over hypothesis subsets. It is <mark>implicitly governed by the generative behavior of the language model</mark>.</p></div>
+      </div>
+      <p class="goal" data-f="4">Exact inference over all subsets is infeasible. So UrbanX <mark>approximates the posterior iteratively</mark>: generate, assess, prune, and generate again.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · the method -->
+<section class="screen" id="method" data-sec="method">
+  <div class="sheet">
+    <header><h2>UrbanX consists of three iterative modules</h2></header>
+    <figure class="fig grow" style="align-self:center;width:64rem;padding:.6rem"><img src="assets/method.png" alt="The three modules of UrbanX. Left: an LLM generates new hypotheses from a prompt that contains the previous hypotheses and their p-values. Centre: an MLLM answers the hypotheses on street view images sampled along the road network, which gives an embedding matrix. Right: interpretable models and a t-test give a p-value per hypothesis."></figure>
+    <div class="three">
+      <div class="card" data-f="1" data-r="0,0,33.3,100"><p><b>Hypothesis Generation.</b> An LLM proposes <mark>diverse, non-overlapping hypotheses</mark>, given the previous ones and their p-values.</p></div>
+      <div class="card" data-f="2" data-r="33.8,0,41,100"><p><b>Embedding Construction.</b> An MLLM answers every hypothesis on every image. The answers form an <mark>interpretable embedding matrix</mark>.</p></div>
+      <div class="card" data-f="3" data-r="75.2,0,24.8,100"><p><b>Hypothesis Assessment.</b> A linear regression with a t-test gives each hypothesis a p-value. Those with <mark>p &gt; 0.05 are pruned</mark>.</p></div>
+    </div>
+  </div>
+  <div class="detail" data-n="1" data-title="The iterative loop">
+    <header><h2>Iterative posterior approximation</h2></header>
+    <div class="row grow">
+      <div class="col grow mid">
+        <ol class="mech" style="gap:1rem">
+          <li><b>Initialize.</b> The LLM generates the first set of <span class="m">k</span> hypotheses zero-shot, with no manual seed set.</li>
+          <li><b>Hypothesis Generation.</b> <span class="m">H<sup>t</sup></span> ∼ LLM(Prompt(<span class="m">H<sup>t−1</sup></span>, <span class="m">P<sup>t−1</sup></span>, <span class="m">m<sup>t</sup></span>)). Only <span class="m">m<sup>t</sup></span> new hypotheses are generated, one for each pruned hypothesis, so the set keeps a fixed size.</li>
+          <li><b>Embedding Construction.</b> <span class="m">e<sub>i</sub><sup>t</sup></span> ∼ MLLM(<span class="m">x<sub>i</sub></span>, Prompt(<span class="m">H<sup>t</sup></span>)). Each column of the matrix <span class="m">E<sup>t</sup></span> corresponds to one hypothesis.</li>
+          <li><b>Hypothesis Assessment.</b> A linear model fitted on <span class="m">E<sup>t</sup></span> returns the predictions and the p-values <span class="m">P<sup>t</sup></span>.</li>
+          <li><b>Repeat</b> for <span class="m">T</span> iterations or until convergence.</li>
+        </ol>
+      </div>
+      <div class="col mid" style="flex:0 0 30rem">
+        <div class="card"><h3>Four constraints in the prompt</h3><p>The LLM takes the role of a transportation researcher. The task is segment-level crash rate prediction. Every variable must be visually observable in a street view image. Every hypothesis is an objective question with mutually exclusive and collectively exhaustive answers.</p></div>
+        <div class="card key"><h3>Conservative update</h3><p>Newly proposed hypotheses are retained only if they <mark>improve predictive performance on a validation set</mark> relative to the previous iteration.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · the setup -->
+<section class="screen" id="setup" data-sec="setup">
+  <div class="sheet">
+    <header><h2>Case study: road safety in Manhattan</h2></header>
+    <div class="row grow">
+      <figure class="fig" style="flex:0 0 19.5rem"><img src="assets/actual.png" alt="Map of the actual log crash rate on Manhattan road segments. Darker points, with higher crash rates, concentrate in lower and midtown Manhattan."></figure>
+      <div class="col grow mid roomy" style="gap:1.3rem">
+        <div class="grid2">
+          <div class="card" data-f="1"><h3>Data</h3><span class="num">20,000 images</span><p>Panoramic street view images are sampled every 15 m along road centerlines. We use 16,000 for training, 2,000 for validation and 2,000 for testing.</p></div>
+          <div class="card" data-f="2"><h3>Target</h3><p class="fr"><span class="m">CR</span> = <span class="q"><span>annual number of crashes</span><span>AADT × length × 365 / 10<sup>6</sup></span></span></p><p>The crash rate adjusts for traffic exposure and segment length. It counts <mark>crashes per million vehicle-kilometres</mark>.</p></div>
+          <div class="card" data-f="3"><h3>Models</h3><p><mark class="nb">GPT-4o</mark> generates the hypotheses. <mark class="nb">InternVL2.5-78B</mark> answers them on each image.</p></div>
+          <div class="card" data-f="4"><h3>Baselines</h3><p>Classical models use <mark>58 expert-curated built environment variables</mark>. Deep learning models, ResNet-50 and ViT-B/16, are fine-tuned on the raw images.</p></div>
+        </div>
+        <p class="goal" data-f="5">UrbanX itself uses <mark>only street view images</mark>, with no predefined variables and no manual annotation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · predictive performance, then the map -->
+<section class="screen" id="performance" data-sec="results">
+  <div class="sheet">
+    <header><h2>UrbanX performs best on all three metrics, using only street view images</h2></header>
+    <div class="row grow">
+      <div class="figstack" style="flex:0 0 41rem">
+        <div class="fig tbl" data-nolight>
+          <div class="t" role="table" aria-label="Predictive performance for segment-level crash risk, mean plus or minus standard deviation">
+            <div class="tr th" role="row"><span role="columnheader">Method</span><span role="columnheader">RMSE ↓</span><span role="columnheader">MAE ↓</span><span role="columnheader">R² ↑</span></div>
+            <div class="tg" data-f="1" role="rowgroup">
+              <div class="tgh">Classical baselines<span class="tag">58 built environment variables</span></div>
+              <div class="tr" role="row"><span role="rowheader">LR</span><span role="cell"><b>0.913</b><i>± 0.035</i></span><span role="cell"><b>0.721</b><i>± 0.042</i></span><span role="cell"><b>0.455</b><i>± 0.025</i></span></div>
+              <div class="tr" role="row"><span role="rowheader">LightGBM</span><span role="cell"><b>0.875</b><i>± 0.032</i></span><span role="cell"><b>0.685</b><i>± 0.025</i></span><span role="cell"><b>0.502</b><i>± 0.028</i></span></div>
+            </div>
+            <div class="tg" data-f="2" role="rowgroup">
+              <div class="tgh">Deep learning baselines<span class="tag">street view images only</span></div>
+              <div class="tr" role="row"><span role="rowheader">ResNet-50</span><span role="cell"><b>0.940</b><i>± 0.070</i></span><span role="cell"><b>0.735</b><i>± 0.070</i></span><span role="cell"><b>0.426</b><i>± 0.040</i></span></div>
+              <div class="tr" role="row"><span role="rowheader">ViT-B/16</span><span role="cell"><b>0.906</b><i>± 0.054</i></span><span role="cell"><b>0.714</b><i>± 0.060</i></span><span role="cell"><b>0.465</b><i>± 0.024</i></span></div>
+            </div>
+            <div class="tg ours" data-f="3" role="rowgroup">
+              <div class="tgh">UrbanX (ours)<span class="tag">street view images only</span></div>
+              <div class="tr" role="row"><span role="rowheader">LR</span><span role="cell"><b>0.898</b><i>± 0.030</i></span><span role="cell"><b>0.708</b><i>± 0.040</i></span><span role="cell"><b>0.476</b><i>± 0.020</i></span></div>
+              <div class="tr" role="row"><span role="rowheader">LightGBM</span><span role="cell" class="best"><b>0.859</b><i>± 0.030</i></span><span role="cell" class="best"><b>0.666</b><i>± 0.020</i></span><span role="cell" class="best"><b>0.520</b><i>± 0.030</i></span></div>
+            </div>
+          </div>
+          <p class="cap">Mean ± standard deviation. LR: linear regression. Bold: best.</p>
+        </div>
+        <figure class="fig"><img src="assets/map.png" alt="Two maps of Manhattan road segments coloured by log crash rate: predicted on the left, actual on the right. Both show the highest rates in lower and midtown Manhattan."></figure>
+      </div>
+      <div class="col grow mid tight">
+        <div class="card" data-f="1"><h3>Classical baselines</h3><p>Linear regression and LightGBM run on <mark>58 expert-curated built environment variables</mark>. The best one reaches an R² of 0.502.</p></div>
+        <div class="card" data-f="2"><h3>Deep learning baselines</h3><p>ResNet-50 and ViT-B/16 are fine-tuned on the raw images. They are <mark>black boxes</mark>, and neither matches the best classical baseline.</p></div>
+        <div class="card key" data-f="3"><h3>UrbanX</h3><p>UrbanX uses only interpretable, categorical features from street view images. With LightGBM, it gets the <mark>lowest error and the highest R², 0.520</mark>.</p></div>
+        <div class="card" data-f="4" data-fig="1"><h3>Spatial distribution</h3><p>On the map, the predicted crash rates follow the actual ones. UrbanX captures the <mark>high-risk areas in lower and midtown Manhattan</mark>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · ablation -->
+<section class="screen" id="ablation" data-sec="results">
+  <div class="sheet">
+    <header><h2>Ablation: why the three-stage pipeline matters</h2></header>
+    <div class="row grow">
+      <figure class="fig" style="flex:0 0 41rem"><img src="assets/spearman.png" alt="Bar chart of Spearman's rank correlation. InternVL2.5-8B direct prediction 0.231, InternVL2.5-78B direct prediction 0.264, InternViT-300M latent embeddings 0.602, InternViT-6B latent embeddings 0.656, UrbanX 0.737."></figure>
+      <div class="col grow mid roomy">
+        <div class="card" data-f="1" data-r="11,54,33,46"><h3>Direct prediction by the MLLM</h3><p>First, we ask InternVL2.5 to predict a crash risk score from 0 to 100 directly. Its rank correlation with the actual crash rate stays <mark>below 0.3</mark>. So foundation models need the downstream regression for calibration.</p></div>
+        <div class="card" data-f="2" data-r="46.5,10,32,90"><h3>Latent visual embeddings</h3><p>Second, we skip hypothesis generation and train LightGBM on frozen InternViT embeddings. The correlation reaches <mark>0.656</mark>, but the model remains a black box.</p></div>
+        <div class="card key" data-f="3" data-r="81,0,15,100"><h3>UrbanX</h3><p>The full pipeline reaches <mark>0.737</mark>. And it stays fully transparent, because every variable is a human-readable question.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · discovered factors -->
+<section class="screen" id="factors" data-sec="results">
+  <div class="sheet">
+    <header><h2>Most of the top-ranked safety factors are hypotheses discovered by UrbanX</h2></header>
+    <div class="row grow">
+      <figure class="fig" data-zoom="2.2" style="flex:0 0 41rem"><img src="assets/shap.png" alt="SHAP summary plot of the top 20 features of a regression model with both built environment variables and hypotheses. Twelve of the twenty are hypotheses; the right panel lists their questions, led by the median strip and visible lane lines."></figure>
+      <div class="col grow mid tight">
+        <div class="card" data-f="1" data-r="0,0,55,100"><h3>SHAP on a joint model</h3><p>We train a regression model on both the built environment variables and the hypotheses. <mark>12 of the top 20 features</mark> are hypotheses.</p></div>
+        <div class="card" data-f="2" data-r="56.5,4,43.5,14"><h3>Established principles</h3><p>A <mark>median strip</mark> and <mark>visible lane lines</mark> are among the most influential variables. Their presence is associated with lower crash risk.</p></div>
+        <div class="card" data-f="3" data-r="56.5,26.5,43.5,16"><h3>Pedestrian safety</h3><p>Crosswalks, visible pedestrians and pedestrian signals reflect <mark>pedestrian infrastructure and activity</mark>, which existing spatial datasets rarely capture.</p></div>
+        <div class="card" data-f="4" data-r="56.5,51,43.5,13.5"><h3>Visually salient elements</h3><p><mark>Advertisements or billboards</mark> and <mark>barriers or guardrails</mark> may influence driver attention or traffic separation, but they are not systematically recorded.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="detail" data-n="1" data-title="All 50 hypotheses">
+    <header><h2>The final set of 50 hypotheses</h2></header>
+    <div class="card grow" style="justify-content:center;padding:1rem 1.6rem"><ol class="hyp"><li data-i="0" class="top">Is the road surface marked with visible lane lines?</li><li data-i="1" class="top">Is there a pedestrian crossing visible?</li><li data-i="2">Are there any parked vehicles on the road?</li><li data-i="3">Are there any trees or shrubs nearby that might obstruct visibility?</li><li data-i="4">Is there a sidewalk present for pedestrians?</li><li data-i="5">Is there signage indicating a school zone?</li><li data-i="6" class="top">Are there barriers or guardrails present?</li><li data-i="7">Is there a bus stop visible?</li><li data-i="8">Are there any cyclists visible on the road?</li><li data-i="9">Are there any pedestrian overpasses or underpasses?</li><li data-i="10">Is the area heavily urbanized?</li><li data-i="11" class="top">Is there a median strip separating opposing traffic?</li><li data-i="12" class="top">Are there any bridges visible on the road?</li><li data-i="13">Is there a visible incline or decline on the road?</li><li data-i="14">Are there pedestrian barriers on the sidewalk?</li><li data-i="15">Are there any visible traffic cones?</li><li data-i="16" class="top">Are there any visible advertisements or billboards?</li><li data-i="17" class="top">Are there any tunnels visible?</li><li data-i="18">Is there any snow or ice visible on the road?</li><li data-i="19">Is there a visible emergency vehicle access?</li><li data-i="20">Is the road multi-lane or single-lane?</li><li data-i="21" class="top">Are there visible barriers separating traffic directions?</li><li data-i="22">Is there any visible construction work on the road or sidewalk?</li><li data-i="23">Is there any visible obstruction affecting driver visibility?</li><li data-i="24" class="top">Is there a visible multi-lane configuration on the road?</li><li data-i="25">Is there a merging lane visible?</li><li data-i="26">Is there a visible school bus stop?</li><li data-i="27">What is the width of the road?</li><li data-i="28" class="top">Is there a high traffic density visible?</li><li data-i="29">Is there a visible pedestrian refuge island?</li><li data-i="30">Is there visible road debris that could impact vehicle control?</li><li data-i="31">Are there any temporary traffic signs indicating detours or lane closures?</li><li data-i="32">Are there any visible electronic billboards that might distract drivers?</li><li data-i="33">Is the road surface visibly wet or dry?</li><li data-i="34">Are there any visible surveillance cameras along the road?</li><li data-i="35" class="top">Are there visible pedestrian signals at crosswalks?</li><li data-i="36">Are any road intersections controlled with roundabouts?</li><li data-i="37">Is there visible vegetation that could obscure road signs?</li><li data-i="38">Is there a visible presence of dedicated turning lanes?</li><li data-i="39">Are there visible speed bumps or traffic calming measures?</li><li data-i="40">Is there a visible traffic signal at intersections?</li><li data-i="41" class="top">Are there visible signs of pedestrian activity (people walking, crossing)?</li><li data-i="42">Are there visible temporary barriers or detours?</li><li data-i="43">Are there any visible sharp curves or winding sections on the road?</li><li data-i="44">Are there visible reflective road markers for improved night visibility?</li><li data-i="45">Is there visible debris or obstacles on the road that could affect driving?</li><li data-i="46">Are there any visible signs indicating upcoming sharp turns or curves?</li><li data-i="47">Is there visible evidence of recent road maintenance or repairs?</li><li data-i="48">Are there any visible speed enforcement measures, such as cameras or speed limiters?</li><li data-i="49">Is there visible pedestrian activity crossing the street at non-designated areas?</li></ol></div>
+    <p class="cap">Each hypothesis is a question with two categorical answers, numbered from Hypo_0 to Hypo_49. In navy: the 12 hypotheses among the top 20 SHAP features.</p>
+  </div>
+</section>
+
+<!-- 10 · significance and independence, then robustness -->
+<section class="screen" id="validity" data-sec="results">
+  <div class="sheet">
+    <header><h2>The hypotheses are significant and non-redundant, and the framework is robust</h2></header>
+    <div class="row grow">
+      <div class="figstack" style="flex:0 0 41rem">
+        <figure class="fig" data-zoom="2"><img src="assets/sig.png" alt="Left: each hypothesis plotted by mean SHAP value against minus log10 of its p-value; Hypo_11, Hypo_41 and Hypo_0 stand far above the p = 0.05 line. Right: Pearson correlation matrix of the 50 hypotheses, with almost no off-diagonal intensity."></figure>
+        <figure class="fig" data-zoom="2"><img src="assets/robust.png" alt="Left: test RMSE, MAE and R² over 50 epochs for three combinations of LLM and MLLM; the 78B MLLM converges fastest and best. Right: performance against the number of hypotheses from 10 to 60, best at 50."></figure>
+      </div>
+      <div class="col grow mid tight">
+        <div class="card" data-f="1" data-r="0,0,49.5,100"><h3>Statistical support</h3><p>Each point is a hypothesis, placed by its mean SHAP value and its p-value. The <mark>median strip, visible pedestrians and lane lines</mark> are the dominant contributors.</p></div>
+        <div class="card" data-f="2" data-r="50.5,0,49.5,100"><h3>Independence</h3><p><mark>Over 85% of the hypothesis pairs</mark> have an absolute Pearson correlation below 0.2. So the hypotheses capture complementary, non-redundant aspects of the street.</p></div>
+        <div class="card" data-f="3" data-fig="1" data-r="0,0,49.5,100"><h3>Model capacity</h3><p>With the 78B MLLM, the model converges in <mark>fewer than 10 epochs</mark>. GPT-4o and GPT-4o-mini converge to similar final performance.</p></div>
+        <div class="card" data-f="4" data-fig="1" data-r="50.5,0,49.5,100"><h3>Number of hypotheses</h3><p>Performance improves up to <mark>around 50 hypotheses</mark>, with diminishing returns beyond that point.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · reliability of the MLLM answers -->
+<section class="screen" id="reliability" data-sec="reliability">
+  <div class="sheet">
+    <header><h2>MLLM answers are reliable: 89.2% accuracy on 2,500 audited pairs</h2></header>
+    <div class="col grow mid" style="gap:1.2rem">
+      <p class="lead" data-f="1">Two independent domain experts audited <mark>2,500 hypothesis–image pairs</mark>: a random sample of 50 street view images, each evaluated against all 50 hypotheses.</p>
+      <div class="card" style="gap:.6rem;padding:1.1rem 1.3rem">
+        <div class="seg" role="img" aria-label="Of the 2,500 audited answers, 89.2% are correct, 5.7% partially correct and 5.1% incorrect.">
+          <i data-f="2" style="flex:89.2;background:var(--c1)" title="Correct: 2,230 of 2,500 answers (89.2%)"></i>
+          <i data-f="3" style="flex:5.7;background:var(--c2)" title="Partially correct: 143 of 2,500 answers (5.7%)"></i>
+          <i data-f="4" style="flex:5.1;background:var(--c3)" title="Incorrect: 127 of 2,500 answers (5.1%)"></i>
+        </div>
+        <p class="segcap"><span>MLLM answers judged against the human consensus</span><span>2,500 pairs</span></p>
+      </div>
+      <div class="three">
+        <div class="card" data-f="2"><p class="stat"><span class="num">89.2%</span><span class="label"><i class="sw" style="background:var(--c1)"></i>Correct · 2,230</span></p><p>Cohen’s κ between the MLLM and the human consensus is <mark>0.78</mark>, which indicates substantial agreement.</p></div>
+        <div class="card" data-f="3"><p class="stat"><span class="num">5.7%</span><span class="label"><i class="sw" style="background:var(--c2)"></i>Partially correct · 143</span></p><p>These answers are defensible but deviate from the consensus. The causes are <mark>subjective thresholds and ambiguous definitions</mark>.</p></div>
+        <div class="card" data-f="4"><p class="stat"><span class="num">5.1%</span><span class="label"><i class="sw" style="background:var(--c3)"></i>Incorrect · 127</span></p><p><mark>Resolution limits cause 66.9%</mark> of these errors. Explicit hallucinations are only 20 cases, or 0.8% of all pairs.</p></div>
+      </div>
+      <p class="goal" data-f="5">The remaining errors can be reduced by <mark>prompt rephrasing, view augmentation and response calibration</mark>.</p>
+    </div>
+  </div>
+  <div class="detail" data-n="1" data-title="Single-image audit">
+    <header><h2>Audit of one panoramic image against all 50 hypotheses</h2></header>
+    <div class="row grow">
+      <div class="col mid" style="flex:0 0 37rem">
+        <figure class="fig"><img src="assets/svi.jpg" alt="The panoramic street view image used for the audit: a Manhattan intersection with crosswalks, lane markings, parked cars and pedestrians."></figure>
+        <p class="cap">An expert in transportation systems labelled each of the 50 MLLM answers for this image.</p>
+      </div>
+      <div class="col grow mid">
+        <div class="card"><p class="stat"><span class="num">42 of 50</span><span class="label">Correct · 84%</span></p><p>These involve clear visual cues, such as lane lines, crosswalks, a bus stop and the median strip.</p></div>
+        <div class="card"><p class="stat"><span class="num">3</span><span class="label">Partially correct</span></p><p>These involve ambiguous thresholds, such as vegetation obstruction and traffic density.</p></div>
+        <div class="card"><p class="stat"><span class="num">5</span><span class="label">Incorrect</span></p><p>These involve rare or small objects, such as snow or ice, a pedestrian signal and a speed camera.</p></div>
+        <div class="card key"><p>None of the outright failures involved the <mark>high-salience geometric or pedestrian-safety hypotheses</mark> that dominate model attribution.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · conclusion -->
+<section class="screen" id="conclusion" data-sec="end">
+  <div class="sheet">
+    <header><h2>Conclusion: perception, language and statistical reasoning in one pipeline</h2></header>
+    <div class="col grow mid roomy" style="gap:1.3rem">
+    <div class="grid2">
+      <div class="card" data-f="1"><h3>What UrbanX does</h3><p>UrbanX combines MLLMs with interpretable statistical modeling. It <mark>formulates natural-language hypotheses, extracts embeddings through visual question answering, and tests their significance</mark>.</p></div>
+      <div class="card" data-f="2"><h3>What we found</h3><p>On road safety in Manhattan, UrbanX <mark>outperforms expert-curated variables and deep learning baselines</mark>. It also uncovers interpretable factors that align with domain knowledge.</p></div>
+      <div class="card" data-f="3"><h3>Limitations</h3><p>The results depend on the reliability of the underlying LLMs and MLLMs. The iterative loop is computationally intensive, but it is a <mark>one-time investment</mark> for a given urban dataset.</p></div>
+      <div class="card" data-f="4"><h3>Future work</h3><p>The framework is general. It can extend to <mark>walkability, equity and environmental quality</mark>, to dynamic data, and to causal inference.</p></div>
+    </div>
+    <p class="thread" data-f="5">UrbanX offers a scalable foundation for <mark>MLLM hypothesis-driven urban science</mark>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · thank you -->
+<section class="screen" id="thanks" data-sec="thanks">
+  <div class="sheet">
+    <div class="row grow" style="align-items:center;gap:3rem">
+      <div class="col grow" style="gap:2.4rem">
+        <div>
+          <h1 class="ty">Thank you</h1>
+          <p class="sub">Questions and comments are welcome.</p>
+        </div>
+        <div class="contact">
+          <span class="who">Yihong Tang</span>
+          <span class="label">Email</span><a href="mailto:yihong.tang@mail.mcgill.ca">yihong.tang@mail.mcgill.ca</a>
+          <span class="label">Homepage</span><a href="https://yihongt.github.io" target="_blank" rel="noopener">yihongt.github.io</a>
+          <span class="label">Code</span><a href="https://github.com/YihongT/UrbanX" target="_blank" rel="noopener">github.com/YihongT/UrbanX</a>
+        </div>
+        <p class="logos"><img src="assets/mcgill.png" alt="McGill University"><img src="assets/mila.png" alt="Mila"><img src="assets/mit.png" alt="MIT"><img src="assets/hku.png" alt="The University of Hong Kong"></p>
+      </div>
+      <div class="col" style="flex:0 0 24rem;align-items:center;gap:1.2rem">
+        <figure class="fig qr"><img src="assets/qr.svg" alt="QR code that opens the homepage yihongt.github.io"></figure>
+        <p class="scan">More about my research on my homepage.<br><span>Feel free to connect.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="chrome">
+  <div class="chrome-in">
+    <div class="dock"><nav id="chips" aria-label="Sections"><span class="ind" id="ind"></span></nav></div>
+    <div class="bot">
+      <span id="hint">→ steps through each part · ↓ opens a backup panel · click a figure to enlarge it</span>
+      <button class="more" id="more" hidden></button>
+      <span class="ctl"><button id="prev" aria-label="Previous screen">←</button><span id="count">1 / 13</span><button id="nextb" aria-label="Next screen">→</button><button id="full">Full screen</button></span>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged figure"><img id="lightimg" alt=""></div>
+
+<script>
+(function () {
+  'use strict';
+  const deck = document.getElementById('deck');
+  const screens = Array.from(deck.querySelectorAll('.screen'));
+  const NAMES = { intro: 'Intro', challenge: 'Challenge', urbanx: 'UrbanX', method: 'Method', setup: 'Setup', results: 'Results', reliability: 'Reliability', end: 'Conclusion', thanks: 'Thank you' };
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const state = screens.map(() => ({ d: 0, step: 0 }));
+  let idx = 0;
+
+  // The fonts ship beside the page. Google Fonts is only a fallback, added without blocking, for a frame that refuses local font files.
+  const gf = document.createElement('link');
+  gf.rel = 'stylesheet';
+  gf.href = 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap';
+  document.head.appendChild(gf);
+
+  // ---- section links, with a short rule under the current one ----
+  const chips = document.getElementById('chips'), ind = document.getElementById('ind');
+  const firstOf = {};
+  screens.forEach((s, i) => { if (!(s.dataset.sec in firstOf)) firstOf[s.dataset.sec] = i; });
+  Object.keys(firstOf).forEach((sec) => {
+    const b = document.createElement('button');
+    b.textContent = NAMES[sec]; b.dataset.sec = sec;
+    b.addEventListener('click', () => go(firstOf[sec]));
+    chips.appendChild(b);
+  });
+  function pill() {
+    const b = chips.querySelector('button[aria-current="true"]');
+    if (!b) return;
+    ind.style.width = b.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+  }
+
+  // ---- focus steps: a screen whose parts carry data-f="1", "2", ... is told one part at a time. The part of the step
+  // stays, the others fade, and a figure keeps only the region named in data-r (x,y,w,h in percent of the image; a
+  // second rectangle after ";"). data-fig picks which figure of a stack the step is about. The arrow keys step through
+  // them; pointing at a part or at its region previews it.
+  const players = {};
+  screens.forEach((screen, i) => {
+    const els = Array.from(screen.querySelectorAll('.sheet [data-f]'));
+    if (!els.length) return;
+    const count = Math.max.apply(null, els.map((e) => +e.dataset.f));
+    const sheet = screen.querySelector('.sheet');
+    const F = Array.from(sheet.querySelectorAll('.fig')).filter((f) => !f.hasAttribute('data-f')).map((fig) => ({ fig: fig, base: fig.querySelector('img'), top: null, zoom: fig.dataset.zoom ? +fig.dataset.zoom : 0 }));
+    const rects = {}, figOf = {};
+    els.forEach((e) => {
+      const k = +e.dataset.f;
+      if (e.dataset.r) rects[k] = e.dataset.r.split(';').map((r) => r.split(',').map(Number));
+      if (e.dataset.fig) figOf[k] = +e.dataset.fig;
+    });
+    let shown = 0, hover = 0;
+    F.forEach((o, j) => {
+      if (!o.base || !Object.keys(rects).some((k) => (figOf[k] || 0) === j)) return;
+      o.top = o.base.cloneNode(); o.top.className = 'figtop'; o.top.alt = ''; o.top.setAttribute('aria-hidden', 'true'); o.fig.appendChild(o.top);
+      o.base.addEventListener('load', () => clip(shown));
+    });
+    function box(o) {               // where the image is drawn inside its element (object-fit: contain)
+      const bw = o.base.clientWidth, bh = o.base.clientHeight, nw = o.base.naturalWidth, nh = o.base.naturalHeight;
+      if (!bw || !nw) return null;
+      const sc = Math.min(bw / nw, bh / nh), w = nw * sc, h = nh * sc;
+      return { x: (bw - w) / 2, y: (bh - h) / 2, w: w, h: h, bw: bw, bh: bh };
+    }
+    function clip(k) {
+      const cur = figOf[k] || 0;
+      F.forEach((o, j) => {
+        if (F.length > 1) o.fig.classList.toggle('off', j !== cur);
+        if (!o.top) return;
+        const b = box(o); if (!b) return;
+        const rs = j === cur ? rects[k] : undefined, base = o.base, top = o.top;
+        const px = (r) => [b.x + r[0] / 100 * b.w, b.y + r[1] / 100 * b.h, b.x + (r[0] + r[2]) / 100 * b.w, b.y + (r[1] + r[3]) / 100 * b.h];
+        let L = base.offsetLeft, T = base.offsetTop, W = b.bw, H = b.bh;
+        if (rs && o.zoom) {         // a dense figure also enlarges the region, up to its data-zoom factor
+          const q = rs.map(px), x0 = Math.min.apply(null, q.map((c) => c[0])), y0 = Math.min.apply(null, q.map((c) => c[1]));
+          const x1 = Math.max.apply(null, q.map((c) => c[2])), y1 = Math.max.apply(null, q.map((c) => c[3]));
+          const sc = Math.min(o.zoom, b.bw / (x1 - x0), b.bh / (y1 - y0));
+          W = b.bw * sc; H = b.bh * sc; L += b.bw / 2 - sc * (x0 + x1) / 2; T += b.bh / 2 - sc * (y0 + y1) / 2;
+        }
+        top.style.left = L + 'px'; top.style.top = T + 'px'; top.style.width = W + 'px'; top.style.height = H + 'px';
+        const corners = (r) => {
+          const c = px(r), a = c[0] / b.bw * 100, t = c[1] / b.bh * 100, z = c[2] / b.bw * 100, d = c[3] / b.bh * 100;
+          return [[a, t], [z, t], [z, d], [a, d], [a, t]];
+        };
+        const all = [[0, 0], [100, 0], [100, 100], [0, 100], [0, 0]];
+        const pts = rs ? corners(rs[0]).concat(corners(rs[1] || rs[0])) : all.concat(all);   // always ten points, so it can animate
+        top.style.clipPath = 'polygon(' + pts.map((c) => c[0].toFixed(2) + '% ' + c[1].toFixed(2) + '%').join(',') + ')';
+        o.fig.classList.toggle('lit', !!rs); o.fig.classList.toggle('zoomed', !!rs && o.zoom > 0);
+      });
+    }
+    function apply(k) {
+      shown = k;
+      screen.classList.toggle('focusing', k > 0);
+      els.forEach((e) => e.classList.toggle('fon', +e.dataset.f === k));
+      clip(k);
+    }
+    const p = { count: count, show() { apply(state[i].step); }, layout() { clip(shown); }, set(k) { hover = 0; state[i].step = k; apply(k); } };
+    players[screen.id] = p;
+    els.forEach((e) => e.addEventListener('click', (ev) => { ev.stopPropagation(); p.set(state[i].step === +e.dataset.f ? 0 : +e.dataset.f); }));
+    let lx = -1, ly = -1;
+    sheet.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || (e.clientX === lx && e.clientY === ly)) return;
+      lx = e.clientX; ly = e.clientY;
+      const el = e.target.closest('[data-f]');
+      let k = el ? +el.dataset.f : 0;
+      const one = F.length === 1 && F[0].top && !F[0].zoom ? F[0] : null;   // a single plain figure: its regions answer to the pointer too
+      if (!k && one && e.target.closest('.fig') === one.fig) {
+        const b = box(one), r = one.base.getBoundingClientRect();
+        if (b) {
+          const x = (e.clientX - r.left - b.x) / b.w * 100, y = (e.clientY - r.top - b.y) / b.h * 100;
+          Object.keys(rects).some((key) => rects[key].some((a) => { if (x >= a[0] && x <= a[0] + a[2] && y >= a[1] && y <= a[1] + a[3]) { k = +key; return true; } return false; }));
+        }
+      }
+      if (k !== hover) { hover = k; apply(k || state[i].step); }
+    });
+    sheet.addEventListener('pointerleave', () => { if (hover) { hover = 0; apply(state[i].step); } });
+  });
+  function relayout() { Object.keys(players).forEach((id) => players[id].layout()); }
+
+  // ---- moving ----
+  const count = document.getElementById('count'), more = document.getElementById('more'), hint = document.getElementById('hint');
+  function details(i) { return Array.from(screens[i].querySelectorAll('.detail')); }
+  function render() {
+    const s = screens[idx], st = state[idx], ds = details(idx);
+    s.dataset.d = st.d;
+    count.textContent = (idx + 1) + ' / ' + screens.length;
+    hint.hidden = idx !== 0;
+    chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', b.dataset.sec === s.dataset.sec ? 'true' : 'false'));
+    pill();
+    if (!ds.length) more.hidden = true;
+    else {
+      more.hidden = false;
+      more.textContent = st.d === 0 ? '↓ ' + ds[0].dataset.title : st.d < ds.length ? '↓ ' + ds[st.d].dataset.title + '   ·   ↑ back' : '↑ back';
+    }
+    try { history.replaceState(null, '', '#' + s.id); } catch (e) { /* the hash is a convenience only */ }
+  }
+  function settle(i) {              // the screen in view changed, by a key, a button or the viewer's own scroll
+    if (i === idx) return;
+    idx = i; render();
+    requestAnimationFrame(relayout);
+  }
+  let ticking = false, moving = 0;  // `moving`: until when a move made by a key or a button is still scrolling
+  function go(i) {
+    i = Math.max(0, Math.min(screens.length - 1, i));
+    if (i === idx) return;
+    const near = Math.abs(i - idx) === 1 && !calm.matches;
+    state[idx].d = 0; screens[idx].dataset.d = 0;
+    const p = players[screens[i].id];
+    if (p && (i > idx || !near)) p.set(0);      // a screen entered going forward, or by a jump, starts whole
+    moving = performance.now() + 800;
+    deck.scrollTo({ left: i * deck.clientWidth, behavior: near ? 'smooth' : 'auto' });
+    settle(i);
+  }
+  function next() {
+    const st = state[idx], p = players[screens[idx].id];
+    if (st.d === 0 && p && st.step < p.count) { p.set(st.step + 1); return; }
+    go(idx + 1);
+  }
+  function prev() {
+    const st = state[idx], p = players[screens[idx].id];
+    if (st.d > 0) { st.d = 0; render(); return; }
+    if (p && st.step > 0) { p.set(st.step - 1); return; }
+    go(idx - 1);
+  }
+  function down() { const st = state[idx]; if (st.d < details(idx).length) { st.d += 1; render(); } }
+  function up() { const st = state[idx]; if (st.d > 0) { st.d -= 1; render(); } }
+
+  deck.addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (performance.now() < moving) { if (Math.abs(deck.scrollLeft - idx * deck.clientWidth) < 2) moving = 0; return; }
+      settle(Math.round(deck.scrollLeft / deck.clientWidth));
+    });
+  });
+  window.addEventListener('resize', () => { deck.scrollTo({ left: idx * deck.clientWidth, behavior: 'auto' }); pill(); relayout(); });
+
+  // ---- enlarged figures ----
+  const lightbox = document.getElementById('lightbox'), lightimg = document.getElementById('lightimg');
+  function closeLight() { lightbox.classList.remove('on'); }
+  document.querySelectorAll('.fig').forEach((f) => {
+    const im = f.querySelector('img');
+    if (!im || f.hasAttribute('data-nolight')) return;
+    f.addEventListener('click', () => { lightimg.src = im.src; lightimg.alt = im.alt; lightbox.classList.add('on'); });
+  });
+  lightbox.addEventListener('click', closeLight);
+
+  // ---- the dots that light up around the pointer, as on the homepage ----
+  const spot = document.getElementById('spot');
+  let sx = 0, sy = 0, sq = false;
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    sx = e.clientX; sy = e.clientY;
+    if (!sq) { sq = true; requestAnimationFrame(() => { spot.style.setProperty('--px', sx + 'px'); spot.style.setProperty('--py', sy + 'px'); spot.classList.add('on'); sq = false; }); }
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => spot.classList.remove('on'));
+
+  // ---- controls ----
+  document.getElementById('prev').addEventListener('click', () => go(idx - 1));    // the buttons turn the page; the arrow keys also step
+  document.getElementById('nextb').addEventListener('click', () => go(idx + 1));
+  more.addEventListener('click', () => { const st = state[idx]; if (st.d < details(idx).length) down(); else { st.d = 0; render(); } });
+  document.getElementById('full').addEventListener('click', () => {
+    const el = document.documentElement;
+    try {
+      const p = document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen();
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) { /* the frame may refuse full screen */ }
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const open = lightbox.classList.contains('on');
+    if (e.key === 'Escape') { if (open) closeLight(); else if (state[idx].d) { state[idx].d = 0; render(); } return; }
+    if (open) { closeLight(); e.preventDefault(); return; }
+    const k = e.key;
+    if ((k === ' ' || k === 'Enter') && e.target.closest && e.target.closest('button')) return;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') next();
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') prev();
+    else if (k === 'ArrowDown') down();
+    else if (k === 'ArrowUp') up();
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(screens.length - 1);
+    else return;
+    e.preventDefault();
+  });
+  document.addEventListener('click', (e) => {   // after a click on a control, the arrow keys go on working
+    if (e.target.closest && e.target.closest('button')) { try { deck.focus({ preventScroll: true }); } catch (err) { /* a convenience only */ } }
+  });
+
+  // ---- start ----
+  const start = screens.findIndex((s) => '#' + s.id === location.hash);
+  if (start > 0) { deck.scrollTo({ left: start * deck.clientWidth, behavior: 'auto' }); idx = start; }
+  render(); relayout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { pill(); relayout(); });
+  window.addEventListener('load', () => { pill(); relayout(); });
+  window.addEventListener('hashchange', () => { const i = screens.findIndex((s) => '#' + s.id === location.hash); if (i >= 0 && i !== idx) go(i); });
+  try { deck.focus({ preventScroll: true }); } catch (e) { /* focus is a convenience only */ }
+})();
+</script>
+</body>
+</html>
