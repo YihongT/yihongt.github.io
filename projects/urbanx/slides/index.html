@@ -88,7 +88,8 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 
 /* focus steps: the part being told stays, the rest fades; a figure keeps only the region named by the step */
 [data-f]{cursor:pointer;transition:opacity .35s}
-.screen.focusing [data-f]:not(.fon){opacity:.2}
+.screen.focusing [data-f]:not(.fon),.screen.focusing .dimg{opacity:.2}
+.dimg{transition:opacity .35s}
 .fig.off{opacity:0;pointer-events:none}
 .figstack{display:grid;min-height:0;min-width:0}
 .figstack>.fig{grid-area:1/1;min-height:0;min-width:0}
@@ -340,17 +341,17 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
         <div class="fig tbl" data-nolight>
           <div class="t" role="table" aria-label="Predictive performance for segment-level crash risk, mean plus or minus standard deviation">
             <div class="tr th" role="row"><span role="columnheader">Method</span><span role="columnheader">RMSE ↓</span><span role="columnheader">MAE ↓</span><span role="columnheader">R² ↑</span></div>
-            <div class="tg" data-f="1" role="rowgroup">
+            <div class="tg dimg" role="rowgroup">
               <div class="tgh">Classical baselines<span class="tag">58 built environment variables</span></div>
               <div class="tr" role="row"><span role="rowheader">LR</span><span role="cell"><b>0.913</b><i>± 0.035</i></span><span role="cell"><b>0.721</b><i>± 0.042</i></span><span role="cell"><b>0.455</b><i>± 0.025</i></span></div>
               <div class="tr" role="row"><span role="rowheader">LightGBM</span><span role="cell"><b>0.875</b><i>± 0.032</i></span><span role="cell"><b>0.685</b><i>± 0.025</i></span><span role="cell"><b>0.502</b><i>± 0.028</i></span></div>
             </div>
-            <div class="tg" data-f="2" role="rowgroup">
+            <div class="tg dimg" role="rowgroup">
               <div class="tgh">Deep learning baselines<span class="tag">street view images only</span></div>
               <div class="tr" role="row"><span role="rowheader">ResNet-50</span><span role="cell"><b>0.940</b><i>± 0.070</i></span><span role="cell"><b>0.735</b><i>± 0.070</i></span><span role="cell"><b>0.426</b><i>± 0.040</i></span></div>
               <div class="tr" role="row"><span role="rowheader">ViT-B/16</span><span role="cell"><b>0.906</b><i>± 0.054</i></span><span role="cell"><b>0.714</b><i>± 0.060</i></span><span role="cell"><b>0.465</b><i>± 0.024</i></span></div>
             </div>
-            <div class="tg ours" data-f="3" role="rowgroup">
+            <div class="tg ours" data-f="1" role="rowgroup">
               <div class="tgh">UrbanX (ours)<span class="tag">street view images only</span></div>
               <div class="tr" role="row"><span role="rowheader">LR</span><span role="cell"><b>0.898</b><i>± 0.030</i></span><span role="cell"><b>0.708</b><i>± 0.040</i></span><span role="cell"><b>0.476</b><i>± 0.020</i></span></div>
               <div class="tr" role="row"><span role="rowheader">LightGBM</span><span role="cell" class="best"><b>0.859</b><i>± 0.030</i></span><span role="cell" class="best"><b>0.666</b><i>± 0.020</i></span><span role="cell" class="best"><b>0.520</b><i>± 0.030</i></span></div>
@@ -361,10 +362,8 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
         <figure class="fig"><img src="assets/map.png" alt="Two maps of Manhattan road segments coloured by log crash rate: predicted on the left, actual on the right. Both show the highest rates in lower and midtown Manhattan."></figure>
       </div>
       <div class="col grow mid tight">
-        <div class="card" data-f="1"><h3>Classical baselines</h3><p>Models on 58 expert-curated variables reach an <mark>R² of 0.502</mark>.</p></div>
-        <div class="card" data-f="2"><h3>Deep learning baselines</h3><p>Models on raw images do not do better, and they are <mark>black boxes</mark>.</p></div>
-        <div class="card key" data-f="3"><h3>UrbanX</h3><p>With only interpretable features, UrbanX achieves the <mark>lowest error and the highest R², 0.520</mark>.</p></div>
-        <div class="card" data-f="4" data-fig="1"><h3>Spatial distribution</h3><p>The predicted map also captures the <mark>high-risk areas in lower and midtown Manhattan</mark>.</p></div>
+        <div class="card key" data-f="1"><h3>UrbanX</h3><p>With only interpretable features from street view images, UrbanX outperforms both expert-curated variables and deep learning models. It achieves the <mark>lowest error and the highest R², 0.520</mark>.</p></div>
+        <div class="card" data-f="2" data-fig="1"><h3>Spatial distribution</h3><p>The predicted map also captures the <mark>high-risk areas in lower and midtown Manhattan</mark>.</p></div>
       </div>
     </div>
   </div>
@@ -392,7 +391,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
     <div class="row grow">
       <figure class="fig" data-zoom="2.2" style="flex:0 0 41rem"><img src="assets/shap.png" alt="SHAP summary plot of the top 20 features of a regression model with both built environment variables and hypotheses. Most of the twenty are hypotheses; the right panel lists their questions, led by the median strip and visible lane lines."></figure>
       <div class="col grow mid tight">
-        <div class="card" data-f="1" data-r="0,0,55,100"><h3>SHAP on a joint model</h3><p>In a SHAP analysis with both built environment variables and hypotheses, <mark>most top features are hypotheses</mark>.</p></div>
+        <div class="card" data-f="1" data-r="0,0,55,100"><h3>Which variables matter most?</h3><p>We put the built environment variables and the hypotheses into one regression model, and rank all of them by SHAP value. <mark>Most of the top 20 are hypotheses</mark>.</p></div>
         <div class="card" data-f="2" data-r="56.5,4,43.5,14"><h3>Established principles</h3><p>Some confirm known principles: a <mark>median strip</mark> and <mark>visible lane lines</mark> are linked to lower crash risk.</p></div>
         <div class="card" data-f="3" data-r="56.5,26.5,43.5,16"><h3>Pedestrian safety</h3><p>Others capture <mark>pedestrian activity</mark>, such as crosswalks and signals, which existing datasets rarely record.</p></div>
         <div class="card" data-f="4" data-r="56.5,51,43.5,13.5"><h3>Visually salient elements</h3><p>UrbanX also finds visually salient elements, such as <mark>billboards</mark> and <mark>guardrails</mark>.</p></div>
