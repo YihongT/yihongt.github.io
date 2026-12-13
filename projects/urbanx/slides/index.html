@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UrbanX HKSTS talk</title>
-<meta name="claude:search" content="A thirteen-screen conference talk on UrbanX, a framework that uses multimodal large language models to discover road safety factors from street view images, prepared for the 30th HKSTS International Conference. It works like a slide deck: the arrow keys step through the parts of each screen so that only the part being discussed stays lit, the down arrow opens backup panels, and a click enlarges a figure. White page set in Garamond with a soft colored glow at the top and paper figures on white cards.">
+<meta name="claude:search" content="A thirteen-screen conference talk, with an appendix screen at the end, on UrbanX, a framework that uses multimodal large language models to discover road safety factors from street view images, prepared for the 30th HKSTS International Conference. It works like a slide deck: the arrow keys step through the parts of each screen so that only the part being discussed stays lit, the down arrow opens backup panels, and a click enlarges a figure. White page set in Garamond with a soft colored glow at the top and paper figures on white cards.">
 <style>
 /* UrbanX talk for HKSTS 2026. One 16:9 sheet per screen in a native sideways scroller.
    Look: the light theme of yihongt.github.io, as in the research talk: Garamond on white, Inter for small labels,
@@ -280,25 +280,6 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 </section>
 
 <!-- 4 · the formulation -->
-<section class="screen" id="formulation" data-sec="urbanx">
-  <div class="sheet">
-    <header><h2>We formalize discovery as inference over a hypothesis space</h2></header>
-    <div class="col grow mid" style="gap:1.4rem">
-      <figure class="fig eq" data-nolight>
-        <img src="assets/eq.svg" alt="H star equals the arg max, over subsets H prime of H, of P of H prime given D, which is proportional to P of D given H prime times P of H prime.">
-        <span class="tl" data-f="1" style="left:calc(4rem + (100% - 8rem)*.41)">posterior</span>
-        <span class="tl" data-f="2" style="left:calc(4rem + (100% - 8rem)*.71)">likelihood</span>
-        <span class="tl" data-f="3" style="left:calc(4rem + (100% - 8rem)*.93)">prior</span>
-      </figure>
-      <div class="three roomy">
-        <div class="card" data-f="1" data-r="0,0,51,100"><h3>The objective</h3><p>We look for the <mark>subset of hypotheses</mark> with the highest posterior, given the data.</p></div>
-        <div class="card" data-f="2" data-r="59.5,0,23,100"><h3>Likelihood</h3><p>The likelihood measures how well the hypotheses <mark>explain crash rates</mark>.</p></div>
-        <div class="card" data-f="3" data-r="86,0,14,100"><h3>Prior</h3><p>The prior is <mark>implicitly given by the LLM</mark> that generates the hypotheses.</p></div>
-      </div>
-      <p class="goal" data-f="4">Exact inference is infeasible, so UrbanX <mark>approximates the posterior iteratively</mark>.</p>
-    </div>
-  </div>
-</section>
 
 <!-- 5 · the method -->
 <section class="screen" id="method" data-sec="method">
@@ -523,6 +504,25 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
     </div>
   </div>
 </section>
+<section class="screen" id="formulation" data-sec="appendix">
+  <div class="sheet">
+    <header><h2>Appendix: we formalize discovery as inference over a hypothesis space</h2></header>
+    <div class="col grow mid" style="gap:1.4rem">
+      <figure class="fig eq" data-nolight>
+        <img src="assets/eq.svg" alt="H star equals the arg max, over subsets H prime of H, of P of H prime given D, which is proportional to P of D given H prime times P of H prime.">
+        <span class="tl" data-f="1" style="left:calc(4rem + (100% - 8rem)*.41)">posterior</span>
+        <span class="tl" data-f="2" style="left:calc(4rem + (100% - 8rem)*.71)">likelihood</span>
+        <span class="tl" data-f="3" style="left:calc(4rem + (100% - 8rem)*.93)">prior</span>
+      </figure>
+      <div class="three roomy">
+        <div class="card" data-f="1" data-r="0,0,51,100"><h3>The objective</h3><p>We look for the <mark>subset of hypotheses</mark> with the highest posterior, given the data.</p></div>
+        <div class="card" data-f="2" data-r="59.5,0,23,100"><h3>Likelihood</h3><p>The likelihood measures how well the hypotheses <mark>explain crash rates</mark>.</p></div>
+        <div class="card" data-f="3" data-r="86,0,14,100"><h3>Prior</h3><p>The prior is <mark>implicitly given by the LLM</mark> that generates the hypotheses.</p></div>
+      </div>
+      <p class="goal" data-f="4">Exact inference is infeasible, so UrbanX <mark>approximates the posterior iteratively</mark>.</p>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -544,7 +544,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   'use strict';
   const deck = document.getElementById('deck');
   const screens = Array.from(deck.querySelectorAll('.screen'));
-  const NAMES = { intro: 'Intro', challenge: 'Challenge', urbanx: 'UrbanX', method: 'Method', setup: 'Setup', results: 'Results', reliability: 'Reliability', end: 'Conclusion', thanks: 'Thank you' };
+  const NAMES = { intro: 'Intro', challenge: 'Challenge', urbanx: 'UrbanX', method: 'Method', setup: 'Setup', results: 'Results', reliability: 'Reliability', end: 'Conclusion', thanks: 'Thank you', appendix: 'Appendix' };
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const state = screens.map(() => ({ d: 0, step: 0 }));
   let idx = 0;
