@@ -247,7 +247,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 <!-- 2 · the challenge -->
 <section class="screen" id="challenge" data-sec="challenge">
   <div class="sheet">
-    <header><h2>Existing pipelines face critical challenges in discovering new, interpretable factors</h2></header>
+    <header><h2>Urban research faces critical challenges in discovering new, interpretable factors</h2></header>
     <div class="row grow">
       <div class="col mid" style="flex:0 0 33rem">
         <figure class="fig" data-f="1" data-nolight><img src="assets/svi.jpg" alt="A panoramic street view image of a Manhattan intersection, with crosswalks, lane markings, parked cars, pedestrians and tall buildings."></figure>
@@ -534,7 +534,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
     <div class="bot">
       <span id="hint" hidden></span>
       <button class="more" id="more" hidden></button>
-      <span class="ctl"><button id="timer" hidden title="Time since full screen began. Click to restart.">00:00 / 12:00</button><button id="prev" aria-label="Previous step">←</button><span id="count">1 / 13</span><button id="nextb" aria-label="Next step">→</button><button id="full">Full screen</button></span>
+      <span class="ctl"><button id="timer" hidden title="Time since full screen began. Click to restart.">00:00 / 12:00</button><button id="prev" aria-label="Previous screen">←</button><span id="count">1 / 13</span><button id="nextb" aria-label="Next screen">→</button><button id="full">Full screen</button></span>
     </div>
   </div>
 </div>
@@ -736,15 +736,15 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   document.addEventListener('pointerleave', () => spot.classList.remove('on'));
 
   // ---- controls ----
-  function press(el, fn) {   // the buttons step, like the arrow keys and a swipe; a finger acts on lifting, so no tap is lost to a click the browser drops
+  function press(el, fn) {   // a finger acts on lifting, so no tap is lost to a click the browser drops
     let down = false, by = 0;
     el.addEventListener('pointerdown', (e) => { down = e.pointerType !== 'mouse'; });
     el.addEventListener('pointerup', (e) => { if (down && e.pointerType !== 'mouse') { down = false; by = performance.now(); fn(); } });
     el.addEventListener('pointercancel', () => { down = false; });
     el.addEventListener('click', () => { if (performance.now() - by > 700) fn(); });
   }
-  press(document.getElementById('prev'), prev);
-  press(document.getElementById('nextb'), next);
+  press(document.getElementById('prev'), () => go(idx - 1));    // the buttons turn whole screens; the arrow keys and a swipe step through the parts
+  press(document.getElementById('nextb'), () => go(idx + 1));
   more.addEventListener('click', () => { const st = state[idx]; if (st.d < details(idx).length) down(); else { st.d = 0; render(); } });
   // ---- a talk timer, shown in full screen: it starts the first time the page goes full screen; a click restarts it ----
   const timer = document.getElementById('timer'), LIMIT = 12 * 60;
