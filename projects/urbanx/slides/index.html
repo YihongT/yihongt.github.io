@@ -237,7 +237,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
         <span><img src="assets/mcgill.png" alt=""><sup>1</sup>McGill University</span>
         <span><img src="assets/mila.png" alt=""><sup>2</sup>Mila – Quebec AI Institute</span>
         <span><img src="assets/mit.png" alt=""><sup>3</sup>MIT</span>
-        <span><img src="assets/hku.png" alt=""><sup>4</sup>The University of Hong Kong</span>
+        <span><img src="assets/hku.webp" alt=""><sup>4</sup>The University of Hong Kong</span>
       </p>
     </div>
     <p class="pub"><i>Transportation Research Part C</i>, vol. 188, 2026 · github.com/YihongT/UrbanX</p>
@@ -250,7 +250,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
     <header><h2>Urban research faces critical challenges in discovering new, interpretable factors</h2></header>
     <div class="row grow">
       <div class="col mid" style="flex:0 0 33rem">
-        <figure class="fig" data-f="1" data-nolight><img src="assets/svi.jpg" alt="A panoramic street view image of a Manhattan intersection, with crosswalks, lane markings, parked cars, pedestrians and tall buildings."></figure>
+        <figure class="fig" data-f="1" data-nolight><img src="assets/svi.webp" alt="A panoramic street view image of a Manhattan intersection, with crosswalks, lane markings, parked cars, pedestrians and tall buildings."></figure>
         <p class="lead" data-f="1">Urban science asks how the <mark>physical design of a city</mark> shapes societal outcomes, such as road safety.</p>
       </div>
       <div class="col grow mid roomy">
@@ -268,7 +268,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   <div class="sheet">
     <header><h2>UrbanX: an interpretable, MLLM-powered framework for hypothesis-driven urban discovery</h2></header>
     <div class="row grow">
-      <figure class="fig" style="flex:0 0 38rem;align-self:center"><img src="assets/overview.png" alt="Overview of UrbanX. Urban data enters a loop of three modules, Hypothesis Generation, Embedding Construction and Hypothesis Assessment, and the loop explains societal outcomes."></figure>
+      <figure class="fig" style="flex:0 0 38rem;align-self:center"><img src="assets/overview.webp" alt="Overview of UrbanX. Urban data enters a loop of three modules, Hypothesis Generation, Embedding Construction and Hypothesis Assessment, and the loop explains societal outcomes."></figure>
       <div class="col grow mid">
         <ol class="mech big">
           <li data-f="1" data-r="0,0,14.5,100"><b>Urban data.</b> UrbanX takes structured and unstructured urban data, here street view images.</li>
@@ -289,7 +289,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 <section class="screen" id="method" data-sec="method">
   <div class="sheet">
     <header><h2>UrbanX runs three modules in an iterative loop</h2></header>
-    <figure class="fig grow" style="align-self:center;width:64rem;padding:.6rem"><img src="assets/method.png" alt="The three modules of UrbanX. Left: an LLM generates new hypotheses from a prompt that contains the previous hypotheses and their p-values. Centre: an MLLM answers the hypotheses on street view images sampled along the road network, which gives an embedding matrix. Right: interpretable models and a t-test give a p-value per hypothesis."></figure>
+    <figure class="fig grow" style="align-self:center;width:64rem;padding:.6rem"><img src="assets/method.webp" alt="The three modules of UrbanX. Left: an LLM generates new hypotheses from a prompt that contains the previous hypotheses and their p-values. Centre: an MLLM answers the hypotheses on street view images sampled along the road network, which gives an embedding matrix. Right: interpretable models and a t-test give a p-value per hypothesis."></figure>
     <div class="three">
       <div class="card" data-f="1" data-r="0,0,33.3,100"><p><b>Hypothesis Generation.</b> An LLM generates <mark>new hypotheses</mark>, guided by the previous ones and their p-values.</p></div>
       <div class="card" data-f="2" data-r="33.8,0,41,100"><p><b>Embedding Construction.</b> An MLLM answers them on every image, which gives an <mark>interpretable embedding matrix</mark>.</p></div>
@@ -321,7 +321,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   <div class="sheet">
     <header><h2>Case study: road safety in Manhattan</h2></header>
     <div class="row grow">
-      <figure class="fig" style="flex:0 0 19.5rem"><img src="assets/actual.png" alt="Map of the actual log crash rate on Manhattan road segments. Darker points, with higher crash rates, concentrate in lower and midtown Manhattan."></figure>
+      <figure class="fig" style="flex:0 0 19.5rem"><img src="assets/actual.webp" alt="Map of the actual log crash rate on Manhattan road segments. Darker points, with higher crash rates, concentrate in lower and midtown Manhattan."></figure>
       <div class="col grow mid roomy" style="gap:1.3rem">
         <div class="grid2">
           <div class="card" data-f="1"><h3>Data</h3><span class="num">20,000 images</span><p>Sampled every 15 m in Manhattan: 16,000 for training, 2,000 for validation and 2,000 for testing.</p></div>
@@ -362,7 +362,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
           </div>
           <p class="cap">Mean ± standard deviation. LR: linear regression. Bold: best.</p>
         </div>
-        <figure class="fig"><img src="assets/map.png" alt="Two maps of Manhattan road segments coloured by log crash rate: predicted on the left, actual on the right. Both show the highest rates in lower and midtown Manhattan."></figure>
+        <figure class="fig"><img src="assets/map.webp" alt="Two maps of Manhattan road segments coloured by log crash rate: predicted on the left, actual on the right. Both show the highest rates in lower and midtown Manhattan."></figure>
       </div>
       <div class="col grow mid tight">
         <div class="card key" data-f="1"><h3>UrbanX</h3><p>With only interpretable features from street view images, UrbanX outperforms both expert-curated variables and deep learning models. It achieves the <mark>lowest error and the highest R², 0.520</mark>.</p></div>
@@ -377,7 +377,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   <div class="sheet">
     <header><h2>Ablation: each stage of the pipeline matters</h2></header>
     <div class="row grow">
-      <figure class="fig" style="flex:0 0 41rem"><img src="assets/spearman.png" alt="Bar chart of Spearman's rank correlation. InternVL2.5-8B direct prediction 0.231, InternVL2.5-78B direct prediction 0.264, InternViT-300M latent embeddings 0.602, InternViT-6B latent embeddings 0.656, UrbanX 0.737."></figure>
+      <figure class="fig" style="flex:0 0 41rem"><img src="assets/spearman.webp" alt="Bar chart of Spearman's rank correlation. InternVL2.5-8B direct prediction 0.231, InternVL2.5-78B direct prediction 0.264, InternViT-300M latent embeddings 0.602, InternViT-6B latent embeddings 0.656, UrbanX 0.737."></figure>
       <div class="col grow mid roomy">
         <div class="card" data-f="1" data-r="11,54,33,46"><h3>Direct prediction by the MLLM</h3><p>Raw MLLM scores are not calibrated, so we compare rankings with Spearman’s ρ. Asking the MLLM to score crash risk directly gives <mark>ρ below 0.3</mark>.</p></div>
         <div class="card" data-f="2" data-r="46.5,10,32,90"><h3>Latent visual embeddings</h3><p>Training LightGBM on frozen visual embeddings reaches <mark>0.656</mark>, but it is a black box.</p></div>
@@ -392,7 +392,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   <div class="sheet">
     <header><h2>Most of the top-ranked safety factors are hypotheses discovered by UrbanX</h2></header>
     <div class="row grow">
-      <figure class="fig" data-zoom="2.2" style="flex:0 0 41rem"><img src="assets/shap.png" alt="SHAP summary plot of the top 20 features of a regression model with both built environment variables and hypotheses. Most of the twenty are hypotheses; the right panel lists their questions, led by the median strip and visible lane lines."></figure>
+      <figure class="fig" data-zoom="2.2" style="flex:0 0 41rem"><img src="assets/shap.webp" alt="SHAP summary plot of the top 20 features of a regression model with both built environment variables and hypotheses. Most of the twenty are hypotheses; the right panel lists their questions, led by the median strip and visible lane lines."></figure>
       <div class="col grow mid tight">
         <div class="card" data-f="1" data-r="0,0,55,100"><h3>Which variables matter most?</h3><p>We put the built environment variables and the hypotheses into one regression model, and rank all of them by SHAP value. <mark>Most of the top 20 are hypotheses</mark>.</p></div>
         <div class="card" data-f="2" data-r="56.5,4,43.5,14"><h3>Established principles</h3><p>Some confirm known principles: a <mark>median strip</mark> and <mark>visible lane lines</mark> are linked to lower crash risk.</p></div>
@@ -414,8 +414,8 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
     <header><h2>The hypotheses are significant and non-redundant, and the results are robust</h2></header>
     <div class="row grow">
       <div class="figstack" style="flex:0 0 41rem">
-        <figure class="fig" data-zoom="2"><img src="assets/sig.png" alt="Left: each hypothesis plotted by mean SHAP value against minus log10 of its p-value; Hypo_11, Hypo_41 and Hypo_0 stand far above the p = 0.05 line. Right: Pearson correlation matrix of the 50 hypotheses, with almost no off-diagonal intensity."></figure>
-        <figure class="fig" data-zoom="2"><img src="assets/robust.png" alt="Left: test RMSE, MAE and R² over 50 epochs for three combinations of LLM and MLLM; the 78B MLLM converges fastest and best. Right: performance against the number of hypotheses from 10 to 60, best at 50."></figure>
+        <figure class="fig" data-zoom="2"><img src="assets/sig.webp" alt="Left: each hypothesis plotted by mean SHAP value against minus log10 of its p-value; Hypo_11, Hypo_41 and Hypo_0 stand far above the p = 0.05 line. Right: Pearson correlation matrix of the 50 hypotheses, with almost no off-diagonal intensity."></figure>
+        <figure class="fig" data-zoom="2"><img src="assets/robust.webp" alt="Left: test RMSE, MAE and R² over 50 epochs for three combinations of LLM and MLLM; the 78B MLLM converges fastest and best. Right: performance against the number of hypotheses from 10 to 60, best at 50."></figure>
       </div>
       <div class="col grow mid tight">
         <div class="card" data-f="1" data-r="0,0,49.5,100"><h3>Statistical support</h3><p>Many hypotheses are both <mark>highly predictive and statistically significant</mark>.</p></div>
@@ -453,7 +453,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
     <header><h2>Audit of one panoramic image against all 50 hypotheses</h2></header>
     <div class="row grow">
       <div class="col mid" style="flex:0 0 37rem">
-        <figure class="fig"><img src="assets/svi.jpg" alt="The panoramic street view image used for the audit: a Manhattan intersection with crosswalks, lane markings, parked cars and pedestrians."></figure>
+        <figure class="fig"><img src="assets/svi.webp" alt="The panoramic street view image used for the audit: a Manhattan intersection with crosswalks, lane markings, parked cars and pedestrians."></figure>
         <p class="cap">An expert in transportation systems labelled each of the 50 MLLM answers for this image.</p>
       </div>
       <div class="col grow mid">
@@ -497,7 +497,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
           <span class="label">Homepage</span><a href="https://yihongt.github.io" target="_blank" rel="noopener">yihongt.github.io</a>
           <span class="label">Code</span><a href="https://github.com/YihongT/UrbanX" target="_blank" rel="noopener">github.com/YihongT/UrbanX</a>
         </div>
-        <p class="logos"><img src="assets/mcgill.png" alt="McGill University"><img src="assets/mila.png" alt="Mila"><img src="assets/mit.png" alt="MIT"><img src="assets/hku.png" alt="The University of Hong Kong"></p>
+        <p class="logos"><img src="assets/mcgill.png" alt="McGill University"><img src="assets/mila.png" alt="Mila"><img src="assets/mit.png" alt="MIT"><img src="assets/hku.webp" alt="The University of Hong Kong"></p>
       </div>
       <div class="col" style="flex:0 0 24rem;align-items:center;gap:1.2rem">
         <figure class="fig qr"><img src="assets/qr.svg" alt="QR code that opens the homepage yihongt.github.io"></figure>
@@ -551,11 +551,15 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   const state = screens.map(() => ({ d: 0, step: 0 }));
   let idx = 0;
 
-  // The fonts ship beside the page. Google Fonts is only a fallback, added without blocking, for a frame that refuses local font files.
-  const gf = document.createElement('link');
-  gf.rel = 'stylesheet';
-  gf.href = 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap';
-  document.head.appendChild(gf);
+  // The fonts ship beside the page. Google Fonts is asked for only if the local files fail to load, so a slow or blocked Google never holds the page up.
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('16px "EB Garamond Local"').then((f) => { if (!f.length) throw 0; }).catch(() => {
+      const gf = document.createElement('link');
+      gf.rel = 'stylesheet';
+      gf.href = 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap';
+      document.head.appendChild(gf);
+    });
+  }
 
   // ---- section links, with a short rule under the current one ----
   const chips = document.getElementById('chips'), ind = document.getElementById('ind');
