@@ -308,7 +308,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
     <div class="three">
       <div class="card" data-f="1" data-r="0,0,33.3,100"><p><b>Hypothesis Generation.</b> An LLM proposes <mark>new hypotheses</mark>, guided by the previous p-values.</p></div>
       <div class="card" data-f="2" data-r="33.8,0,41,100"><p><b>Embedding Construction.</b> An MLLM answers each hypothesis on each image: an <mark>interpretable embedding matrix</mark>.</p></div>
-      <div class="card" data-f="3" data-r="75.2,0,24.8,100"><p><b>Hypothesis Assessment.</b> Regression and t-tests; hypotheses with <mark>p &gt; 0.05 are pruned</mark>.</p></div>
+      <div class="card" data-f="3" data-r="75.2,0,24.8,100"><p><b>Hypothesis Assessment.</b> Regression and t-tests; <mark>insignificant hypotheses are pruned</mark>.</p></div>
     </div>
   </div>
   <div class="detail" data-n="1" data-title="The iterative loop">
