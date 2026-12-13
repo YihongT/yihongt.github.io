@@ -243,19 +243,19 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 <!-- 2 · the challenge -->
 <section class="screen" id="challenge" data-sec="challenge">
   <div class="sheet">
-    <header><h2>Urban research struggles to discover new, interpretable factors</h2></header>
+    <header><h2>Existing pipelines face critical challenges in discovering new, interpretable factors</h2></header>
     <div class="row grow">
       <div class="col mid" style="flex:0 0 33rem">
         <figure class="fig" data-f="1" data-nolight><img src="assets/svi.jpg" alt="A panoramic street view image of a Manhattan intersection, with crosswalks, lane markings, parked cars, pedestrians and tall buildings."></figure>
-        <p class="lead" data-f="1">Urban and transportation science asks <mark>how the built environment shapes societal outcomes</mark>, such as traffic safety, walkability and equity. Much of the relevant information sits in unstructured data, like this street view image.</p>
+        <p class="lead" data-f="1">Goal: link the <mark>built environment</mark> to societal outcomes, such as traffic safety, walkability and equity.</p>
       </div>
       <div class="col grow mid roomy">
-        <div class="card" data-f="2"><h3>Manual hypothesis generation</h3><p>Hypothesis generation is typically <mark>manual and cognitively intensive</mark>. It relies on domain expertise and prior assumptions, so it is slow and susceptible to confirmation bias.</p></div>
-        <div class="card" data-f="3"><h3>Limited interpretability</h3><p>Deep learning methods predict well, but they operate through <mark>latent feature spaces</mark>. This hinders interpretability and reduces scientific transparency.</p></div>
-        <div class="card" data-f="4"><h3>Underutilized unstructured data</h3><p>Street view images hold rich visual cues about the built environment. But current models struggle to turn them into <mark>structured, meaningful variables</mark>.</p></div>
+        <div class="card" data-f="2"><h3>Manual hypothesis generation</h3><p>Slow, expert-driven, and <mark>susceptible to confirmation bias</mark>.</p></div>
+        <div class="card" data-f="3"><h3>Limited interpretability</h3><p>Deep learning predicts well, but through <mark>latent feature spaces</mark>.</p></div>
+        <div class="card" data-f="4"><h3>Underutilized unstructured data</h3><p>Street view images are rich, but hard to turn into <mark>structured variables</mark>.</p></div>
       </div>
     </div>
-    <p class="goal" data-f="5">Multimodal LLMs offer a new capability: <mark>generating structured, interpretable variables directly from raw visual inputs</mark>.</p>
+    <p class="goal" data-f="5">Opportunity: MLLMs can <mark>generate structured, interpretable variables directly from raw visual inputs</mark>.</p>
   </div>
 </section>
 
@@ -267,13 +267,13 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
       <figure class="fig" style="flex:0 0 38rem;align-self:center"><img src="assets/overview.png" alt="Overview of UrbanX. Urban data enters a loop of three modules, Hypothesis Generation, Embedding Construction and Hypothesis Assessment, and the loop explains societal outcomes."></figure>
       <div class="col grow mid">
         <ol class="mech big">
-          <li data-f="1" data-r="0,0,14.5,100"><b>Urban data.</b> The input is unstructured urban data. In this work, it is street view images of road segments.</li>
-          <li data-f="2" data-r="19.5,25,22,27.5;45,8,10,16.5"><b>Hypothesis Generation.</b> An LLM proposes natural-language hypotheses about visually observable variables.</li>
-          <li data-f="3" data-r="58.8,25,22,27.5;70,56.5,7,26"><b>Embedding Construction.</b> An MLLM answers every hypothesis on every image. The answers form an interpretable embedding.</li>
-          <li data-f="4" data-r="38.8,55,22,27.5;21,62.5,10,16"><b>Hypothesis Assessment.</b> An interpretable statistical model tests which hypotheses explain the outcome. Its feedback guides the next round of generation.</li>
-          <li data-f="5" data-r="85.5,0,14.5,100"><b>Societal outcomes.</b> The result is a set of human-readable factors that explain an outcome. Here, the outcome is the road crash rate.</li>
+          <li data-f="1" data-r="0,0,14.5,100"><b>Urban data.</b> Structured and unstructured data; here, street view images.</li>
+          <li data-f="2" data-r="19.5,25,22,27.5;45,8,10,16.5"><b>Hypothesis Generation.</b> An LLM proposes hypotheses in natural language.</li>
+          <li data-f="3" data-r="58.8,25,22,27.5;70,56.5,7,26"><b>Embedding Construction.</b> An MLLM answers them on each image, giving interpretable variables.</li>
+          <li data-f="4" data-r="38.8,55,22,27.5;21,62.5,10,16"><b>Hypothesis Assessment.</b> A statistical model tests them; its feedback guides the next round.</li>
+          <li data-f="5" data-r="85.5,0,14.5,100"><b>Societal outcomes.</b> Human-readable factors that explain an outcome; here, crash rates.</li>
         </ol>
-        <div class="card key roomy" data-f="6"><p>So UrbanX <mark>proposes, tests and validates hypotheses</mark> from raw street view images, without manual annotation or expert-defined features.</p></div>
+        <div class="card key roomy" data-f="6"><p>UrbanX <mark>proposes, tests and refines hypotheses</mark> automatically, without manual annotation.</p></div>
       </div>
     </div>
   </div>
@@ -282,7 +282,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 <!-- 4 · the formulation -->
 <section class="screen" id="formulation" data-sec="urbanx">
   <div class="sheet">
-    <header><h2>Discovery as posterior inference over a hypothesis space</h2></header>
+    <header><h2>We formalize discovery as inference over a hypothesis space</h2></header>
     <div class="col grow mid" style="gap:1.4rem">
       <figure class="fig eq" data-nolight>
         <img src="assets/eq.svg" alt="H star equals the arg max, over subsets H prime of H, of P of H prime given D, which is proportional to P of D given H prime times P of H prime.">
@@ -291,11 +291,11 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
         <span class="tl" data-f="3" style="left:calc(4rem + (100% - 8rem)*.93)">prior</span>
       </figure>
       <div class="three roomy">
-        <div class="card" data-f="1" data-r="0,0,51,100"><h3>The objective</h3><p><span class="m">D</span> is the set of street view images with their crash rates. <span class="m">H</span> is the space of all natural-language questions about visually observable variables. We look for the <mark>subset of hypotheses with the highest posterior</mark>.</p></div>
-        <div class="card" data-f="2" data-r="59.5,0,23,100"><h3>Likelihood</h3><p>The likelihood captures <mark>how well the hypothesis-derived variables explain the variation in crash rates</mark>. We assess it with a regression model.</p></div>
-        <div class="card" data-f="3" data-r="86,0,14,100"><h3>Prior</h3><p>The prior encodes preferences over hypothesis subsets. It is <mark>implicitly governed by the generative behavior of the language model</mark>.</p></div>
+        <div class="card" data-f="1" data-r="0,0,51,100"><h3>The objective</h3><p>Given data <span class="m">D</span>, find the <mark>subset of hypotheses</mark> from the space <span class="m">H</span> with the highest posterior.</p></div>
+        <div class="card" data-f="2" data-r="59.5,0,23,100"><h3>Likelihood</h3><p>How well the hypotheses <mark>explain crash rates</mark>, measured by regression.</p></div>
+        <div class="card" data-f="3" data-r="86,0,14,100"><h3>Prior</h3><p>Preferences over hypotheses, <mark>implicit in the LLM</mark>.</p></div>
       </div>
-      <p class="goal" data-f="4">Exact inference over all subsets is infeasible. So UrbanX <mark>approximates the posterior iteratively</mark>: generate, assess, prune, and generate again.</p>
+      <p class="goal" data-f="4">Exact search is infeasible, so UrbanX <mark>approximates the posterior iteratively</mark>.</p>
     </div>
   </div>
 </section>
@@ -303,12 +303,12 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 <!-- 5 · the method -->
 <section class="screen" id="method" data-sec="method">
   <div class="sheet">
-    <header><h2>UrbanX consists of three iterative modules</h2></header>
+    <header><h2>The approximation runs as three iterative modules</h2></header>
     <figure class="fig grow" style="align-self:center;width:64rem;padding:.6rem"><img src="assets/method.png" alt="The three modules of UrbanX. Left: an LLM generates new hypotheses from a prompt that contains the previous hypotheses and their p-values. Centre: an MLLM answers the hypotheses on street view images sampled along the road network, which gives an embedding matrix. Right: interpretable models and a t-test give a p-value per hypothesis."></figure>
     <div class="three">
-      <div class="card" data-f="1" data-r="0,0,33.3,100"><p><b>Hypothesis Generation.</b> An LLM proposes <mark>diverse, non-overlapping hypotheses</mark>, given the previous ones and their p-values.</p></div>
-      <div class="card" data-f="2" data-r="33.8,0,41,100"><p><b>Embedding Construction.</b> An MLLM answers every hypothesis on every image. The answers form an <mark>interpretable embedding matrix</mark>.</p></div>
-      <div class="card" data-f="3" data-r="75.2,0,24.8,100"><p><b>Hypothesis Assessment.</b> A linear regression with a t-test gives each hypothesis a p-value. Those with <mark>p &gt; 0.05 are pruned</mark>.</p></div>
+      <div class="card" data-f="1" data-r="0,0,33.3,100"><p><b>Hypothesis Generation.</b> An LLM proposes <mark>new hypotheses</mark>, guided by the previous p-values.</p></div>
+      <div class="card" data-f="2" data-r="33.8,0,41,100"><p><b>Embedding Construction.</b> An MLLM answers each hypothesis on each image: an <mark>interpretable embedding matrix</mark>.</p></div>
+      <div class="card" data-f="3" data-r="75.2,0,24.8,100"><p><b>Hypothesis Assessment.</b> Regression and t-tests; hypotheses with <mark>p &gt; 0.05 are pruned</mark>.</p></div>
     </div>
   </div>
   <div class="detail" data-n="1" data-title="The iterative loop">
@@ -339,12 +339,12 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
       <figure class="fig" style="flex:0 0 19.5rem"><img src="assets/actual.png" alt="Map of the actual log crash rate on Manhattan road segments. Darker points, with higher crash rates, concentrate in lower and midtown Manhattan."></figure>
       <div class="col grow mid roomy" style="gap:1.3rem">
         <div class="grid2">
-          <div class="card" data-f="1"><h3>Data</h3><span class="num">20,000 images</span><p>Panoramic street view images are sampled every 15 m along road centerlines. We use 16,000 for training, 2,000 for validation and 2,000 for testing.</p></div>
-          <div class="card" data-f="2"><h3>Target</h3><p class="fr"><span class="m">CR</span> = <span class="q"><span>annual number of crashes</span><span>AADT × length × 365 / 10<sup>6</sup></span></span></p><p>The crash rate adjusts for traffic exposure and segment length. It counts <mark>crashes per million vehicle-kilometres</mark>.</p></div>
-          <div class="card" data-f="3"><h3>Models</h3><p><mark class="nb">GPT-4o</mark> generates the hypotheses. <mark class="nb">InternVL2.5-78B</mark> answers them on each image.</p></div>
-          <div class="card" data-f="4"><h3>Baselines</h3><p>Classical models use <mark>58 expert-curated built environment variables</mark>. Deep learning models, ResNet-50 and ViT-B/16, are fine-tuned on the raw images.</p></div>
+          <div class="card" data-f="1"><h3>Data</h3><span class="num">20,000 images</span><p>Panoramas every 15 m along road centerlines; split 16,000 / 2,000 / 2,000.</p></div>
+          <div class="card" data-f="2"><h3>Target</h3><p class="fr"><span class="m">CR</span> = <span class="q"><span>annual number of crashes</span><span>AADT × length × 365 / 10<sup>6</sup></span></span></p><p>Crash rate, adjusted for <mark>traffic exposure and segment length</mark>.</p></div>
+          <div class="card" data-f="3"><h3>Models</h3><p><mark class="nb">GPT-4o</mark> generates hypotheses; <mark class="nb">InternVL2.5-78B</mark> answers them.</p></div>
+          <div class="card" data-f="4"><h3>Baselines</h3><p><mark>58 expert-curated built environment variables</mark>; ResNet-50 and ViT-B/16 on raw images.</p></div>
         </div>
-        <p class="goal" data-f="5">UrbanX itself uses <mark>only street view images</mark>, with no predefined variables and no manual annotation.</p>
+        <p class="goal" data-f="5">UrbanX uses <mark>only street view images</mark>, with no predefined variables.</p>
       </div>
     </div>
   </div>
@@ -380,10 +380,10 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
         <figure class="fig"><img src="assets/map.png" alt="Two maps of Manhattan road segments coloured by log crash rate: predicted on the left, actual on the right. Both show the highest rates in lower and midtown Manhattan."></figure>
       </div>
       <div class="col grow mid tight">
-        <div class="card" data-f="1"><h3>Classical baselines</h3><p>Linear regression and LightGBM run on <mark>58 expert-curated built environment variables</mark>. The best one reaches an R² of 0.502.</p></div>
-        <div class="card" data-f="2"><h3>Deep learning baselines</h3><p>ResNet-50 and ViT-B/16 are fine-tuned on the raw images. They are <mark>black boxes</mark>, and neither matches the best classical baseline.</p></div>
-        <div class="card key" data-f="3"><h3>UrbanX</h3><p>UrbanX uses only interpretable, categorical features from street view images. With LightGBM, it gets the <mark>lowest error and the highest R², 0.520</mark>.</p></div>
-        <div class="card" data-f="4" data-fig="1"><h3>Spatial distribution</h3><p>On the map, the predicted crash rates follow the actual ones. UrbanX captures the <mark>high-risk areas in lower and midtown Manhattan</mark>.</p></div>
+        <div class="card" data-f="1"><h3>Classical baselines</h3><p><mark>58 expert-curated variables</mark>; best R² is 0.502.</p></div>
+        <div class="card" data-f="2"><h3>Deep learning baselines</h3><p>Raw images, but <mark>black boxes</mark>, and below the best classical baseline.</p></div>
+        <div class="card key" data-f="3"><h3>UrbanX</h3><p>Only interpretable features from images, yet the <mark>lowest error and the highest R², 0.520</mark>.</p></div>
+        <div class="card" data-f="4" data-fig="1"><h3>Spatial distribution</h3><p>Predictions capture the <mark>high-risk areas in lower and midtown Manhattan</mark>.</p></div>
       </div>
     </div>
   </div>
@@ -392,13 +392,13 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
 <!-- 8 · ablation -->
 <section class="screen" id="ablation" data-sec="results">
   <div class="sheet">
-    <header><h2>Ablation: why the three-stage pipeline matters</h2></header>
+    <header><h2>Ablation: each stage of the pipeline matters</h2></header>
     <div class="row grow">
       <figure class="fig" style="flex:0 0 41rem"><img src="assets/spearman.png" alt="Bar chart of Spearman's rank correlation. InternVL2.5-8B direct prediction 0.231, InternVL2.5-78B direct prediction 0.264, InternViT-300M latent embeddings 0.602, InternViT-6B latent embeddings 0.656, UrbanX 0.737."></figure>
       <div class="col grow mid roomy">
-        <div class="card" data-f="1" data-r="11,54,33,46"><h3>Direct prediction by the MLLM</h3><p>First, we ask InternVL2.5 to predict a crash risk score from 0 to 100 directly. Its rank correlation with the actual crash rate stays <mark>below 0.3</mark>. So foundation models need the downstream regression for calibration.</p></div>
-        <div class="card" data-f="2" data-r="46.5,10,32,90"><h3>Latent visual embeddings</h3><p>Second, we skip hypothesis generation and train LightGBM on frozen InternViT embeddings. The correlation reaches <mark>0.656</mark>, but the model remains a black box.</p></div>
-        <div class="card key" data-f="3" data-r="81,0,15,100"><h3>UrbanX</h3><p>The full pipeline reaches <mark>0.737</mark>. And it stays fully transparent, because every variable is a human-readable question.</p></div>
+        <div class="card" data-f="1" data-r="11,54,33,46"><h3>Direct prediction by the MLLM</h3><p>The MLLM scores crash risk directly: Spearman correlation <mark>below 0.3</mark>.</p></div>
+        <div class="card" data-f="2" data-r="46.5,10,32,90"><h3>Latent visual embeddings</h3><p>LightGBM on frozen visual embeddings: <mark>0.656</mark>, but a black box.</p></div>
+        <div class="card key" data-f="3" data-r="81,0,15,100"><h3>UrbanX</h3><p>The full pipeline: <mark>0.737</mark>, and every variable is a readable question.</p></div>
       </div>
     </div>
   </div>
@@ -409,36 +409,36 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   <div class="sheet">
     <header><h2>Most of the top-ranked safety factors are hypotheses discovered by UrbanX</h2></header>
     <div class="row grow">
-      <figure class="fig" data-zoom="2.2" style="flex:0 0 41rem"><img src="assets/shap.png" alt="SHAP summary plot of the top 20 features of a regression model with both built environment variables and hypotheses. Twelve of the twenty are hypotheses; the right panel lists their questions, led by the median strip and visible lane lines."></figure>
+      <figure class="fig" data-zoom="2.2" style="flex:0 0 41rem"><img src="assets/shap.png" alt="SHAP summary plot of the top 20 features of a regression model with both built environment variables and hypotheses. Most of the twenty are hypotheses; the right panel lists their questions, led by the median strip and visible lane lines."></figure>
       <div class="col grow mid tight">
-        <div class="card" data-f="1" data-r="0,0,55,100"><h3>SHAP on a joint model</h3><p>We train a regression model on both the built environment variables and the hypotheses. <mark>12 of the top 20 features</mark> are hypotheses.</p></div>
-        <div class="card" data-f="2" data-r="56.5,4,43.5,14"><h3>Established principles</h3><p>A <mark>median strip</mark> and <mark>visible lane lines</mark> are among the most influential variables. Their presence is associated with lower crash risk.</p></div>
-        <div class="card" data-f="3" data-r="56.5,26.5,43.5,16"><h3>Pedestrian safety</h3><p>Crosswalks, visible pedestrians and pedestrian signals reflect <mark>pedestrian infrastructure and activity</mark>, which existing spatial datasets rarely capture.</p></div>
-        <div class="card" data-f="4" data-r="56.5,51,43.5,13.5"><h3>Visually salient elements</h3><p><mark>Advertisements or billboards</mark> and <mark>barriers or guardrails</mark> may influence driver attention or traffic separation, but they are not systematically recorded.</p></div>
+        <div class="card" data-f="1" data-r="0,0,55,100"><h3>SHAP on a joint model</h3><p>One model on both built environment variables and hypotheses: <mark>most of the top 20</mark> are hypotheses.</p></div>
+        <div class="card" data-f="2" data-r="56.5,4,43.5,14"><h3>Established principles</h3><p><mark>Median strip</mark> and <mark>lane lines</mark>: associated with lower crash risk.</p></div>
+        <div class="card" data-f="3" data-r="56.5,26.5,43.5,16"><h3>Pedestrian safety</h3><p><mark>Crosswalks, pedestrians and signals</mark>: rarely in existing datasets.</p></div>
+        <div class="card" data-f="4" data-r="56.5,51,43.5,13.5"><h3>Visually salient elements</h3><p><mark>Billboards</mark> and <mark>guardrails</mark>: visible, but not systematically recorded.</p></div>
       </div>
     </div>
   </div>
   <div class="detail" data-n="1" data-title="All 50 hypotheses">
     <header><h2>The final set of 50 hypotheses</h2></header>
     <div class="card grow" style="justify-content:center;padding:1rem 1.6rem"><ol class="hyp"><li data-i="0" class="top">Is the road surface marked with visible lane lines?</li><li data-i="1" class="top">Is there a pedestrian crossing visible?</li><li data-i="2">Are there any parked vehicles on the road?</li><li data-i="3">Are there any trees or shrubs nearby that might obstruct visibility?</li><li data-i="4">Is there a sidewalk present for pedestrians?</li><li data-i="5">Is there signage indicating a school zone?</li><li data-i="6" class="top">Are there barriers or guardrails present?</li><li data-i="7">Is there a bus stop visible?</li><li data-i="8">Are there any cyclists visible on the road?</li><li data-i="9">Are there any pedestrian overpasses or underpasses?</li><li data-i="10">Is the area heavily urbanized?</li><li data-i="11" class="top">Is there a median strip separating opposing traffic?</li><li data-i="12" class="top">Are there any bridges visible on the road?</li><li data-i="13">Is there a visible incline or decline on the road?</li><li data-i="14">Are there pedestrian barriers on the sidewalk?</li><li data-i="15">Are there any visible traffic cones?</li><li data-i="16" class="top">Are there any visible advertisements or billboards?</li><li data-i="17" class="top">Are there any tunnels visible?</li><li data-i="18">Is there any snow or ice visible on the road?</li><li data-i="19">Is there a visible emergency vehicle access?</li><li data-i="20">Is the road multi-lane or single-lane?</li><li data-i="21" class="top">Are there visible barriers separating traffic directions?</li><li data-i="22">Is there any visible construction work on the road or sidewalk?</li><li data-i="23">Is there any visible obstruction affecting driver visibility?</li><li data-i="24" class="top">Is there a visible multi-lane configuration on the road?</li><li data-i="25">Is there a merging lane visible?</li><li data-i="26">Is there a visible school bus stop?</li><li data-i="27">What is the width of the road?</li><li data-i="28" class="top">Is there a high traffic density visible?</li><li data-i="29">Is there a visible pedestrian refuge island?</li><li data-i="30">Is there visible road debris that could impact vehicle control?</li><li data-i="31">Are there any temporary traffic signs indicating detours or lane closures?</li><li data-i="32">Are there any visible electronic billboards that might distract drivers?</li><li data-i="33">Is the road surface visibly wet or dry?</li><li data-i="34">Are there any visible surveillance cameras along the road?</li><li data-i="35" class="top">Are there visible pedestrian signals at crosswalks?</li><li data-i="36">Are any road intersections controlled with roundabouts?</li><li data-i="37">Is there visible vegetation that could obscure road signs?</li><li data-i="38">Is there a visible presence of dedicated turning lanes?</li><li data-i="39">Are there visible speed bumps or traffic calming measures?</li><li data-i="40">Is there a visible traffic signal at intersections?</li><li data-i="41" class="top">Are there visible signs of pedestrian activity (people walking, crossing)?</li><li data-i="42">Are there visible temporary barriers or detours?</li><li data-i="43">Are there any visible sharp curves or winding sections on the road?</li><li data-i="44">Are there visible reflective road markers for improved night visibility?</li><li data-i="45">Is there visible debris or obstacles on the road that could affect driving?</li><li data-i="46">Are there any visible signs indicating upcoming sharp turns or curves?</li><li data-i="47">Is there visible evidence of recent road maintenance or repairs?</li><li data-i="48">Are there any visible speed enforcement measures, such as cameras or speed limiters?</li><li data-i="49">Is there visible pedestrian activity crossing the street at non-designated areas?</li></ol></div>
-    <p class="cap">Each hypothesis is a question with two categorical answers, numbered from Hypo_0 to Hypo_49. In navy: the 12 hypotheses among the top 20 SHAP features.</p>
+    <p class="cap">Each hypothesis is a question with two categorical answers, numbered from Hypo_0 to Hypo_49. In navy: hypotheses among the top 20 SHAP features.</p>
   </div>
 </section>
 
 <!-- 10 · significance and independence, then robustness -->
 <section class="screen" id="validity" data-sec="results">
   <div class="sheet">
-    <header><h2>The hypotheses are significant and non-redundant, and the framework is robust</h2></header>
+    <header><h2>The hypotheses are significant and non-redundant, and the results are robust</h2></header>
     <div class="row grow">
       <div class="figstack" style="flex:0 0 41rem">
         <figure class="fig" data-zoom="2"><img src="assets/sig.png" alt="Left: each hypothesis plotted by mean SHAP value against minus log10 of its p-value; Hypo_11, Hypo_41 and Hypo_0 stand far above the p = 0.05 line. Right: Pearson correlation matrix of the 50 hypotheses, with almost no off-diagonal intensity."></figure>
         <figure class="fig" data-zoom="2"><img src="assets/robust.png" alt="Left: test RMSE, MAE and R² over 50 epochs for three combinations of LLM and MLLM; the 78B MLLM converges fastest and best. Right: performance against the number of hypotheses from 10 to 60, best at 50."></figure>
       </div>
       <div class="col grow mid tight">
-        <div class="card" data-f="1" data-r="0,0,49.5,100"><h3>Statistical support</h3><p>Each point is a hypothesis, placed by its mean SHAP value and its p-value. The <mark>median strip, visible pedestrians and lane lines</mark> are the dominant contributors.</p></div>
-        <div class="card" data-f="2" data-r="50.5,0,49.5,100"><h3>Independence</h3><p><mark>Over 85% of the hypothesis pairs</mark> have an absolute Pearson correlation below 0.2. So the hypotheses capture complementary, non-redundant aspects of the street.</p></div>
-        <div class="card" data-f="3" data-fig="1" data-r="0,0,49.5,100"><h3>Model capacity</h3><p>With the 78B MLLM, the model converges in <mark>fewer than 10 epochs</mark>. GPT-4o and GPT-4o-mini converge to similar final performance.</p></div>
-        <div class="card" data-f="4" data-fig="1" data-r="50.5,0,49.5,100"><h3>Number of hypotheses</h3><p>Performance improves up to <mark>around 50 hypotheses</mark>, with diminishing returns beyond that point.</p></div>
+        <div class="card" data-f="1" data-r="0,0,49.5,100"><h3>Statistical support</h3><p><mark>Median strip, pedestrians and lane lines</mark> lead in both SHAP and significance.</p></div>
+        <div class="card" data-f="2" data-r="50.5,0,49.5,100"><h3>Independence</h3><p><mark>Over 85% of pairs</mark> have |r| below 0.2: complementary, not redundant.</p></div>
+        <div class="card" data-f="3" data-fig="1" data-r="0,0,49.5,100"><h3>Model capacity</h3><p>The 78B MLLM converges in <mark>fewer than 10 epochs</mark>; GPT-4o and GPT-4o-mini end up similar.</p></div>
+        <div class="card" data-f="4" data-fig="1" data-r="50.5,0,49.5,100"><h3>Number of hypotheses</h3><p>Gains up to <mark>around 50 hypotheses</mark>, then diminishing returns.</p></div>
       </div>
     </div>
   </div>
@@ -449,7 +449,7 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
   <div class="sheet">
     <header><h2>MLLM answers are reliable: 89.2% accuracy on 2,500 audited pairs</h2></header>
     <div class="col grow mid" style="gap:1.2rem">
-      <p class="lead" data-f="1">Two independent domain experts audited <mark>2,500 hypothesis–image pairs</mark>: a random sample of 50 street view images, each evaluated against all 50 hypotheses.</p>
+      <p class="lead" data-f="1">Two experts audited <mark>2,500 hypothesis–image pairs</mark>: 50 random images × 50 hypotheses.</p>
       <div class="card" style="gap:.6rem;padding:1.1rem 1.3rem">
         <div class="seg" role="img" aria-label="Of the 2,500 audited answers, 89.2% are correct, 5.7% partially correct and 5.1% incorrect.">
           <i data-f="2" style="flex:89.2;background:var(--c1)" title="Correct: 2,230 of 2,500 answers (89.2%)"></i>
@@ -459,11 +459,11 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
         <p class="segcap"><span>MLLM answers judged against the human consensus</span><span>2,500 pairs</span></p>
       </div>
       <div class="three">
-        <div class="card" data-f="2"><p class="stat"><span class="num">89.2%</span><span class="label"><i class="sw" style="background:var(--c1)"></i>Correct · 2,230</span></p><p>Cohen’s κ between the MLLM and the human consensus is <mark>0.78</mark>, which indicates substantial agreement.</p></div>
-        <div class="card" data-f="3"><p class="stat"><span class="num">5.7%</span><span class="label"><i class="sw" style="background:var(--c2)"></i>Partially correct · 143</span></p><p>These answers are defensible but deviate from the consensus. The causes are <mark>subjective thresholds and ambiguous definitions</mark>.</p></div>
-        <div class="card" data-f="4"><p class="stat"><span class="num">5.1%</span><span class="label"><i class="sw" style="background:var(--c3)"></i>Incorrect · 127</span></p><p><mark>Resolution limits cause 66.9%</mark> of these errors. Explicit hallucinations are only 20 cases, or 0.8% of all pairs.</p></div>
+        <div class="card" data-f="2"><p class="stat"><span class="num">89.2%</span><span class="label"><i class="sw" style="background:var(--c1)"></i>Correct · 2,230</span></p><p>Cohen’s κ = <mark>0.78</mark>: substantial agreement.</p></div>
+        <div class="card" data-f="3"><p class="stat"><span class="num">5.7%</span><span class="label"><i class="sw" style="background:var(--c2)"></i>Partially correct · 143</span></p><p>Due to <mark>subjective thresholds</mark> and ambiguous definitions.</p></div>
+        <div class="card" data-f="4"><p class="stat"><span class="num">5.1%</span><span class="label"><i class="sw" style="background:var(--c3)"></i>Incorrect · 127</span></p><p>Mostly <mark>resolution limits</mark>; hallucinations only 0.8%.</p></div>
       </div>
-      <p class="goal" data-f="5">The remaining errors can be reduced by <mark>prompt rephrasing, view augmentation and response calibration</mark>.</p>
+      <p class="goal" data-f="5">Remaining errors are fixable: <mark>prompt rephrasing, view augmentation, calibration</mark>.</p>
     </div>
   </div>
   <div class="detail" data-n="1" data-title="Single-image audit">
@@ -489,10 +489,10 @@ mark{color:var(--link);font-weight:600;padding:.02em .16em;margin:0 -.06em;borde
     <header><h2>Conclusion: perception, language and statistical reasoning in one pipeline</h2></header>
     <div class="col grow mid roomy" style="gap:1.3rem">
     <div class="grid2">
-      <div class="card" data-f="1"><h3>What UrbanX does</h3><p>UrbanX combines MLLMs with interpretable statistical modeling. It <mark>formulates natural-language hypotheses, extracts embeddings through visual question answering, and tests their significance</mark>.</p></div>
-      <div class="card" data-f="2"><h3>What we found</h3><p>On road safety in Manhattan, UrbanX <mark>outperforms expert-curated variables and deep learning baselines</mark>. It also uncovers interpretable factors that align with domain knowledge.</p></div>
-      <div class="card" data-f="3"><h3>Limitations</h3><p>The results depend on the reliability of the underlying LLMs and MLLMs. The iterative loop is computationally intensive, but it is a <mark>one-time investment</mark> for a given urban dataset.</p></div>
-      <div class="card" data-f="4"><h3>Future work</h3><p>The framework is general. It can extend to <mark>walkability, equity and environmental quality</mark>, to dynamic data, and to causal inference.</p></div>
+      <div class="card" data-f="1"><h3>What UrbanX does</h3><p>Hypotheses in natural language, <mark>answered by MLLMs, tested by statistics</mark>.</p></div>
+      <div class="card" data-f="2"><h3>What we found</h3><p><mark>Beats expert variables and deep models</mark>, with interpretable factors.</p></div>
+      <div class="card" data-f="3"><h3>Limitations</h3><p>Relies on the LLMs and MLLMs; the loop is costly, but a <mark>one-time investment</mark>.</p></div>
+      <div class="card" data-f="4"><h3>Future work</h3><p><mark>Walkability, equity, environment</mark>, dynamic data and causal inference.</p></div>
     </div>
     <p class="thread" data-f="5">UrbanX offers a scalable foundation for <mark>MLLM hypothesis-driven urban science</mark>.</p>
     </div>
