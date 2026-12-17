@@ -77,7 +77,7 @@
 2024-itinera: |-
   @inproceedings{tang2024itinera,
     title={Itinera: Integrating spatial optimization with large language models for open-domain urban itinerary planning},
-    author={Tang, Yihong and Wang, Zhaokai and Qu, Ao and Yan, Yihao and Wu, Zhaofeng and Zhuang, Dingyi and Kai, Jushi and Hou, Kebing and Guo, Xiaotong and Zhao, Jinhua and others},
+    author={Tang, Yihong and Wang, Zhaokai and Qu, Ao and Yan, Yihao and Wu, Zhaofeng and Zhuang, Dingyi and Kai, Jushi and Hou, Kebing and Guo, Xiaotong and Zhao, Jinhua and Zhao, Zhan and Ma, Wei},
     booktitle={Proceedings of the 2024 conference on empirical methods in natural language processing: Industry track},
     pages={1413--1432},
     year={2024}
@@ -103,11 +103,11 @@
   }
 
 2025-e3ad: |-
-  @article{tang2025e3ad,
-    title={E3AD: An emotion-aware vision-language-action model for human-centric end-to-end autonomous driving},
+  @inproceedings{tang2026e3ad,
+    title={E3AD: An Emotion-Aware Vision-Language-Action Model for Human-Centric End-to-End Autonomous Driving},
     author={Tang, Yihong and Liao, Haicheng and Nie, Tong and He, Junlin and Qu, Ao and Chen, Kehua and Ma, Wei and Li, Zhenning and Sun, Lijun and Xu, Chengzhong},
-    journal={arXiv preprint arXiv:2512.04733},
-    year={2025}
+    booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+    year={2026}
   }
 
 2025-roadpowerfm: |-
@@ -129,11 +129,11 @@
   }
 
 2025-sage: |-
-  @article{nie2025steerable,
-    title={Steerable adversarial scenario generation through test-time preference alignment},
+  @inproceedings{nie2026steerable,
+    title={Steerable Adversarial Scenario Generation through Test-Time Preference Alignment},
     author={Nie, Tong and Mei, Yuewen and Tang, Yihong and He, Junlin and Sun, Jie and Shi, Haotian and Ma, Wei and Sun, Jian},
-    journal={arXiv preprint arXiv:2509.20102},
-    year={2025}
+    booktitle={International Conference on Learning Representations (ICLR)},
+    year={2026}
   }
 
 2025-sparkle: |-
@@ -168,18 +168,18 @@
 2025-vlaad: |-
   @inproceedings{jiang2025survey,
     title={A survey on vision-language-action models for autonomous driving},
-    author={Jiang, Sicong and Huang, Zilin and Qian, Kangan and Luo, Ziang and Zhu, Tianze and Zhong, Yang and Tang, Yihong and Kong, Menglin and Wang, Yunlong and Jiao, Siwen and others},
+    author={Jiang, Sicong and Huang, Zilin and Qian, Kangan and Luo, Ziang and Zhu, Tianze and Zhong, Yang and Tang, Yihong and Kong, Menglin and Wang, Yunlong and Jiao, Siwen and Ye, Hao and Sheng, Zihao and Zhao, Xin and Wen, Tuopu and Fu, Zheng and Chen, Sikai and Jiang, Kun and Yang, Diange and Choi, Seongjin and Sun, Lijun},
     booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision},
     pages={4524--4536},
     year={2025}
   }
 
 2025-worlddrive: |-
-  @article{liao2025think,
+  @inproceedings{liao2026think,
     title={Think Before You Drive: World Model-Inspired Multimodal Grounding for Autonomous Vehicles},
-    author={Liao, Haicheng and Shen, Huanming and Wang, Bonan and Li, Yongkang and Tang, Yihong and Wang, Chengyue and Zhuang, Dingyi and Chen, Kehua and Yang, Hai and Xu, Chengzhong and others},
-    journal={arXiv preprint arXiv:2512.03454},
-    year={2025}
+    author={Liao, Haicheng and Shen, Huanming and Wang, Bonan and Li, Yongkang and Tang, Yihong and Wang, Chengyue and Zhuang, Dingyi and Chen, Kehua and Yang, Hai and Xu, Chengzhong and Li, Zhenning},
+    booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+    year={2026}
   }
 
 2026-digital_visibility: |-
@@ -196,7 +196,7 @@
 2026-coral: |-
   @inproceedings{qu2026coral,
     title={CORAL: Towards Autonomous Multi-Agent Evolution for Open-Ended Discovery},
-    author={Qu, Ao and Zheng, Han and Zhou, Zijian and Yan, Yihao and Tang, Yihong and Ong, Shao Yong and Hong, Fenglu and Zhou, Kaichen and Jiang, Chonghe and Kong, Minwei and others},
+    author={Qu, Ao and Zheng, Han and Zhou, Zijian and Yan, Yihao and Tang, Yihong and Ong, Shao Yong and Hong, Fenglu and Zhou, Kaichen and Jiang, Chonghe and Kong, Minwei and Zhu, Jiacheng and Jiang, Xuan and Li, Sirui and Wu, Cathy and Low, Bryan Kian Hsiang and Zhao, Jinhua and Liang, Paul Pu},
     booktitle={Conference on Language Modeling (COLM)},
     year={2026}
   }
@@ -210,27 +210,27 @@
   }
 
 2026-bridge: |-
-  @article{tang2026bridge,
+  @inproceedings{tang2026bridge,
     title={Bridge: Retrieval-Augmented Spatiotemporal Modeling for Urban Delivery Demand},
     author={Tang, Yihong and Nie, Tong and He, Junlin and Huang, Qianjun and Zhuang, Dingyi and Sun, Lijun},
-    journal={arXiv preprint arXiv:2605.19172},
+    booktitle={IEEE International Conference on Intelligent Transportation Systems (ITSC)},
     year={2026}
   }
 
 2026-adv0: |-
-  @article{nie2026adv,
-    title={ADV-0: Closed-Loop Min-Max Adversarial Training for Long-Tail Robustness in Autonomous Driving},
+  @inproceedings{nie2026preference,
+    title={Preference-Guided Adversarial Policy Optimization for Long-Tail Robust Driving},
     author={Nie, Tong and Tang, Yihong and He, Junlin and Mei, Yuewen and Sun, Jie and Sun, Lijun and Ma, Wei and Sun, Jian},
-    journal={arXiv preprint arXiv:2603.15221},
+    booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
     year={2026}
   }
 
 2026-mobevolve: |-
-  @article{he2026mobevolve,
+  @inproceedings{he2027mobevolve,
     title={MobEvolve: An Agentic Self-Evolving Heuristic System for Interpretable Human Mobility Generation},
     author={He, Junlin and Tang, Yihong and Nie, Tong and Qu, Ao and Liang, Yuebing and Alizadeh, Hamzeh and Liu, Bang and Ma, Wei and Sun, Lijun},
-    journal={arXiv preprint arXiv:2606.01640},
-    year={2026}
+    booktitle={Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+    year={2027}
   }
 
 2026-evodrive: |-
@@ -251,11 +251,11 @@
   }
 
 2026-llm4ds: |-
-  @article{tang2025llmsynthor,
+  @inproceedings{tang2026llmsynthor,
     title={LLMSynthor: Macro-Aligned Micro-Records Synthesis with Large Language Models},
-    author={Tang, Yihong and Kong, Menglin and He, Junlin and Nie, Tong and Sun, Lijun},
-    journal={arXiv preprint arXiv:2505.14752},
-    year={2025}
+    author={Tang, Yihong and Kong, Menglin and He, Junlin and Nie, Tong and Ma, Wei and Sun, Lijun},
+    booktitle={Proceedings of the ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)},
+    year={2026}
   }
 
 2026-llm4gkid: |-
@@ -279,10 +279,11 @@
   }
 
 2026-construction_robotics: |-
-  @article{jin7029004deep,
+  @article{jin2026deep,
     title={Deep Reinforcement Learning for Construction Robotics: A System-Level Taxonomy and Evidence Map toward Real-World Readiness},
     author={Jin, Zekai and Wang, Huiguang and Tang, Yihong and Dong, Zhen and Feng, Chen and Shao, Yi},
-    journal={Available at SSRN 7029004}
+    journal={Available at SSRN 7029004},
+    year={2026}
   }
 
 2026-worldcuparena: |-
@@ -299,4 +300,66 @@
     author={Tang, Qiong and Sun, Tianxiang and Hu, Xiangkun and Liu, Xiangyang and Chen, Yiran and Shao, Yunfan and Li, Bobo and Lv, Changze and Xu, Cheng and Huang, Chengsong and others},
     journal={arXiv preprint arXiv:2606.31651},
     year={2026}
+  }
+
+2026-worldmodels_adv: |-
+  @inproceedings{nie2026world,
+    title={World Models as Adversaries: Multi-Agent Self-Play Fine-Tuning for Robust Motion Planning},
+    author={Nie, Tong and Mei, Yuewen and He, Junlin and Tang, Yihong and Sun, Jian and Ma, Wei},
+    booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+    year={2026}
+  }
+
+2026-drivemind: |-
+  @inproceedings{shi2026drivemind,
+    title={DriveMind: Mind-Evolving Belief Tracking for Closed-Loop Autonomous Driving},
+    author={Shi, Yan and Chen, Kehua and Qi, Jiarui and Tang, Yihong and Liao, Haicheng and Wang, Yinhai},
+    booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+    year={2026}
+  }
+
+2026-distill: |-
+  @inproceedings{he2026reasoning,
+    title={Reasoning-preserved Efficient Distillation of Large Language Models via Activation-aware Initialization},
+    author={He, Junlin and Tang, Yihong and Nie, Tong and Li, Guilong and Yang, Binyu and Du, Jinxiao and Sun, Lijun and Ma, Wei},
+    booktitle={International Conference on Machine Learning (ICML)},
+    year={2026}
+  }
+
+2026-tgr_evodag: |-
+  @article{he2026tgr,
+    title={TGR-EvoDAG: A DAG-based Multi-Agent Code Evolution Framework for Generative Recommendation on Tencent},
+    author={He, Junlin and Zhu, Junzhang and Li, Yudong and Tang, Yihong and Jiang, Xuefeng and Ma, Wei and Zhuo, Chengxiang and Li, Zang},
+    journal={arXiv preprint arXiv:2610.32326},
+    year={2026}
+  }
+
+2025-AutoUrbanCI: |-
+  @article{xia2025reimagining,
+    title={Reimagining Urban Science: Scaling Causal Inference with Large Language Models},
+    author={Xia, Yutong and Qu, Ao and Zheng, Yunhan and Tang, Yihong and Zhuang, Dingyi and Liang, Yuxuan and Wang, Shenhao and Wu, Cathy and Sun, Lijun and Zimmermann, Roger and Zhao, Jinhua},
+    journal={arXiv preprint arXiv:2504.12345},
+    year={2025}
+  }
+
+2025-RoadPowerFM: |-
+  @article{niu2025roadpowerfm,
+    title={RoadPowerFM: Graphormer-JEPA-Based Foundation Model for Road-Power Coupling Network},
+    author={Niu, Zeyuan and Tang, Yihong and Li, Jiamei and Ai, Qian and He, Xing},
+    journal={IEEE Transactions on Smart Grid},
+    volume={16},
+    number={5},
+    pages={4004--4014},
+    year={2025}
+  }
+
+2026-amtpp: |-
+  @article{tang2027amtpp,
+    title={AMTPP: Learning to Predict Individual Mobility Trips with Attentive Marked Temporal Point Processes},
+    author={Tang, Yihong and Wu, Yuankai and Cheng, Zhanhong and Alizadeh, Hamzeh and Sun, Lijun},
+    journal={Transportation Research Part C: Emerging Technologies},
+    volume={196},
+    pages={106211},
+    doi={10.1016/j.trc.2026.106211},
+    year={2027}
   }

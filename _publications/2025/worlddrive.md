@@ -1,5 +1,5 @@
 ---
-title:          "Think Before You Drive: World Model-Inspired Multimodal Grounding"
+title:          "Think Before You Drive: World Model-Inspired Multimodal Grounding for Autonomous Vehicles"
 date:           2026-02-21 01:00:00 +0800
 selected:       false
 pub:            "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"

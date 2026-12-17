@@ -17,6 +17,8 @@ authors:
   - Wei Ma
   - Chengxiang Zhuo
   - Zang Li
+links:
+  Paper: https://arxiv.org/pdf/2610.32326
 
 topics:
   # - DS

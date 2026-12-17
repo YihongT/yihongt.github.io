@@ -14,8 +14,10 @@ authors:
   - Kehua Chen
   - Jiarui Qi
   - Yihong Tang
-  - Yinhai Wang
   - Haicheng Liao
+  - Yinhai Wang
+links:
+  Paper: https://arxiv.org/pdf/2610.32069
 
 topics:
   # - DS

@@ -17,7 +17,7 @@ authors:
   - Wei Ma
   - Lijun Sun#
 links:
-  Paper: https://arxiv.org/pdf/2505.14752?
+  Paper: https://arxiv.org/pdf/2505.14752
   Code: https://github.com/YihongT/LLMSynthor.git
   WeChat Official Accounts Report (Chinese): https://mp.weixin.qq.com/s/K_tcNQD1yMmnxeTIiVr65g
 
