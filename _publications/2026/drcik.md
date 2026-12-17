@@ -1,12 +1,12 @@
 ---
 title:          "Dr-CiK: A Benchmark testing Deep Research for Context-Aided Forecasting"
-date:           2026-05-20 00:01:00 +0800
+date:           2026-12-17 00:01:00 +0800
 selected:       true
-# pub:            "Conference on Neural Information Processing Systems (NeurIPS)"
+pub:            "International Conference on Learning Representations (ICLR)"
 # pub_pre:        "Submitted to "
-pub_post:       'Under review.'
+# pub_post:       'Under review.'
 # pub_last:       ' <span class="badge badge-pill badge-publication badge-success">Spotlight</span>'
-pub_date:       "2026"
+pub_date:       "2027"
 
 cover:          /assets/images/covers/drcik_cover.png
 authors:

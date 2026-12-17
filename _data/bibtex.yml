@@ -202,11 +202,11 @@
   }
 
 2026-drcik: |-
-  @article{tang2026dr,
-    title={Dr-CiK: A Testbed for Foresight-Driven Agents},
-    author={Tang, Yihong and Williams, Andrew Robert and Ashok, Arjun and Zheng, Vincent Zhihao and Sun, Lijun and Drouin, Alexandre and Laradji, Issam H and Marcotte, {\'E}tienne and Zantedeschi, Valentina},
-    journal={arXiv preprint arXiv:2605.27904},
-    year={2026}
+  @inproceedings{tang2027drcik,
+    title={Dr-CiK: A Benchmark testing Deep Research for Context-Aided Forecasting},
+    author={Tang, Yihong and Williams, Andrew Robert and Ashok, Arjun and Zheng, Vincent Zhihao and Gupta, Shubham and Sun, Lijun and Drouin, Alexandre and Laradji, Issam H and Marcotte, {\'E}tienne and Zantedeschi, Valentina},
+    booktitle={International Conference on Learning Representations (ICLR)},
+    year={2027}
   }
 
 2026-bridge: |-
