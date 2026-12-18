@@ -104,9 +104,10 @@
 
 2025-e3ad: |-
   @inproceedings{tang2026e3ad,
-    title={E3AD: An Emotion-Aware Vision-Language-Action Model for Human-Centric End-to-End Autonomous Driving},
+    title={E3AD: An emotion-aware vision-language-action model for human-centric end-to-end autonomous driving},
     author={Tang, Yihong and Liao, Haicheng and Nie, Tong and He, Junlin and Qu, Ao and Chen, Kehua and Ma, Wei and Li, Zhenning and Sun, Lijun and Xu, Chengzhong},
-    booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+    booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+    pages={10610--10620},
     year={2026}
   }
 
@@ -130,9 +131,11 @@
 
 2025-sage: |-
   @inproceedings{nie2026steerable,
-    title={Steerable Adversarial Scenario Generation through Test-Time Preference Alignment},
+    title={Steerable adversarial scenario generation through test-time preference alignment},
     author={Nie, Tong and Mei, Yuewen and Tang, Yihong and He, Junlin and Sun, Jie and Shi, Haotian and Ma, Wei and Sun, Jian},
-    booktitle={International Conference on Learning Representations (ICLR)},
+    booktitle={International Conference on Learning Representations},
+    volume={2026},
+    pages={120964--121003},
     year={2026}
   }
 
@@ -221,7 +224,7 @@
   @inproceedings{nie2026preference,
     title={Preference-Guided Adversarial Policy Optimization for Long-Tail Robust Driving},
     author={Nie, Tong and Tang, Yihong and He, Junlin and Mei, Yuewen and Sun, Jie and Sun, Lijun and Ma, Wei and Sun, Jian},
-    booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+    booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
     year={2026}
   }
 
@@ -254,7 +257,8 @@
   @inproceedings{tang2026llmsynthor,
     title={LLMSynthor: Macro-Aligned Micro-Records Synthesis with Large Language Models},
     author={Tang, Yihong and Kong, Menglin and He, Junlin and Nie, Tong and Ma, Wei and Sun, Lijun},
-    booktitle={Proceedings of the ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)},
+    booktitle={Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V. 2},
+    pages={12102--12113},
     year={2026}
   }
 
