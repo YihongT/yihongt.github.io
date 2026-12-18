@@ -1,5 +1,5 @@
 ---
-title:          "Sparkle: Mastering Basic Spatial Capabilities in Vision Language Models Elicits Generalization to Composite Spatial Reasoning"
+title:          "Sparkle: Mastering Basic Spatial Capabilities in Vision Language Models Elicits Generalization to Spatial Reasoning"
 date:           2025-06-13 00:01:00 +0800
 selected:       true
 pub:            "Findings of Empirical Methods in Natural Language Processing (EMNLP) 2025 & IJCAI MKLM"

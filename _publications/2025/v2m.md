@@ -1,5 +1,5 @@
 ---
-title:          "Vision-to-Music Generation: A Survey"
+title:          "A Survey on Vision-to-Music Generation: Methods, Datasets, Evaluation, and Challenges"
 date:           2025-6-6 00:01:00 +0800
 selected:       false
 pub:            "26th International Society for Music Information Retrieval Conference (ISMIR)"

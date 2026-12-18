@@ -296,8 +296,8 @@
 
 2026-fars: |-
   @article{tang2026fars,
-    title={FARS: A fully automated research system deployed at scale},
-    author={Tang, Qiong and Sun, Tianxiang and Hu, Xiangkun and Liu, Xiangyang and Chen, Yiran and Shao, Yunfan and Li, Bobo and Lv, Changze and Xu, Cheng and Huang, Chengsong and others},
+    title={FARS: A Fully Automated Research System Deployed at Scale},
+    author={Tang, Qiong and Sun, Tianxiang and Hu, Xiangkun and Liu, Xiangyang and Chen, Yiran and Shao, Yunfan and Li, Bobo and Lv, Changze and Xu, Cheng and Huang, Chengsong and Li, Chunyang and Xue, Dizhan and Bai, Hao and Duan, Haodong and Guo, Hengquan and He, Hongyang and Chen, Hongyi and Shen, Hui and Yuan, Jiahao and Sun, Jiankai and Cheng, Jikang and Xu, Jinfeng and Tong, Jingqi and Chen, Jingye and Liu, Jinxiu and Leng, Jixuan and Yu, Junchi and Jiang, Kaixun and Xiang, Kun and Yao, Kunpeng and Feng, Lang and Yuan, Liangqi and Gao, Longsen and Li, Meng and Jia, Qi and Sun, Qiushi and Ding, Shengyuan and Gong, Shizhan and Zhong, Siru and Zhang, Terry Jingchen and Gu, Tianle and Liang, Tianyi and Liu, Weijie and Yang, Weikai and Fei, Weizhi and Wang, Xin and Liu, Xinpeng and Ding, Xuanwen and Tang, Yihong and Wang, Yuanli and Jiang, Yukun and Yang, Yuming and He, Zhengbao and Chen, Zhikai and Xu, Zhikun and Li, Zhuang and Huang, Zihao},
     journal={arXiv preprint arXiv:2606.31651},
     year={2026}
   }
