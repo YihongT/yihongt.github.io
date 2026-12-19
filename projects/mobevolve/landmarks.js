@@ -80,12 +80,19 @@ function buildMontreal({
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.font = "bold 152px Arial";
+    if (bg === "transparent") {
+      ctx.shadowColor = "#ff1b16";
+      ctx.shadowBlur = 12;
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = "#981522";
+      ctx.strokeText(label, 256, 103, 474);
+    }
     ctx.fillText(label, 256, 103, 474);
     const map = new T.CanvasTexture(canvas);
     map.colorSpace = T.SRGBColorSpace;
     const mesh = new T.Mesh(
       new T.PlaneGeometry(w, h),
-      new T.MeshBasicMaterial({ map }),
+      new T.MeshBasicMaterial({ map, transparent: bg === "transparent" }),
     );
     mesh.position.set(x, y, z);
     world.add(mesh);
@@ -565,10 +572,403 @@ function buildMontreal({
       cyl(a, 0.97, b, 0.1, 0.94, slate);
     }
     bridge(36);
-    return wheel(8.1, 10.7);
+    attractions.push(wheel(8.1, 10.7));
+    return (t, day) => attractions.forEach((update) => update(t, day));
   }
+  const attractions = [];
+  function germain(x, z) {
+    const ink = 0x213248,
+      aqua = 0x00a5bb,
+      gold = 0xffc413,
+      rose = 0xf72771,
+      leaf = 0x00b66c,
+      violet = 0x9148c0;
+    const bands = [
+      [aqua, leaf, gold, rose, violet, aqua, leaf, gold],
+      [gold, leaf, aqua, leaf, rose, gold, violet, rose],
+      [rose, aqua, leaf, gold, leaf, aqua, gold, rose],
+      [aqua, violet, rose, gold, leaf, gold, rose, aqua],
+      [leaf, aqua, violet, rose, gold, rose, aqua, leaf],
+      [violet, rose, gold, leaf, aqua, violet, rose, aqua],
+      [rose, gold, rose, aqua, violet, rose, gold, leaf],
+    ];
+    box(x, 7, z, 6.4, 13.6, 5.2, ink);
+    for (let i = -3; i <= 3; i++) {
+      box(x + i * 0.85, 7, z - 2.63, 0.78, 12.68, 0.12, 0x80909d);
+      for (let j = 0; j < 13; j++)
+        pane(
+          x + i * 0.85,
+          1.67 + j * 0.95,
+          z - 2.704,
+          0.59,
+          0.07,
+          true,
+          "home",
+        );
+    }
+    for (let i = 0; i < 8; i++) {
+      const a = x - 2.8 + i * 0.8;
+      pane(a, 1, z + 2.62, 0.69, 0.08, true, "market");
+      for (let j = 0; j < 7; j++) {
+        const y = 2.05 + j * 1.72,
+          c = bands[j][i];
+        for (const offset of [-0.17, 0.17])
+          box(a, y + offset, z + 2.62, 0.59, 0.36, 0.08, 0x567693);
+        pane(a, y, z + 2.67, 0.59, 0.08, true, "home");
+        pane(a, y + 0.85, z + 2.62, 0.727, 0.08, true, "home");
+        for (const s of [-1, 1]) {
+          box(a + s * 0.345, y, z + 2.78, 0.11, 1.18, 0.36, c);
+          box(
+            a,
+            y + s * 0.535,
+            z + 2.78,
+            0.61,
+            0.11,
+            0.36,
+            s === 1 ? c : bands[j][(i + 1) % 8],
+          );
+        }
+        box(a, y, z + 2.732, 0.6, 0.036, 0.045, ink);
+      }
+    }
+    for (const s of [-1, 1]) {
+      for (let i = 0; i < 6; i++) {
+        const b = z + (i - 2.5) * 0.86;
+        for (let j = 0; j < 7; j++) {
+          const y = 2.32 + j * 1.72;
+          box(
+            x + s * 3.209,
+            y,
+            b,
+            0.05,
+            1.72,
+            0.86,
+            i === 5
+              ? bands[j][s === 1 ? 7 : 0]
+              : (i + j) % 2
+                ? 0x637380
+                : 0xb9cbd1,
+          );
+          box(x + s * 3.25, y, b, 0.06, 1.72, 0.37, ink);
+        }
+      }
+    }
+    box(x, 1.46, z + 3.09, 5.3, 0.16, 1.04, ink);
+    glow(x, 1.37, z + 3.58, 5.15, 0.06, 0.06, 0xffdf88);
+    sign(x, 1.52, z + 3.64, 2.65, 0.51, "Le Germain", "#142535", "#fff7db");
+    box(x, 13.65, z, 6.66, 0.21, 5.49, trim);
+    glow(x, 13.51, z + 2.74, 6.28, 0.06, 0.08, 0xffedc1);
+    box(x, 14.94, z, 6.47, 2.4, 5.25, 0x77afb9);
+    for (const s of [-1, 1]) {
+      for (let i = -5; i <= 5; i++)
+        box(x + i * 0.64, 14.94, z + s * 2.65, 0.065, 2.4, 0.08, metal);
+      for (let i = -4; i <= 4; i++)
+        box(x + s * 3.25, 14.94, z + i * 0.65, 0.08, 2.4, 0.065, metal);
+    }
+    for (const y of [13.83, 14.97, 16.12])
+      box(x, y, z, 6.58, 0.11, 5.39, metal);
+    box(x, 16.31, z - 0.62, 3.55, 0.39, 2.1, slate);
+  }
+
+  function palais(x, z) {
+    const panels = [
+      0x0094d0, 0x00b9bf, 0x87c548, 0xffce18, 0xff9434, 0xd51e74, 0xd51e74,
+      0x735bc0, 0x189ad1, 0x30c8be, 0xffc012, 0xf33a72, 0xe62e48, 0xffbb18,
+      0x97ce4a, 0x00aebd,
+    ];
+    box(x, 2.25, z - 0.7, 8.9, 4.1, 5.95, 0xb4c7ce);
+    box(x, 0.79, z + 2.49, 8.84, 1.14, 0.54, glass);
+    for (let i = -5; i <= 5; i++) {
+      pane(x + i * 0.78, 0.83, z + 2.78, 0.69, 0.07, true, "market");
+      if (i % 2 === 0) cyl(x + i * 0.78, 0.83, z + 3.41, 0.145, 1.12, trim);
+    }
+    box(x, 1.38, z + 2.93, 9.28, 0.16, 1.84, slate);
+    sign(
+      x,
+      1.45,
+      z + 3.87,
+      5.75,
+      0.51,
+      "Palais des congrès de Montréal",
+      "#1f3442",
+      "#fcfdfc",
+    );
+    glow(x, 1.28, z + 3.71, 9.01, 0.055, 0.06, 0xffedbd);
+    const curtain = new T.InstancedMesh(
+      new T.BoxGeometry(),
+      new T.MeshBasicMaterial(),
+      120,
+    );
+    const tint = new T.Color();
+    let n = 0;
+    for (const side of [0, -1, 1]) {
+      const count = side ? 7 : 16;
+      for (let i = 0; i < count; i++) {
+        const a = x + (side ? side * 4.56 : (i - 7.5) * 0.57),
+          b = z + (side ? 3.415 - i * 0.57 : 3.7);
+        const color = panels[(side ? i * 3 + (side > 0 ? 5 : 1) : i) % 16];
+        for (let j = 0; j < 4; j++) {
+          temp.position.set(a, 1.83 + 0.74 * j, b);
+          temp.rotation.set(0, 0, 0);
+          temp.scale.set(side ? 0.08 : 0.55, 0.72, side ? 0.55 : 0.08);
+          temp.updateMatrix();
+          curtain.setMatrixAt(n, temp.matrix);
+          curtain.setColorAt(
+            n++,
+            tint.set(color).multiplyScalar([0.67, 1, 0.82, 1.12][j]),
+          );
+        }
+        box(a, 2.94, b, side ? 0.06 : 0.57, 2.97, side ? 0.57 : 0.06, metal);
+        box(
+          a + (side ? 0 : -0.275),
+          2.94,
+          b + (side ? -0.275 : 0),
+          side ? 0.14 : 0.034,
+          2.97,
+          side ? 0.034 : 0.14,
+          slate,
+        );
+      }
+    }
+    world.add(curtain);
+    attractions.push((t, day) =>
+      curtain.material.color.setScalar(0.69 + 0.31 * day),
+    );
+    box(x, 4.48, z, 9.32, 0.17, 7.71, trim);
+    box(x, 4.59, z, 8.97, 0.09, 7.34, 0x92a7ac);
+    box(x, 4.75, z - 1.19, 7.4, 0.3, 3.63, 0x77a67e);
+    for (let i = -3; i <= 3; i++)
+      box(x + i, 4.76, z + 1.92, 0.84, 0.35, 1.53, 0xcadce1);
+    stairs(x, z + 4.64, 5.1, 0.35, 1.74, 3);
+  }
+
+  function mill(x, z) {
+    const brick = 0xac6147;
+    box(x, 2.67, z - 1.51, 7.59, 4.88, 3.95, brick);
+    box(x, 5.13, z - 1.51, 7.86, 0.24, 4.19, stone);
+    for (let i = 0; i < 6; i++) {
+      const a = x + (i - 2.5) * 1.24;
+      for (const b of [0.83, 2.04]) {
+        cyl(a, 2.49, z + b, 1.31, 4.62, 0xe3ceb0);
+        cyl(a, 4.77, z + b, 1.36, 0.14, stone);
+      }
+      for (let j = 0; j < 3; j++)
+        pane(a, 1.3 + j * 1.25, z - 3.51, 0.83, 0.1, false, "office");
+    }
+    box(x, 5.04, z + 1.4, 7.62, 0.52, 1.09, stone);
+    box(x - 2.71, 5.69, z - 1.38, 1.87, 1.42, 2.88, brick);
+    for (let i = -3; i <= 3; i++) {
+      const a = x + i * 1.1;
+      beam([a, 5.3, z + 1.5], [a, 9.24, z + 1.5], 0.07, slate);
+      beam([a, 5.2, z - 1.39], [a, 9.18, z + 1.5], 0.075, slate);
+    }
+    for (let i = 0; i < 3; i++) {
+      const y = 8.57 - i * 1.29;
+      for (const s of [-1, 1])
+        box(x, y + s * 0.56, z + 1.5, 6.86, 0.068, 0.085, slate);
+      sign(
+        x,
+        y,
+        z + 1.58,
+        [6.98, 4.39, 5.95][i],
+        1.59,
+        ["FARINE", "FIVE", "ROSES"][i],
+        "transparent",
+        "#ff292b",
+      );
+    }
+  }
+
+  function laRonde(x, z) {
+    const blue = 0x164b85,
+      red = 0xec3934,
+      yellow = 0xffc421;
+    const count = 144,
+      track = [],
+      clock = [0],
+      distance = [0],
+      tau = 2 * Math.PI;
+    for (let i = 0; i <= count; i++) {
+      const a = (tau * i) / count;
+      const hill = (peak, k) => Math.exp(k * (Math.cos(a - peak) - 1));
+      const y =
+        1.23 +
+        5.57 * hill(4.11, 4.4) +
+        2.8 * hill(5.96, 6) +
+        1.89 * hill(1.58, 5);
+      const point = (r) => [
+        x + (4.04 + r) * Math.cos(a),
+        y,
+        z + (3.36 + r) * Math.sin(a),
+      ];
+      const p = new T.Vector3(...point(0));
+      track.push(p);
+      if (i) {
+        const prev = track[i - 1],
+          lift = a > 2.64 && a < 4.11;
+        const speed = lift
+          ? 2.9
+          : Math.sqrt(8.41 + 19.62 * Math.max(0, 6.8 - (p.y + prev.y) / 2));
+        const ds = p.distanceTo(prev);
+        distance.push(distance[i - 1] + ds);
+        clock.push(clock[i - 1] + ds / speed);
+        beam(prev.toArray(), p.toArray(), 0.16, red);
+        beam(
+          [prev.x, prev.y - 0.085, prev.z],
+          [p.x, p.y - 0.085, p.z],
+          0.084,
+          0xff4f19,
+          true,
+        );
+        for (const side of [-1, 1]) {
+          const edge = (j) => [
+            track[j].x + 0.23 * side * Math.cos((tau * j) / count),
+            track[j].y + 0.09,
+            track[j].z + 0.23 * side * Math.sin((tau * j) / count),
+          ];
+          beam(edge(i - 1), edge(i), 0.088, yellow);
+        }
+        if (i % 2 === 0) {
+          beam(point(-0.27), point(0.27), 0.086, red);
+          const [gx, gy, gz] = point(0.31);
+          glow(gx, gy, gz, 0.11, 0.105, 0.11, 0xffe39b);
+        }
+        if (i % 6 === 0) {
+          cyl(p.x, (y + 0.24) / 2, p.z, 0.16, y - 0.24, blue);
+          cyl(p.x, 0.36, p.z, 0.37, 0.24, stone);
+          if (y > 2.8) {
+            const foot = point(-0.94);
+            foot[1] = 0.3;
+            beam(foot, p.toArray(), 0.12, blue);
+          }
+          glow(p.x, y - 0.15, p.z, 0.22, 0.12, 0.22, 0xffbf52);
+        }
+      }
+    }
+
+    const train = new T.InstancedMesh(
+      new T.BoxGeometry(),
+      new T.MeshStandardMaterial(),
+      15,
+    );
+    train.frustumCulled = false;
+    train.material.emissive.set(0x511808);
+    world.add(train);
+    for (let i = 0; i < 15; i++)
+      train.setColorAt(i, new T.Color([0xff4d24, 0xffe42c, 0x142749][i % 3]));
+    const a = x - 0.41,
+      b = z + 0.16;
+    cyl(a, 4.77, b, 0.51, 8.9, trim);
+    for (let j = 0; j < 4; j++) {
+      const dx = 0.29 * Math.cos((j * Math.PI) / 2),
+        dz = 0.29 * Math.sin((j * Math.PI) / 2);
+      box(a + dx, 4.77, b + dz, 0.13, 8.9, 0.13, red);
+      for (let k = 0; k < 12; k++)
+        glow(
+          a + 1.24 * dx,
+          1.24 + k * 0.66,
+          b + 1.24 * dz,
+          0.085,
+          0.33,
+          0.085,
+          k % 2 ? 0xff3733 : 0xffca45,
+        );
+    }
+    cyl(a, 9.32, b, 0.94, 0.48, red);
+    glow(a, 9.63, b, 0.66, 0.22, 0.66, 0xffdf57);
+    const ride = new T.Group();
+    world.add(ride);
+    for (const [r, h, y, c] of [
+      [0.88, 0.25, 0, red],
+      [0.78, 0.38, 0.27, blue],
+      [0.85, 0.1, 0.53, yellow],
+    ]) {
+      const ring = new T.Mesh(
+        new T.CylinderGeometry(r, r, h, 12),
+        new T.MeshStandardMaterial({
+          color: c,
+          emissive: y === 0.53 ? 0xffa82c : 0x160612,
+        }),
+      );
+      ring.position.y = y;
+      ride.add(ring);
+    }
+    box(x + 1.59, 0.76, z + 0.25, 1.83, 0.99, 2.41, 0xf4b55b);
+    cap(x + 1.59, 1.79, z + 0.25, 2.23, 1.16, 2.83, red);
+    for (const s of [-1, 1]) tree(x + s * 2.07, z - 1.55, 0.55);
+    const seats = new T.InstancedMesh(
+      new T.BoxGeometry(),
+      new T.MeshStandardMaterial({ color: 0xffbc19, emissive: 0x451f03 }),
+      12,
+    );
+    for (let i = 0; i < 12; i++) {
+      const theta = (tau * i) / 12;
+      temp.rotation.set(0, theta, 0);
+      temp.scale.set(0.32, 0.21, 0.32);
+      temp.position.set(0.85 * Math.sin(theta), 0.04, 0.85 * Math.cos(theta));
+      temp.updateMatrix();
+      seats.setMatrixAt(i, temp.matrix);
+    }
+    ride.add(seats);
+    const pos = new T.Vector3(),
+      dir = new T.Vector3(),
+      offset = new T.Vector3();
+    attractions.push((t) => {
+      const elapsed = Math.min(14, Math.max(0, t - 8));
+      const cycle = (elapsed / 1.4) % 1;
+      const fall = Math.min(1, Math.max(0, (cycle - 0.69) / 0.23));
+      const drop = fall < 0.8 ? 1.25 * fall * fall : 1 - 5 * (1 - fall) ** 2;
+      const height = T.MathUtils.smoothstep(cycle, 0, 0.57) - drop;
+      ride.position.set(a, 0.67 + 7.72 * height, b);
+      ride.rotation.y = tau * cycle;
+      const time = ((elapsed % 2) * clock[count]) / 2;
+      let k = 1;
+      while (k < count && clock[k] < time) k++;
+      const lead =
+        distance[k - 1] +
+        ((distance[k] - distance[k - 1]) * (time - clock[k - 1])) /
+          (clock[k] - clock[k - 1]);
+      for (let i = 0; i < 5; i++) {
+        const d = (lead + distance[count] - 0.52 * i) % distance[count];
+        let j = 1;
+        while (j < count && distance[j] < d) j++;
+        pos.lerpVectors(
+          track[j - 1],
+          track[j],
+          (d - distance[j - 1]) / (distance[j] - distance[j - 1]),
+        );
+        dir.subVectors(track[j], track[j - 1]);
+        temp.rotation.set(
+          0,
+          -Math.atan2(dir.z, dir.x),
+          Math.atan2(dir.y, Math.hypot(dir.x, dir.z)),
+          "YXZ",
+        );
+        for (let m = 0; m < 3; m++) {
+          temp.position
+            .copy(pos)
+            .add(
+              offset
+                .set(0, 0.255 + 0.139 * m, 0)
+                .applyQuaternion(temp.quaternion),
+            );
+          if (m === 0) temp.scale.set(0.48, 0.23, 0.61);
+          else if (m === 1) temp.scale.set(0.48, 0.089, 0.62);
+          else temp.scale.set(0.27, 0.22, 0.44);
+          temp.updateMatrix();
+          train.setMatrixAt(i * 3 + m, temp.matrix);
+        }
+      }
+      train.instanceMatrix.needsUpdate = true;
+    });
+  }
+
   hill();
   return {
+    germain,
+    palais,
+    laRonde,
+    mill,
     waterfront,
     oratory,
     notreDame,

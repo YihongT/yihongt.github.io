@@ -272,7 +272,8 @@
   for (const z of zs)
     for (let x = -42; x <= 42; x += 12) {
       const side = z === 33 || z === 7 ? -1 : 1;
-      lamp(x, z + side * 1.27, 0, -side);
+      const offset = x === -18 && z === 7 ? -3.04 : 0;
+      lamp(x + offset, z + side * 1.27, 0, -side);
     }
   const homes = [],
     work = [],
@@ -333,10 +334,16 @@
       if (j === 0 && (i === 1 || i === 2)) continue;
       const park = (j === 4 && (i === 3 || i === 5)) || (j === 1 && i === 6);
       const campus = j === 1 && (i === 1 || i === 5);
+      const mill = j === 2 && i === 0,
+        parkRide = j === 4 && i === 6;
       const cbd =
-        (j === 1 && i >= 2 && i <= 4) || (j === 0 && (i === 3 || i === 5));
+        mill ||
+        (j === 1 && i >= 2 && i <= 4) ||
+        (j === 0 && (i === 3 || i === 5));
       const shop =
-        (j === 2 && (i === 2 || i === 4 || i === 5)) || (j === 1 && i === 7);
+        parkRide ||
+        (j === 2 && (i === 2 || i === 4 || i === 5)) ||
+        (j === 1 && i === 7);
       const list = campus ? schools : park || shop ? other : cbd ? work : homes;
       const special =
         (j === 0 && (i === 0 || i === 7)) ||
@@ -364,7 +371,12 @@
       }
       if (!special) list.push([x, z, park]);
       box(x, 0.13, z, 9.45, 0.26, 9.45, 0xe7e3d9);
-      if (j === 0 && i === 0) mtl.oratory(x, z);
+      if (mill) mtl.mill(x, z);
+      else if (parkRide) mtl.laRonde(x, z);
+      else if (j === 1 && i === 2) mtl.germain(x, z - 1.05);
+      else if (j === 2 && i === 2) mtl.palais(x, z);
+      else if (j === 0 && i === 3) mtl.downtown(x, z, 2);
+      else if (j === 0 && i === 0) mtl.oratory(x, z);
       else if (j === 0 && i === 7) mtl.stadium(x, z);
       else if (j === 0 && i === 5) mtl.mila(x, z);
       else if (j === 1 && i === 1) mtl.campus(x, z);
@@ -440,7 +452,7 @@
         tree(x - 4.08 * s, z - 3.95, 0.71);
       }
     }
-  const turnWheel = mtl.waterfront();
+  const updateAttractions = mtl.waterfront();
   const metro = montrealMetro(T, model, put, colors);
   world.add(metro.scene);
   let underground = false,
@@ -564,9 +576,22 @@
     ["Pont Jacques-Cartier", 36, 7.5, 14, 3, 0.98],
     ["Habitat 67", -23, 9, 27, 4, 0.38],
     ["Stade olympique", 42, 16.9, -23, 6, -0.48],
-    ["Centre-ville", -10, 24.5, -11, 10, 0.53],
+    ["Centre-ville", -10, 24.5, -11, 10, 0.53, 0.45, 0.7],
+    ["Le Germain", -18, 17.55, -12.05, 8.2, -0.24, 0.563, 0.983],
+    ["Palais des congrès", -18, 5.6, 1, 2.65, 0.24, 0.425, 1.53],
+    ["La Ronde", 30, 10.85, 27, 4.5, 0.115, 0.48, 1.345],
+    ["Farine Five Roses", -42, 9.6, 1, 4.5, 0.28, 0.34, 1.24],
   ];
   const explore = get("landmark");
+  const overviewLabels = new Set([
+    "McGill",
+    "Mila",
+    "Notre-Dame",
+    "Vieux-Port",
+    "Oratoire Saint-Joseph",
+    "Le Germain",
+    "La Ronde",
+  ]);
   const labels = places.map(([text, x, y, z], i) => {
     explore.add(new Option(text, i + 1));
     const el = document.createElement("button");
@@ -619,12 +644,7 @@
         !!+explore.value ||
         model.clientWidth < 640 ||
         underground ||
-        i === 0 ||
-        i === 10 ||
-        i === 8 ||
-        i === 9 ||
-        i === 6 ||
-        i === 7 ||
+        !overviewLabels.has(el.textContent) ||
         a < half ||
         a > model.clientWidth - half ||
         b < 28 ||
@@ -641,17 +661,17 @@
   }
   function focusPlace() {
     cancelAnimationFrame(anim);
-    const p = places[+explore.value - 1];
+    const [name, x, , z, height, angle, pitch = 0.45, scale = 1] =
+      places[+explore.value - 1] ?? [];
     const start = [cx, cy, cz, yaw, tilt, zoom],
-      end = p
+      end = name
         ? [
-            p[1],
-            p[4],
-            p[3],
-            p[5],
-            0.45,
-            (model.clientWidth < 640 ? 5 : 3.26) *
-              (p[0] === "Centre-ville" ? 0.7 : 1),
+            x,
+            height,
+            z,
+            angle,
+            pitch,
+            Math.min(7, (model.clientWidth < 640 ? 5 : 3.26) * scale),
           ]
         : defaults;
     const begin = performance.now(),
@@ -880,7 +900,7 @@
       Math.min(1, (Math.sin(((t - 6) * Math.PI) / 12) + 0.25) * 2.1),
     );
     illuminate(day);
-    turnWheel(t, day);
+    updateAttractions(t, day);
     beams.material.opacity = 0.68 * (1 - day);
     for (const m of movingParts) m.count = 0;
     const riders = [];
