@@ -163,8 +163,7 @@ const signs=[];
 function sign(g,url,y){const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),tex=new T.CanvasTexture(c);
  const plate=()=>{x.clearRect(0,0,160,160);x.fillStyle='#fff';x.beginPath();const r=30;x.moveTo(r,4);x.arcTo(156,4,156,156,r);x.arcTo(156,156,4,156,r);x.arcTo(4,156,4,4,r);x.arcTo(4,4,156,4,r);x.fill();};plate();
  if(url){const im=new Image();im.onload=()=>{plate();const k=Math.min(112/im.width,112/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,80-w/2,80-h/2,w,h);tex.needsUpdate=true;};im.src=url;}
- const sp=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true}));sp.position.set(0,y,0);sp.scale.setScalar(7.5);g.add(sp);signs.push(sp);
- add(g,new T.CylinderGeometry(.14,.14,y,6),mat.wood,0,y/2,0);return sp;}
+ const sp=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true}));sp.position.set(0,y,0);sp.scale.setScalar(5.5);g.add(sp);signs.push(sp);return sp;}
 function lump(r,s,sy){const g=new T.SphereGeometry(r,14,10),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+Math.sin(x*4.6/r+s)*Math.cos(z*4.2/r+s*1.7)*.16+Math.sin(y*6.2/r+s)*.08;p.setXYZ(i,x*k,y*k*(sy||1),z*k);}g.computeVertexNormals();return g;}
 const islandTop=(r,d)=>r*.36*Math.sqrt(Math.max(0,1-(d/r)*(d/r)))+.3;
 const bumps=(nx,nz,s)=>Math.sin(nx*3.3+s)*Math.cos(nz*2.9+s*1.7)*.15+Math.sin(nx*7.1+nz*5.3+s*2.3)*.06+Math.sin(nz*11.3-nx*9.1+s)*.025;
@@ -176,15 +175,259 @@ function islandGeo(r,s){const g=new T.SphereGeometry(r,44,22),p=g.attributes.pos
   p.setXYZ(i,x*k,yy,z*k); const hh=yy+n*5;
   if(hh<-.4) col.push(.50,.44,.34); else if(hh<1.6) col.push(.90,.82,.63); else{const m=Math.min(1,(hh-1.6)/(r*.2));col.push(.42-.1*m,.58-.08*m,.30-.06*m);}}
  g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals();return g;}
-function pine(g,x,z,r,s){const y=islandTop(r,Math.hypot(x,z))-.3;(g.userData.obs=g.userData.obs||[]).push([x,z,s]);   /* noted, so the cats walk round it */
+function pine(g,x,z,r,s,height=islandTop(r,Math.hypot(x,z))){const y=height-.3;(g.userData.obs=g.userData.obs||[]).push([x,z,s]);   /* noted, so the cats walk round it */
  add(g,new T.CylinderGeometry(.18*s,.26*s,2.2*s,6),mat.wood,x,y+1.1*s,z);
  for(let i=0;i<3;i++)add(g,new T.ConeGeometry((1.7-i*.42)*s,2.5*s,9),mat.pine,x,y+(2.6+i*1.5)*s,z);}
 
+/* Small, static landmarks. Work in metres above the hill, facing +Z.
+   Batch the coloured parts once so the windows, columns and cables don't
+   each cost a draw call. The glass gets its own light at dusk. */
+const masonry=P(0xffffff,{vertexColors:true}),windows=P(0x638fa3,{shininess:36});
+function landmark(g,d,yaw,build){
+ const stone=0xeee3ca, ivory=0xfff7e6, copper=0x40847a, brick=0xb74837, slate=0x34475b;
+ const parts=new Map();
+ function piece(geo,color,x,y,z){
+  const material=color===windows?windows:masonry;
+  if(!parts.has(material))parts.set(material,{positions:[],normals:[],colors:[],indices:[]});
+  const {positions,normals,colors,indices}=parts.get(material),offset=positions.length/3;
+  const {position,normal}=geo.attributes,c=color===windows?null:new T.Color(color);
+  for(let i=0;i<position.count;i++){
+   positions.push(position.getX(i)+x,position.getY(i)+y,position.getZ(i)+z);
+   normals.push(normal.getX(i),normal.getY(i),normal.getZ(i));
+   if(c)colors.push(c.r,c.g,c.b);
+  }
+  if(geo.index)for(const i of geo.index.array)indices.push(offset+i);
+  else for(let i=0;i<position.count;i++)indices.push(offset+i);
+ }
+ const block=(c,x,y,z,w,h,b)=>piece(new T.BoxGeometry(w,h,b),c,x,y,z);
+ const drum=(c,x,y,z,r,h,n=16)=>piece(new T.CylinderGeometry(r,r,h,n),c,x,y,z);
+ const cap=(c,x,y,z,r,h)=>piece(new T.SphereGeometry(r,20,7,0,Math.PI*2,0,Math.PI/2).scale(1,h/r,1),c,x,y,z);
+ function rod(c,r,a,b,n=6){
+  const start=new T.Vector3(...a),v=new T.Vector3(...b).sub(start),mid=start.addScaledVector(v,.5);
+  const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),v.clone().normalize());
+  piece(new T.CylinderGeometry(r,r,v.length(),n).applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(q)),c,mid.x,mid.y,mid.z);
+ }
+ function gable(c,w,y,h,depth){
+  const s=new T.Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(0,h);
+  piece(new T.ExtrudeGeometry(s,{depth,bevelEnabled:false}),c,0,y,-depth/2);
+ }
+ function columns(count,width,z,base,h,r){
+  for(let i=0;i<count;i++)drum(ivory,width*(i/(count-1)-.5),base+h/2,z,r,h,8);
+ }
+ function steps(s,w,z){
+  for(let i=0;i<3;i++)block(i===1?0xb0a48f:0xd4c8b3,0,-.15-i*.19,s*(z+.16+i*.33),w+i*.23,1.23,.36);
+ }
+ function plaque(text,x,y,z,w,h,bg){
+  const map=canvasTex(512,128,ctx=>{
+   ctx.fillStyle=bg;ctx.fillRect(0,0,512,128);ctx.fillStyle='#fff';
+   ctx.font='bold 108px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,68,490);
+  });
+  add(model,new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}),x,y,z);
+ }
+ const model=new T.Group();model.rotation.y=yaw;model.position.y=islandTop(d.r,0);g.add(model);
+ const top=build({block,drum,cap,rod,gable,columns,steps,plaque,piece,stone,ivory,copper,brick,slate});
+ for(const [material,b] of parts){
+  const geo=new T.BufferGeometry();
+  geo.setIndex(b.indices);
+  for(const key of ['position','normal','color'])if(b[key+'s'].length)geo.setAttribute(key,new T.Float32BufferAttribute(b[key+'s'],3));
+  add(model,geo,material);
+ }
+ return model.position.y+top;
+}
+
+const sides=[-1,1];
+function olympicStadium({piece,block,rod,ivory,slate}){
+ // The oval bowl and radial ribs sit under the inclined Montréal Tower.
+ const cx=1.5;
+ piece(new T.CylinderGeometry(5.2,4,3,32).scale(1,1,.76),slate,cx,.25,0);
+ piece(new T.CylinderGeometry(5.4,5.2,.42,32).scale(1,1,.76),ivory,cx,1.9,0);
+ piece(new T.SphereGeometry(5.1,32,6,0,Math.PI*2,0,Math.PI/2).scale(1,.33,.76),0xd6dedb,cx,2,0);
+ for(let i=0;i<24;i++){
+  const a=i*Math.PI/12,x=Math.sin(a),z=.76*Math.cos(a);
+  rod(ivory,.13,[cx+4.5*x,-.6,4.5*z],[cx+5.4*x,2,5.4*z]);
+  rod(ivory,.09,[cx+5.4*x,2,5.4*z],[cx+2.6*x,3.47,2.6*z]);
+ }
+ const tower=new T.Shape();
+ tower.moveTo(-6.6,-1.6);tower.lineTo(-3.4,-1.6);tower.quadraticCurveTo(-4,5,-.45,10.45);
+ tower.lineTo(-2.85,10.45);tower.quadraticCurveTo(-6.5,5,-6.6,-1.6);
+ piece(new T.ExtrudeGeometry(tower,{depth:2.3,bevelEnabled:false}),ivory,0,0,-1.15);
+ for(const s of sides){
+  rod(windows,.19,[-5.42,.2,s*1.14],[-4.52,5.3,s*1.14]);
+  rod(windows,.19,[-4.52,5.3,s*1.14],[-2.52,9.1,s*1.14]);
+  for(let i=0;i<4;i++)rod(ivory,.079,[-1.2,9.75,s*.75],[.7+i*1.55,3.61-i*.22,s*(.55+i*.32)]);
+ }
+ block(windows,-1.64,10.15,0,2.55,.68,2.55);block(ivory,-1.58,10.68,0,2.95,.43,2.86);
+ return 11;
+}
+
+function mileEx({block,plaque,slate,brick,ivory},mila){
+ // Neighbours on Saint-Urbain, seen from the street (6666) and courtyard (6650).
+ const charcoal=0x352e38,red=0xcc4435;
+ for(const s of sides){
+  const x=s*(mila?2.92:2.38),w=mila?4.65:4.8,h=mila?5.9:6.9;
+  block(charcoal,x,(h-1.6)/2,0,w,h+1.6,4);
+  for(let i=0;i<(mila?4:5);i++){
+   const y=h-.82-i*1.21;
+   block(windows,x,y,0,w+.055,.62,4.1);
+   for(const u of [-1.12,0,1.12])block(charcoal,x+u,y,0,.055,.63,4.14);
+   if(!mila&&s===1)block(red,x,y+.58,0,w+.08,.58,4.1);
+  }
+  block(slate,x,h,0,w+.16,.16,4.14);
+ }
+ if(mila){
+  block(brick,0,2,0,1.3,6.5,2.4);
+  block(windows,-2.8,.57,2.04,2.84,1.93,.12);
+  block(slate,-2.8,.57,2.12,.12,1.93,.12);
+  block(charcoal,2.36,1.96,2.06,3.32,1.03,.12);
+  plaque('Mila',2.36,1.96,2.135,3.2,.96,'#352e38');
+  block(ivory,-2.8,1.63,2.31,3.4,.16,.83);
+ }else{
+  block(charcoal,-2.92,3,0,.61,8.7,4.4);
+  block(red,1.2,1.6,2.19,3.55,1.28,.79);
+  block(slate,-2.85,1.71,2.51,4.5,.2,1.3);
+ }
+ return mila?6:7.4;
+}
+
+const LANDMARKS={
+ McGill({block,drum,cap,columns,steps,gable,stone,ivory,copper,slate}){
+  // McCall MacBain Arts Building
+  block(0xc5baaa,0,1,0,10.6,5,3.62);gable(copper,11,3.5,1.26,4);
+  for(const s of sides){
+   for(const x of [-4.5,-3.48,-2.46,2.46,3.48,4.5])
+    for(const y of [1.03,2.56])block(windows,x,y,s*1.81,.53,.95,.11);
+   block(stone,0,1.28,s*2,4.14,5.18,.54);
+   block(slate,0,1.7,s*2.28,2.95,2.6,.08);
+   columns(4,3.48,s*2.73,.55,3.17,.19);
+   block(stone,0,-.11,s*2.58,4.32,1.43,1.43);steps(s,3.6,3.29);
+   block(stone,0,2.19,s*2.26,3.7,.16,.16);
+   block(ivory,0,3.74,s*2.55,4.57,.38,1.16);
+  }
+  gable(stone,4.64,3.93,1.14,6.22);
+  drum(stone,0,5,0,1.29,1.34,8);drum(slate,0,6.24,0,.91,1.25,8);
+  for(let i=0;i<8;i++)drum(ivory,Math.sin(i*Math.PI/4)*.92,6.24,Math.cos(i*Math.PI/4)*.92,.13,1.32,6);
+  drum(ivory,0,6.91,0,1.19,.23,8);cap(copper,0,7,0,1.12,1.07);
+  drum(slate,0,8.65,0,.059,1.59,6);block(0xe32238,.71,9.02,0,1.39,.8,.09);
+  block(ivory,.71,9.02,0,.62,.8,.11);
+  return 9.45;
+ },
+ MIT({block,drum,cap,columns,steps,stone,ivory,slate}){
+  // Building 10, Killian Court
+  block(stone,0,1.19,0,10.7,5.52,3.6);
+  for(const s of sides){
+   block(slate,0,2.12,s*1.81,7.28,3.09,.13);
+   columns(10,7.19,s*2.48,.59,3.15,.2);
+   block(stone,0,-.21,s*2.34,8.1,1.65,1.46);steps(s,6.56,3.06);
+   block(0xb7aa95,0,3.59,s*2.37,7.91,.13,.81);
+   block(ivory,0,3.92,s*2.26,8.16,.58,1.41);
+   for(const x of [-4.83,-4.12,4.12,4.83])block(windows,x,2.12,s*1.81,.39,2.8,.09);
+  }
+  block(ivory,0,4.24,0,10.91,.25,3.92);
+  drum(stone,0,4.88,0,2.9,1.24,28);drum(ivory,0,5.52,0,3.13,.29,28);
+  drum(0xb7aa95,0,5.31,0,2.96,.14,28);cap(0xe7dfca,0,5.65,0,2.99,1.92);
+  return 7.58;
+ },
+ Mila(b){return mileEx(b,true);},
+ ServiceNow(b){return mileEx(b,false);},
+ HKU({block,cap,drum,rod,columns,brick,ivory,slate}){
+  // Main Building, with four corner turrets and a central clock
+  block(brick,0,1.13,0,10,5.08,3.48);
+  for(const s of sides){
+   block(windows,0,1.89,s*1.75,8.55,2.68,.12);
+   columns(11,8.5,s*1.91,.45,2.84,.12);
+   for(const y of [.46,1.86,3.37])block(ivory,0,y,s*1.88,9.68,.22,.43);
+   for(const x of [-4.62,4.62]){
+    drum(brick,x,1.75,s*1.56,.79,5.5,8);drum(ivory,x,4.4,s*1.56,.87,.35,8);
+    cap(slate,x,4.55,s*1.56,.82,.85);
+   }
+  }
+  block(brick,0,2.56,0,2.39,7.39,4.64);
+  for(const s of sides){
+   block(slate,0,1.41,s*2.34,1.39,2,.09);cap(slate,0,2.34,s*2.34,.7,.66);
+   rod(ivory,.79,[0,5.1,s*2.32],[0,5.1,s*2.41],20);
+   block(slate,0,5.33,s*2.43,.1,.54,.08);block(slate,.19,5.1,s*2.43,.46,.1,.08);
+  }
+  for(const y of [3.77,6.29])block(ivory,0,y,0,2.72,.31,4.83);
+  drum(ivory,0,6.98,0,1.04,1.13,8);cap(slate,0,7.49,0,1.22,1.04);
+  drum(0xe9ad43,0,8.73,0,.1,.69,6);
+  return 9.1;
+ },
+ PolyU({piece,block,ivory,slate}){
+  // Innovation Tower. Wrap each offset floor in a bowed white louvre.
+  block(slate,-.8,-.67,0,4.58,2.25,3.19);
+  for(let i=0;i<10;i++){
+   const t=i/9,x=1.55*t-.85,w=3.04+1.62*Math.sin(t*2.06),y=i*.91;
+   for(const rim of [false,true]){
+    const geo=new T.CylinderGeometry(1,1,rim?.41:1.13,18);
+    geo.scale(w+(rim?.24:0),1,2.35+(rim?.2:0));
+    const p=geo.attributes.position;
+    for(let j=0;j<p.count;j++){
+     const u=p.getX(j)/w;
+     p.setY(j,p.getY(j)+.52*u+.33*(u*u-1));
+    }
+    geo.computeVertexNormals();
+    piece(geo,rim?ivory:windows,x,y+(rim?.44:0),0);
+   }
+  }
+  return 9.5;
+ },
+ TuTu({block,ivory,slate}){
+  // A small studio with the yellow accent from the TuTu wordmark.
+  for(const s of sides){
+   const x=s*2.11,h=s<0?6:3.47;
+   block(ivory,x,(h-1.6)/2,0,4.2,h+1.6,4.1);
+   for(let i=0;i<(s<0?3:2);i++)block(windows,x,h-1.04-i*1.59,0,4.23,.91,4.17);
+   block(slate,x,h,0,4.47,.24,4.47);
+  }
+  block(0xffb914,-2.11,6.43,0,3.11,.65,2.36);
+  block(0xffb914,2.11,1.63,2.3,3.1,.21,1.11);
+  return 6.8;
+ },
+ BUPT({block,plaque,stone,ivory,slate}){
+  // Xitucheng main building, stone fins and recessed entrance
+  block(stone,0,1.5,0,10.4,5.98,3.28);
+  block(stone,0,2.48,0,6.4,7.94,4.04);
+  for(const s of sides){
+   for(let i=-5;i<=5;i++){
+    const center=Math.abs(i)<4;
+    for(let j=0;j<(center?4:3);j++)
+     block(windows,i*.93,1.14+j*1.22,s*(center?2.03:1.65),.61,.79,.1);
+    if(center)block(ivory,i*.93+.4,3.66,s*2.06,.17,3.98,.36);
+   }
+   block(slate,0,.56,s*2.16,5.9,2.1,.27);
+   for(let i=-3;i<=3;i++)block(stone,i,.56,s*2.54,.28,2.26,.53);
+   block(stone,0,1.76,s*2.43,6.73,.46,1.31);
+  }
+  block(ivory,0,6.46,0,6.68,.26,4.32);
+  plaque('北京邮电大学',0,5.96,2.05,5.24,.76,'#9d2c28');
+  return 6.6;
+ }
+};
+
 const BUILD={
- home(g,r){ add(g,new T.CylinderGeometry(.4,.65,6,8),mat.wood,2,8,0); add(g,lump(4.2,1),mat.maple,2,13.6,0); add(g,lump(2.8,2),mat.maple,4.9,11.3,1.5); add(g,lump(2.4,3),mat.maple,-.7,11.5,-1.6);
-  add(g,new T.SphereGeometry(1.7,14,10),mat.white,-5.5,6.4,2); add(g,new T.SphereGeometry(1.2,14,10),mat.white,-5.5,8.6,2); add(g,new T.SphereGeometry(.8,12,8),mat.white,-5.5,10.2,2);
-  add(g,new T.ConeGeometry(.18,.9,6),mat.orange,-5.5,10.2,2.9).rotation.x=Math.PI/2; add(g,new T.BoxGeometry(2.4,.35,12),mat.wood,0,1.1,-17.5);
-  pine(g,7,-5,r,1); pine(g,-3,7,r,.85); g.userData.obs.push([-5.5,2,1.9]); return 15; },                /* and round the snowman */
+ home(g,r,d){
+  const top=landmark(g,d,-2.16,olympicStadium);
+  add(g,new T.CylinderGeometry(.32,.54,5.6,8),mat.wood,1,7.1,-8);
+  add(g,lump(2.92,1),mat.maple,1,11.5,-8);add(g,lump(2,2),mat.maple,2.9,10.15,-7.6);add(g,lump(1.72,3),mat.maple,-.9,10.23,-8.1);
+  const snow=new T.Group();snow.position.set(-5.6,ground(d,-5.6,6.1)-.19,6.1);snow.rotation.y=-1.95;g.add(snow);
+  for(const [radius,y] of [[1.39,1],[.99,2.81],[.72,4.17]])add(snow,new T.SphereGeometry(radius,14,10),mat.white,0,y,0);
+  add(snow,new T.ConeGeometry(.18,.9,6),mat.orange,0,4.17,.88).rotation.x=Math.PI/2;
+  for(const x of [-.26,.26])add(snow,new T.SphereGeometry(.096,8,5),mat.ink,x,4.39,.64);
+  add(g,new T.BoxGeometry(2.4,.35,12),mat.wood,0,1.1,-17.5);
+  pine(g,8,-4.4,r,.95);pine(g,3.7,8.55,r,.8);g.userData.obs.push([-5.6,6.1,1.5],[1,-8,.58]);
+  return top;
+ },
+ place(g,r,d){
+  // Present the main façade to a boat arriving from the home port.
+  const yaw=Math.atan2(-d.x,-d.z)+.27;
+  const top=landmark(g,d,yaw,LANDMARKS[d.name]);
+  for(const s of sides){
+   const x=s*8.98*Math.cos(yaw),z=-s*8.98*Math.sin(yaw);
+   pine(g,x,z,r,s>0?.74:.88,ground(d,x,z));
+  }
+  sign(g,d.logo,top+3.62);
+  return top+3.62;
+ },
  reef(g,r){ for(let k=0;k<3;k++){const pts=[];for(let i=0;i<=12;i++){const u=i/12*2-1;pts.push(new T.Vector3(u*6.5,8.4+k*2.7+Math.sin(u*5.2)*.85,0));}add(g,new T.TubeGeometry(new T.CatmullRomCurve3(pts),60,.5,8),mat.red);}
   add(g,new T.CylinderGeometry(.2,.2,10,6),mat.wood,-6.5,8,0); add(g,new T.CylinderGeometry(.2,.2,10,6),mat.wood,6.5,8,0);
   for(let i=0;i<8;i++){const a=i/8*6.283+rnd();add(g,lump(1.8+rnd()*1.8,i,.7),mat.rock,Math.cos(a)*(20+rnd()*3),.1,Math.sin(a)*(20+rnd()*3));} pine(g,-5,-6,r,.9); pine(g,6,6,r,.8); return 16; },
@@ -221,12 +464,12 @@ const ISLES=[
  {id:'light',build:'light',game:'fog',x:150,z:165,r:13,name:'The Lighthouse',sub:'publication list',text:'Publications, newest first',href:CFG.pubsUrl||'/publications',go:'Read'}
 ];
 (CFG.places||[]).forEach((p,i)=>{const a=i*2.4,xy=POS[p.name]||[Math.sin(a)*400,Math.cos(a)*400];
- ISLES.push({id:'place'+i,build:p.kind==='school'?'school':'work',game:p.kind==='school'?'mines':'pairs',x:xy[0],z:xy[1],r:12.5,name:p.name,full:p.full,sub:p.date||'',text:[p.text,p.date].filter(Boolean).join(' · '),logo:p.logo});});
+ ISLES.push({id:'place'+i,build:Object.prototype.hasOwnProperty.call(LANDMARKS,p.name)?'place':p.kind==='school'?'school':'work',game:p.kind==='school'?'mines':'pairs',x:xy[0],z:xy[1],r:12.5,name:p.name,full:p.full,sub:p.date||'',text:[p.text,p.date].filter(Boolean).join(' · '),logo:p.logo});});
 const TARGETS=ISLES.slice(1), LIFT=1.5, lbls=$('seaLabels');
 ISLES.forEach((d,i)=>{const g=new T.Group();g.position.set(d.x,LIFT,d.z);d.seed=d.x*.01+i*1.7;add(g,islandGeo(d.r,d.seed),mat.land);d.top=BUILD[d.build](g,d.r,d);d.obs=g.userData.obs||[];scene.add(g);d.g=g;d.lit=false;d.won=false;d.pop=0;
  d.fire=glow(g,0,d.top+2.5,0,34,0xffc76a);
  d.mark=new T.Sprite(new T.SpriteMaterial({map:pillarTex,color:0xfff3d6,transparent:true,opacity:0,depthWrite:false,fog:false}));d.mark.center.set(.5,0);d.mark.position.set(0,d.top,0);d.mark.scale.set(16,170,1);g.add(d.mark);
- d.el=document.createElement('div');d.el.className='sea-lbl';const b=document.createElement('b');b.textContent=d.name;const s=document.createElement('span');s.textContent=d.sub;d.el.append(b,s);lbls.appendChild(d.el);});
+ d.el=document.createElement('div');d.el.className='sea-lbl';d.el.style.opacity=0;const b=document.createElement('b');b.textContent=d.name;const s=document.createElement('span');s.textContent=d.sub;d.el.append(b,s);lbls.appendChild(d.el);});
 
 /* ---------- boat ---------- */
 const boat=new T.Group(); boat.scale.setScalar(1.35); boat.rotation.order='YXZ'; scene.add(boat);
@@ -270,6 +513,9 @@ const clock=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(
 function hour(k){U.uNight.value=k;S.sea=U.uSea.value=DAY.sea+(NIGHT.sea-DAY.sea)*k;U.uSun.value.copy(DAY.dir).lerp(NIGHT.dir,k).normalize();scene.fog.color.copy(DAY.fog).lerp(NIGHT.fog,k);
  sunL.color.copy(DAY.sun).lerp(NIGHT.sun,k);sunL.intensity=DAY.sunI+(NIGHT.sunI-DAY.sunI)*k;sunL.position.copy(U.uSun.value).multiplyScalar(200);
  hemi.color.copy(DAY.sky).lerp(NIGHT.sky,k);hemi.groundColor.copy(DAY.gnd).lerp(NIGHT.gnd,k);hemi.intensity=DAY.hemI+(NIGHT.hemI-DAY.hemI)*k;lampL.intensity=.25+1.1*k;mat.sail.emissive.setScalar(.33-.21*k);
+ masonry.color.setScalar(.92+1.12*k);
+ masonry.emissive.setRGB(.026,.028,.036+.03*k);
+ windows.emissive.setRGB(.045+.43*k,.064+.23*k,.074+.065*k);
  signs.forEach(s=>s.material.color.setScalar(1-.42*k));}
 S.night=isDark()?1:0; hour(S.night);
 
@@ -449,13 +695,19 @@ function update(dt){S.t+=dt;const t=S.t, wind=WIND+Math.sin(t*.045)*.22;        
  if(S.docked){const d=S.docked,o=t*.1;v3.set(d.x+Math.cos(o)*d.r*3.3,d.top*.5+13,d.z+Math.sin(o)*d.r*3.3);cam.position.lerp(v3,k*.5);v3.set(d.x,d.top*.45+LIFT,d.z);look.lerp(v3,k);}
  else if(S.active){v3.set(S.x-fx*28+px*S.camSide,boat.position.y*.5+10.5,S.z-fz*28+pz*S.camSide);cam.position.lerp(v3,k);v3.set(S.x+fx*14,boat.position.y*.6+5,S.z+fz*14);look.lerp(v3,k);}
  else{const o=t*.06+2.9;v3.set(-6+Math.cos(o)*58,12,-16+Math.sin(o)*58);cam.position.lerp(v3,S.t<.1?1:k);v3.set(-2,8,-14);look.lerp(v3,S.t<.1?1:k);}
- cam.position.y=Math.max(cam.position.y,wave(cam.position.x,cam.position.z,t)+3); cam.lookAt(look); dome.position.copy(cam.position); water.position.set(cam.position.x,0,cam.position.z);
+ cam.position.y=Math.max(cam.position.y,wave(cam.position.x,cam.position.z,t)+3); cam.lookAt(look); cam.updateMatrixWorld(); dome.position.copy(cam.position); water.position.set(cam.position.x,0,cam.position.z);
  const lh=ISLES[4]; lh.g.userData.sweep.rotation.y=t*.55; lh.g.userData.beams.forEach(m=>{m.material.opacity+=((lh.lit?.12+.45*S.night:0)-m.material.opacity)*Math.min(1,dt*2);}); ISLES[3].g.userData.ring.rotation.z=t*.3;
- /* labels */
- const W=box.clientWidth,H=box.clientHeight;
- for(const d of ISLES){v3.set(d.x,d.top+LIFT+8,d.z).project(cam);const dist=Math.hypot(cam.position.x-d.x,cam.position.z-d.z);
-  const on=v3.z<1&&dist<620&&v3.x>-1.1&&v3.x<1.1; d.el.style.opacity=on?Math.min(1,(620-dist)/160):0;
-  if(on) d.el.style.transform=`translate(-50%,-100%) translate(${((v3.x*.5+.5)*W).toFixed(1)}px,${((-v3.y*.5+.5)*H).toFixed(1)}px)`;}
+ /* Keep nameplates clear of the navigation and the edges of a narrow screen. */
+ const W=box.clientWidth,H=box.clientHeight,labelTop=S.active?goal.offsetTop+goal.offsetHeight+5:0;
+ for(const d of ISLES){d.half=d.el.offsetWidth/2;d.height=d.el.offsetHeight;}
+ for(const d of ISLES){
+  v3.set(d.x,d.top+LIFT+8,d.z).project(cam);
+  const dist=Math.hypot(cam.position.x-d.x,cam.position.z-d.z),x=(v3.x*.5+.5)*W,y=(-v3.y*.5+.5)*H;
+  const margin=Math.min(x-d.half,W-x-d.half,y-labelTop-d.height);
+  const on=v3.z<1&&dist<620&&margin>0;
+  d.el.style.opacity=on?Math.min(1,(620-dist)/160,margin/12):0;
+  if(on)d.el.style.transform=`translate(-50%,-100%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+ }
  tags.forEach((e,i)=>{const c=cats[i],on=i===tagOf&&S.t<tagTill&&c&&c.g.visible&&c.k>.5;e.classList.toggle('on',!!on);if(!on)return;
   c.g.getWorldPosition(v3);v3.y+=3.1;v3.project(cam);if(v3.z>1||Math.abs(v3.x)>1.02||Math.abs(v3.y)>1.02){tagOf=-1;e.classList.remove('on');return;}   /* the cat has left the picture: so does its tag */
   const half=e.offsetWidth/2+8,x=Math.max(half,Math.min(W-half,(v3.x*.5+.5)*W));
