@@ -21,6 +21,7 @@ authors:
   - Lijun Sun#
 links:
   Paper: https://arxiv.org/pdf/2606.01640
+  Project: /projects/mobevolve/
 
 topics:
   - DS
