@@ -229,11 +229,11 @@
   }
 
 2026-mobevolve: |-
-  @inproceedings{he2027mobevolve,
+  @article{he2026mobevolve,
     title={MobEvolve: An Agentic Self-Evolving Heuristic System for Interpretable Human Mobility Generation},
     author={He, Junlin and Tang, Yihong and Nie, Tong and Qu, Ao and Liang, Yuebing and Alizadeh, Hamzeh and Liu, Bang and Ma, Wei and Sun, Lijun},
-    booktitle={Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
-    year={2027}
+    journal={arXiv preprint arXiv:2606.01640},
+    year={2026}
   }
 
 2026-evodrive: |-

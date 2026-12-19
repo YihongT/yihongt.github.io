@@ -715,14 +715,6 @@ thead {
 .links {
   flex-wrap: wrap;
 }
-.private {
-  font-size: 11px;
-  letter-spacing: 0.01em;
-  color: var(--muted);
-  font-weight: 400;
-  border-left: 1px solid var(--line);
-  padding-left: 8px;
-}
 .demo-disclosure {
   display: block;
 }
@@ -877,10 +869,6 @@ thead {
   .links a {
     padding-inline: 7px;
     gap: 4px;
-  }
-  .private {
-    font-size: 10px;
-    padding-left: 4px;
   }
   .comparison table {
     font-size: 12px;
