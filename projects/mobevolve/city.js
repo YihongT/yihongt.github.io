@@ -217,9 +217,10 @@
   };
   const xs = Array.from({ length: 9 }, (_, i) => i * 12 - 48),
     zs = [-29, -17, -5, 7, 21, 33];
-  const bridges = [-24, 36];
+  const bridges = [-24, 36],
+    riverZ = 14;
   box(0, -1.7, 1, 102, 1.6, 70, 0x82a4bc);
-  box(0, -0.9, 14, 101.8, 0.38, 12, 0x389fbe);
+  box(0, -0.9, riverZ, 101.8, 0.38, 12, 0x389fbe);
   for (let i = 0; i < 125; i++)
     box(
       rand() * 100 - 50,
@@ -252,7 +253,7 @@
     }
     for (let z = -28; z < 33; z += 2)
       if (
-        (Math.abs(z - 14) > 6 || bridge) &&
+        (Math.abs(z - riverZ) > 6 || bridge) &&
         !zs.some((k) => Math.abs(z - k) < 1.4)
       )
         box(x, 0.018, z, 0.09, 0.03, 0.92, 0xfbf6e5);
@@ -333,7 +334,9 @@
         z = zs[j] + 6;
       if (j === 0 && (i === 1 || i === 2)) continue;
       const park = (j === 4 && (i === 3 || i === 5)) || (j === 1 && i === 6);
-      const campus = j === 1 && (i === 1 || i === 5);
+      const university = j === 0 && i === 4,
+        market = j === 4 && i === 0;
+      const campus = university || (j === 1 && (i === 1 || i === 5));
       const mill = j === 2 && i === 0,
         parkRide = j === 4 && i === 6;
       const cbd =
@@ -341,6 +344,7 @@
         (j === 1 && i >= 2 && i <= 4) ||
         (j === 0 && (i === 3 || i === 5));
       const shop =
+        market ||
         parkRide ||
         (j === 2 && (i === 2 || i === 4 || i === 5)) ||
         (j === 1 && i === 7);
@@ -371,7 +375,9 @@
       }
       if (!special) list.push([x, z, park]);
       box(x, 0.13, z, 9.45, 0.26, 9.45, 0xe7e3d9);
-      if (mill) mtl.mill(x, z);
+      if (university) mtl.udem(x, z);
+      else if (market) mtl.atwater(x, z);
+      else if (mill) mtl.mill(x, z);
       else if (parkRide) mtl.laRonde(x, z);
       else if (j === 1 && i === 2) mtl.germain(x, z - 1.05);
       else if (j === 2 && i === 2) mtl.palais(x, z);
@@ -567,7 +573,7 @@
   }
   const places = [
     ["Mont Royal", -26, 13, -23, 6, 0.45],
-    ["McGill", -30, 9, -11, 4, 0.22],
+    ["McGill", -30, 13.7, -11.45, 5.97, 0.07, 0.33, 1.116],
     ["Mila", 18, 8, -23, 4, 0.28],
     ["Notre-Dame", -6, 12.7, 1, 5.6, 0.18],
     ["Oratoire Saint-Joseph", -42, 14.8, -23, 6, 0.3],
@@ -581,11 +587,16 @@
     ["Palais des congrès", -18, 5.6, 1, 2.65, 0.24, 0.425, 1.53],
     ["La Ronde", 30, 10.85, 27, 4.5, 0.115, 0.48, 1.345],
     ["Farine Five Roses", -42, 9.6, 1, 4.5, 0.28, 0.34, 1.24],
+    ["UdeM", 6, 17.3, -23, 8.05, -2.91, 0.382, 0.88],
+    ["Marché Atwater", -42, 10.2, 27, 4.6, 0.27, 0.39, 1.35],
+    ["L’Anneau", 6, 6.1, -7, 3.74, 0.365, 0.71, 2.3],
+    ["REM · Champlain", -24, 11, 14, 4.3, -1.285, 0.51, 1.09],
   ];
   const explore = get("landmark");
   const overviewLabels = new Set([
     "McGill",
     "Mila",
+    "UdeM",
     "Notre-Dame",
     "Vieux-Port",
     "Oratoire Saint-Joseph",
@@ -760,8 +771,7 @@
       [x, b],
     ];
     if (b !== d) {
-      if (b * d < 0) {
-        const bridges = xs.filter((k) => k % 24 === 0);
+      if (Math.min(b, d) < riverZ && Math.max(b, d) > riverZ) {
         const via = bridges.reduce((best, k) =>
           Math.abs(k - (x + u) / 2) < Math.abs(best - (x + u) / 2) ? k : best,
         );

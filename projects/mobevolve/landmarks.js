@@ -69,7 +69,7 @@ function buildMontreal({
         i % 2 ? stone : trim,
       );
   }
-  function sign(x, y, z, w, h, label, bg, fg) {
+  function sign(x, y, z, w, h, label, bg, fg, yaw = 0) {
     const canvas = document.createElement("canvas");
     canvas.width = 512;
     canvas.height = 192;
@@ -94,6 +94,7 @@ function buildMontreal({
       new T.PlaneGeometry(w, h),
       new T.MeshBasicMaterial({ map, transparent: bg === "transparent" }),
     );
+    mesh.rotation.y = yaw;
     mesh.position.set(x, y, z);
     world.add(mesh);
   }
@@ -233,6 +234,479 @@ function buildMontreal({
     cross(x, 8.32, z + 2.9, 1.72, true);
     stairs(x, z + 4.67, 5, 0.6, 1.37, 6);
   }
+  function cupola(x, z) {
+    const bronze = 0x775348,
+      copper = 0x72ae90;
+    for (const [y, w, h, c] of [
+      [5.58, 2, 0.92, bronze],
+      [5.98, 2.29, 0.17, metal],
+      [6.6, 2, 1.12, bronze],
+      [7.21, 2.3, 0.18, metal],
+      [7.42, 2, 0.27, bronze],
+      [7.59, 2.1, 0.09, trim],
+    ]) {
+      const tier = new T.Mesh(
+        new T.CylinderGeometry(w / 2, w / 2, h, 8),
+        new T.MeshStandardMaterial({ color: c }),
+      );
+      tier.position.set(x, y, z);
+      tier.rotation.y = Math.PI / 8;
+      world.add(tier);
+    }
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4;
+      const windowPart = (y, r, w, h, c) =>
+        box(x + Math.sin(a) * r, y, z + Math.cos(a) * r, w, h, 0.052, c, a);
+      windowPart(6.61, 0.93, 0.53, 0.92, stone);
+      windowPart(6.61, 0.96, 0.41, 0.81, glass);
+      windowPart(6.61, 1, 0.033, 0.83, trim);
+      windowPart(6.61, 1, 0.43, 0.045, trim);
+      glow(
+        x + Math.sin(a) * 0.991,
+        6.28,
+        z + Math.cos(a) * 0.991,
+        0.35,
+        0.082,
+        0.04,
+        0xffdd88,
+        a,
+      );
+    }
+    orb(x, 7.6, z, 2.06, 1.82, 2.06, copper);
+    cyl(x, 9.94, z, 0.085, 3.13, trim);
+    orb(x, 11.54, z, 0.17, 0.17, 0.17, 0xeab34a);
+    const cloth = document.createElement("canvas");
+    cloth.width = 600;
+    cloth.height = 360;
+    const ctx = cloth.getContext("2d"),
+      red = "#d30737";
+    ctx.fillStyle = "#fffdf5";
+    ctx.fillRect(0, 0, 600, 360);
+    ctx.fillStyle = red;
+    ctx.fill(
+      new Path2D("M0 0H600V184L500 140 400 184 300 140 200 184 100 140 0 184Z"),
+    );
+    const bird = new Path2D(
+      "M-81 -18L-59 -21Q-45 -50 -21 -26L-1 -14L70 -57L34 -10L76 -29L41 6L76 46L7 23L-31 57L-19 21Q-45 16 -51 -6Z",
+    );
+    for (const a of [100, 300, 500]) {
+      ctx.save();
+      ctx.translate(a, 255);
+      ctx.fill(bird);
+      ctx.restore();
+    }
+    ctx.fillStyle = "#fffdf5";
+    for (const x of [100, 500]) {
+      ctx.save();
+      ctx.translate(x, 71);
+      ctx.fill(
+        new Path2D(
+          "M-46 -23L-25 -4L-16 -15L0 -35L16 -15L25 -4L46 -23L32 17H-32ZM-32 22H32V32H-32Z",
+        ),
+      );
+      ctx.restore();
+    }
+    ctx.fill(
+      new Path2D(
+        "M234 29Q266 18 300 35Q334 18 366 29V118Q334 107 300 124Q266 107 234 118Z",
+      ),
+    );
+    ctx.fillStyle = "#775348";
+    ctx.fillRect(298, 35, 4, 87);
+    for (const a of [247, 313])
+      for (let j = 0; j < 4; j++) ctx.fillRect(a, 46 + j * 15, 40, 4);
+    const map = new T.CanvasTexture(cloth);
+    map.colorSpace = T.SRGBColorSpace;
+    const cols = 28,
+      rows = 6;
+    const fabric = new T.PlaneGeometry(3.14, 1.87, cols, rows);
+    const flag = new T.Mesh(
+      fabric,
+      new T.MeshStandardMaterial({
+        map,
+        side: 2,
+        emissiveMap: map,
+        emissive: 0x777777,
+      }),
+    );
+    flag.position.set(x + 0.045, 11.37, z);
+    flag.frustumCulled = false;
+    world.add(flag);
+    const points = fabric.attributes.position;
+    attractions.push((t) => {
+      const phase = t * 4 * Math.PI;
+      for (let j = 0; j <= rows; j++) {
+        const v = j / rows;
+        let a = 0,
+          b = 0;
+        for (let i = 0; i <= cols; i++) {
+          const u = i / cols;
+          const curl =
+            (0.28 + 0.28 * u) * Math.sin(8 * u - phase + v * 0.55) +
+            0.13 * Math.sin(14 * u - 1.5 * phase + v);
+          if (i) {
+            a += (3.14 / cols) * Math.cos(curl);
+            b += (3.14 / cols) * Math.sin(curl);
+          }
+          points.setXYZ(
+            j * (cols + 1) + i,
+            a,
+            -1.87 * v + u * (0.128 * Math.sin(7 * u - phase) - 0.26),
+            b,
+          );
+        }
+      }
+      points.needsUpdate = true;
+      fabric.computeVertexNormals();
+    });
+  }
+
+  function atwater(x, z) {
+    const brick = 0xb77548,
+      dark = 0x684b39;
+    const tx = x - 2.55,
+      tz = z - 0.8;
+    box(x, 1.84, z - 1.25, 8.45, 3.19, 4.65, brick);
+    for (const side of [-1, 1]) {
+      for (let i = -4; i <= 4; i++) {
+        const a = x + 0.91 * i;
+        for (const y of [1.12, 2.54])
+          pane(a, y, z - 1.25 + side * 2.35, 0.69, 0.08, false, "market");
+        box(a + 0.43, 1.89, z - 1.25 + side * 2.37, 0.12, 3.17, 0.13, stone);
+      }
+      for (let j = 0; j < 4; j++)
+        pane(
+          x + side * 4.24,
+          2.55,
+          z - 2.99 + j * 1.14,
+          0.08,
+          0.75,
+          false,
+          "market",
+        );
+    }
+    box(x, 3.51, z - 1.25, 8.63, 0.2, 4.92, stone);
+    box(x, 3.69, z - 1.25, 8.34, 0.22, 4.69, slate);
+    box(x, 3.99, z - 1.25, 7.62, 0.41, 1.73, 0x9db2ac);
+    box(tx, 4.3, tz, 2.41, 8.08, 2.48, brick);
+    for (const s of [-1, 1]) {
+      for (const r of [-1, 1]) {
+        box(tx + s * 1.1, 6.41, tz + r * 1.11, 0.33, 5.32, 0.34, stone);
+        box(tx + s * 0.71, 6.15, tz + r * 1.27, 0.14, 4.58, 0.18, dark);
+      }
+      for (const k of [-0.36, 0, 0.36]) {
+        box(tx + k, 5.15, tz + s * 1.25, 0.2, 2.5, 0.1, glass);
+        box(tx + s * 1.23, 5.15, tz + k, 0.1, 2.5, 0.2, glass);
+      }
+    }
+    box(tx, 8.51, tz, 2.43, 0.32, 2.47, stone);
+    box(tx, 8.89, tz, 1.86, 0.43, 1.91, brick);
+    box(tx, 9.17, tz, 1.98, 0.16, 2.04, stone);
+    box(tx, 9.42, tz, 1.44, 0.35, 1.44, dark);
+    const clockZ = tz + 1.31,
+      clockY = 7.44;
+    orb(tx, clockY, clockZ, 1.55, 1.55, 0.15, slate);
+    orb(tx, clockY, clockZ + 0.07, 1.36, 1.36, 0.12, trim);
+    for (let i = 0; i < 12; i++) {
+      const a = (i * Math.PI) / 6;
+      box(
+        tx + 0.58 * Math.sin(a),
+        clockY + 0.58 * Math.cos(a),
+        clockZ + 0.135,
+        0.068,
+        0.07,
+        0.04,
+        dark,
+      );
+    }
+    for (const [period, length] of [
+      [1, 0.53],
+      [12, 0.39],
+    ]) {
+      const hand = new T.Mesh(
+        new T.BoxGeometry(0.075, length, 0.054).translate(0, length / 2, 0),
+        new T.MeshBasicMaterial({ color: 0x1a2936 }),
+      );
+      hand.position.set(tx, clockY, clockZ + 0.18);
+      world.add(hand);
+      attractions.push((t) => (hand.rotation.z = (-Math.PI * 2 * t) / period));
+    }
+    sign(
+      x + 1.17,
+      3.31,
+      z + 1.29,
+      5,
+      0.78,
+      "MARCHÉ ATWATER",
+      "#403a31",
+      "#fff9e5",
+    );
+    const goods = [0xf46634, 0x8bc83e, 0xffce37, 0xd32b37, 0x9f5082];
+    for (let j = 0; j < 5; j++) {
+      const a = x + (j - 2) * 1.56;
+      box(a, 0.69, z + 2.66, 1.41, 0.77, 1.21, 0x995735);
+      for (const s of [-1, 1])
+        cyl(a + s * 0.705, 1.26, z + 2.93, 0.07, 1.94, metal);
+      for (let i = -2; i <= 2; i++) {
+        box(
+          a + i * 0.309,
+          2.18,
+          z + 2.33,
+          0.31,
+          0.14,
+          2.16,
+          i % 2 ? trim : 0x16825f,
+        );
+        box(
+          a + i * 0.309,
+          2.02,
+          z + 3.37,
+          0.31,
+          0.25,
+          0.13,
+          i % 2 ? trim : 0x16825f,
+        );
+        for (let k = 0; k < 3; k++)
+          orb(
+            a + i * 0.26,
+            1.12,
+            z + 2.65 + 0.27 * k,
+            0.33,
+            0.33,
+            0.33,
+            goods[(j + (i > 0 ? 1 : 0)) % 5],
+          );
+      }
+      glow(a, 2.07, z + 2.52, 0.85, 0.06, 0.1, 0xffe79a);
+    }
+  }
+
+  function esplanade(x, z) {
+    const silver = 0xd5e4ee;
+    tower(x, z - 2.29, 6.41, 9.15, 3.93, 0x87a8b3, true, "office");
+    for (const s of [-1, 1]) {
+      tower(x + 3.24 * s, z + 1.76, 2.3, 6.19, 4.31, stone, false, "office");
+      box(x + 3.24 * s, 5.57, z + 1.76, 2.38, 0.54, 4.42, glass);
+      box(x + 3.24 * s, 6.24, z + 1.76, 2.46, 0.33, 4.49, trim);
+    }
+    box(x, 0.45, z + 1.71, 4.12, 0.37, 3.8, stone);
+    box(x, 1.56, z - 0.23, 3.86, 1.84, 0.11, glass);
+    for (let i = -2; i <= 2; i++)
+      box(x + i * 0.71, 1.56, z - 0.16, 0.05, 1.84, 0.11, trim);
+    box(x, 2.61, z + 0.07, 4.09, 0.15, 0.88, slate);
+    glow(x, 2.5, z + 0.42, 3.98, 0.082, 0.095, 0xffe8c7);
+    for (const s of [-1, 1]) {
+      box(x + s * 1.54, 0.78, z + 1.85, 0.76, 0.34, 2.58, slate);
+      for (let j = 0; j < 4; j++)
+        orb(x + s * 1.54, 1, z + 0.87 + j * 0.66, 0.76, 0.6, 0.77, 0x528758);
+    }
+    for (let i = 0; i < 4; i++)
+      box(x, 0.648, z + 0.69 + 0.6 * i, 2.25, 0.023, 0.046, slate);
+    stairs(x, z + 4.66, 4.15, 0.64, 1.26, 5);
+    const r = 2.25,
+      front = z + 4.08;
+    const pt = (i, r, d) => [
+      x + r * Math.cos((i * Math.PI) / 32),
+      3.64 + r * Math.sin((i * Math.PI) / 32),
+      front + d,
+    ];
+    for (let i = 0; i < 64; i++) {
+      beam(pt(i, r, 0), pt(i + 1, r, 0), 0.202, silver);
+      beam(
+        pt(i, r - 0.075, 0.093),
+        pt(i + 1, r - 0.075, 0.093),
+        0.082,
+        0xffffda,
+        true,
+      );
+    }
+    for (const s of [-1, 1]) {
+      beam(
+        [x + s * 1.59, 5.23, front],
+        [x + s * 2.35, 6.15, z + 3.9],
+        0.05,
+        slate,
+      );
+      beam(
+        [x + s * 1.59, 2.05, front],
+        [x + s * 2.35, 1.19, z + 3.9],
+        0.05,
+        slate,
+      );
+    }
+  }
+
+  function udem(x, z) {
+    const buff = 0xe6bf87,
+      light = 0xffe0ae,
+      blue = 0x359bff;
+    box(x, 0.29, z, 9.3, 0.15, 9.2, 0x8bb872);
+    box(x, 0.39, z - 2, 2, 0.09, 5, stone);
+    for (const s of [-1, 1]) {
+      tower(x + s * 3.49, z - 0.65, 2.05, 4.64, 6.69, buff, false, "school");
+      box(x + s * 3.47, 4.97, z - 0.65, 2.25, 0.21, 6.82, light);
+      box(x + s * 3.47, 5.1, z - 0.65, 2.04, 0.11, 6.51, slate);
+    }
+    tower(x, z + 1.68, 5.13, 5.48, 3.48, buff, false, "school");
+    for (let i = -3; i <= 3; i++) {
+      box(x + i * 0.79, 3.13, z - 0.127, 0.17, 5.4, 0.24, light);
+      glow(x + i * 0.79, 5.1, z - 0.26, 0.073, 1.2, 0.068, blue);
+    }
+    for (let i = 0; i < 5; i++)
+      box(
+        x,
+        0.38 + i * 0.04,
+        z - 1.42 + i * 0.25,
+        3.69,
+        0.31 + i * 0.08,
+        0.26,
+        stone,
+      );
+    box(x, 1.24, z - 0.28, 1.27, 1.33, 0.14, glass);
+    box(x, 1.99, z - 0.5, 2.21, 0.14, 0.84, stone);
+    sign(x, 2.6, z - 0.29, 2.34, 0.84, "UdeM", "#0953a0", "#ffffff", Math.PI);
+    box(x, 9.93, z + 1.57, 2.09, 7.54, 2.09, buff);
+    for (const s of [-1, 1]) {
+      for (let k = -1; k <= 1; k++) {
+        const a = x + k * 0.66,
+          b = z + 1.57 + k * 0.66;
+        box(a, 9.65, z + 1.57 + s * 1.05, 0.35, 7.34, 0.09, slate);
+        box(x + s * 1.05, 9.65, b, 0.09, 7.34, 0.35, slate);
+        for (const [y, c] of [
+          [7.01, blue],
+          [12.39, 0xffdf91],
+        ]) {
+          glow(a + 0.22, y, z + 1.57 + s * 1.116, 0.13, 1.9, 0.08, c);
+          glow(x + s * 1.116, y, b + 0.22, 0.08, 1.9, 0.13, c);
+        }
+        box(a, 14.68, z + 1.57 + s * 0.926, 0.31, 1.15, 0.11, glass);
+        box(x + s * 0.926, 14.68, b, 0.11, 1.15, 0.31, glass);
+      }
+    }
+    box(x, 13.61, z + 1.57, 2.22, 0.26, 2.22, stone);
+    box(x, 14.68, z + 1.57, 1.8, 1.38, 1.8, light);
+    box(x, 15.4, z + 1.57, 2.02, 0.16, 2.02, stone);
+    orb(x, 15.44, z + 1.57, 1.8, 1.26, 1.8, 0x475357);
+    cyl(x, 16.34, z + 1.57, 0.07, 0.72, slate);
+  }
+
+  function champlain(x) {
+    const ice = 0xe6edf8,
+      rail = 0x3b4e64,
+      lime = 0x88ca38;
+    for (const s of [-1, 1]) {
+      const a = x + s * 1.76;
+      beam([a, -0.78, 11.47], [x + s * 0.92, 10.45, 11.47], 0.43, ice);
+      for (const edge of [-1, 1])
+        beam(
+          [a, 0.23, 11.47 + edge * 0.225],
+          [x + s * 0.92, 10.45, 11.47 + edge * 0.225],
+          0.088,
+          0x70cfff,
+          true,
+        );
+      for (let i = 0; i < 10; i++) {
+        for (const dir of [-1, 1]) {
+          const endZ = dir < 0 ? 10.4 - i * 0.66 : 12.62 + i * 1.07;
+          beam(
+            [x + s * (1.27 - 0.036 * i), 5.64 + i * 0.51, 11.47],
+            [x + s * 1.59, 0.26, endZ],
+            0.049,
+            0xd3e3ee,
+          );
+        }
+      }
+      for (const b of [4.1, 23.9]) {
+        box(x + 1.06 * s, 1.04, b, 0.19, 2.1, 5.12, stone);
+        box(x + 1.06 * s, 2.19, b, 0.88, 0.27, 5.08, ice);
+        box(x + 1.43 * s, 2.88, b, 0.11, 1.34, 5, glass);
+        for (const dz of [-2.36, 2.36])
+          box(x + 1.37 * s, 3.1, b + dz, 0.12, 1.94, 0.11, rail);
+        box(x + 0.9 * s, 4.02, b, 1.51, 0.15, 5.07, metal);
+        glow(x + 0.88 * s, 3.91, b, 0.18, 0.07, 4.62, 0xfff6de);
+      }
+      box(x + 0.29 * s, 2.29, 14, 0.081, 0.12, 25.1, rail);
+      glow(x + 0.59 * s, 2.09, 14, 0.06, 0.07, 24.88, 0x98dcff);
+    }
+    for (const b of [8.4, 11.47, 16.9, 19.66])
+      box(x, 1.12, b, 0.25, 2.18, 0.49, stone);
+    box(x, 1.98, 14, 1.19, 0.47, 25.27, 0xa8b7bb);
+    box(x, 5.25, 11.47, 2.5, 0.46, 0.41, ice);
+    for (let i = 0; i <= 55; i++)
+      box(x, 2.23, 1.65 + i * 0.45, 1, 0.06, 0.12, stone);
+    const cars = [];
+    for (let i = -1; i <= 1; i++) {
+      const b = i * 1.87;
+      cars.push(
+        [0, 2.83, b, 1.02, 0.89, 1.8, 0xfcfcf8],
+        [0, 3.3, b, 0.99, 0.11, 1.8, slate],
+        [0, 2.44, b, 0.83, 0.21, 1.74, rail],
+        [0, 2.62, b, 1.05, 0.14, 1.82, lime],
+      );
+      for (const s of [-1, 1]) {
+        cars.push(
+          [s * 0.516, 2.98, b, 0.04, 0.36, 1.68, 0x122f47],
+          [s * 0.54, 2.93, b, 0.056, 0.58, 0.29, lime],
+        );
+      }
+      if (i)
+        cars.push(
+          [0, 2.97, b + i * 0.9, 1.03, 0.48, 0.074, 0x183745],
+          [0, 2.58, b + i * 0.91, 1.04, 0.29, 0.07, lime],
+        );
+    }
+    const train = new T.InstancedMesh(
+      new T.BoxGeometry(),
+      new T.MeshBasicMaterial(),
+      cars.length,
+    );
+    cars.forEach(([a, y, b, w, h, d, c], i) => {
+      temp.rotation.set(0, 0, 0);
+      temp.position.set(a, y, b);
+      temp.scale.set(w, h, d);
+      temp.updateMatrix();
+      train.setMatrixAt(i, temp.matrix);
+      train.setColorAt(i, new T.Color(c));
+    });
+    world.add(train);
+    const front = new T.Mesh(
+      new T.BoxGeometry(0.83, 0.077, 0.05),
+      new T.MeshBasicMaterial({ color: 0xfff6bc }),
+    );
+    world.add(front);
+    const nightLight = new T.Color(0xffe89f);
+    const litWindows = new T.MeshBasicMaterial({ color: 0xffdf93 });
+    const glazing = new T.InstancedMesh(new T.BoxGeometry(), litWindows, 12);
+    for (let i = 0; i < 12; i++) {
+      temp.position.set(
+        (i % 2 ? 1 : -1) * 0.544,
+        2.99,
+        (Math.floor(i / 4) - 1) * 1.87 + (i % 4 < 2 ? -0.47 : 0.47),
+      );
+      temp.scale.set(0.031, 0.22, 0.47);
+      temp.updateMatrix();
+      glazing.setMatrixAt(i, temp.matrix);
+    }
+    train.add(glazing);
+    attractions.push((t, day) => {
+      const time = (t + 24 - 5) % 24;
+      const active = time < 20;
+      const phase = (time < 13 ? time / 1.3 : ((time - 13) * 6) / 7) % 2;
+      train.material.color.setScalar(0.56 + 0.44 * day);
+      glazing.visible = active;
+      litWindows.color.set(0x182c47).lerp(nightLight, 1 - day);
+      const direction = phase < 1 ? 1 : -1;
+      const travel = T.MathUtils.smoothstep(phase % 1, 0.11, 0.89);
+      train.position.set(
+        x,
+        0,
+        active ? 14 + direction * (travel - 0.5) * 19.52 : 4.24,
+      );
+      front.position.set(x, 2.68, train.position.z + direction * 2.84);
+      front.visible = active;
+    });
+  }
+
   function campus(x, z) {
     box(x, 0.28, z, 9.3, 0.16, 9.2, 0x7faf70);
     box(x, 0.4, z + 1, 1.65, 0.08, 6.8, trim);
@@ -249,11 +723,9 @@ function buildMontreal({
     box(x, 4.71, z + 0.13, 4.57, 0.41, 1.35, trim);
     cap(x, 5.37, z + 0.09, 4.71, 1.08, 1.87, stone);
     stairs(x, z + 1.46, 4.75, 0.72, 0.94, 5);
-    cyl(x, 5.86, z - 1.76, 1.81, 1.72, trim);
-    orb(x, 6.87, z - 1.76, 2.24, 1.97, 2.24, green);
-    cyl(x, 8.6, z - 1.76, 0.074, 2.17, slate);
-    box(x + 0.59, 9.32, z - 1.76, 1.22, 0.72, 0.06, 0xce173e);
-    sign(x, 1.74, z - 0.21, 1.74, 0.62, "McGill", "#b92638", "#fff");
+    cupola(x, z - 1.76);
+    box(x, 4.77, z + 0.83, 4.32, 0.24, 0.08, stone);
+    glow(x, 4.49, z + 0.71, 4.12, 0.075, 0.066, 0xffd78c);
   }
   function mila(x, z) {
     tower(x, z - 1.1, 8.85, 5.14, 5.9, 0xa6523e, false, "office");
@@ -344,9 +816,7 @@ function buildMontreal({
         for (const a of [-1, 1])
           beam([x + s * 3.26, 19.62, z + a * 3.26], [x, 24.46, z], 0.122, trim);
     } else {
-      tower(x - 1, z - 1, 5.13, 13.4, 5.2, 0x87a8b3, true, "office");
-      tower(x + 2.2, z + 1, 3.33, 9.5, 4.35, 0x9db6d3, true, "office");
-      tower(x - 1.8, z + 2.86, 4.88, 3.8, 1.95, stone, false, "office");
+      esplanade(x, z);
     }
   }
   function oldPort(x, z, market) {
@@ -572,6 +1042,7 @@ function buildMontreal({
       cyl(a, 0.97, b, 0.1, 0.94, slate);
     }
     bridge(36);
+    champlain(-24);
     attractions.push(wheel(8.1, 10.7));
     return (t, day) => attractions.forEach((update) => update(t, day));
   }
@@ -973,6 +1444,8 @@ function buildMontreal({
     oratory,
     notreDame,
     campus,
+    atwater,
+    udem,
     mila,
     triplex,
     downtown,
