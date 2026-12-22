@@ -790,6 +790,8 @@ a.card.vis img{display:block;width:100%;height:auto}
 .vids video{width:100%;display:block;border-radius:.7rem;background:#000;box-shadow:var(--cardsh)}
 .vids figcaption{font-size:1.2rem;line-height:1.3;text-align:center}
 #treset{margin-right:.9rem}#treset[hidden]{display:none}
+.aefig{box-shadow:none;padding:0;justify-content:center;align-items:center;flex:1 1 0;min-height:0}
+.aefig>img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 
 .screen.focusing .para>div[data-f]:not(.fon)>span{opacity:.2}
 .para span{transition:opacity .35s}
@@ -853,11 +855,9 @@ a.card.vis img{display:block;width:100%;height:auto}
       </div>
       <div class="card bgc" data-f="2">
         <h3><em>Improve</em> solutions <span class="label">AlphaEvolve · 2025</span></h3>
-        <p class="task">To multiply two 4 × 4 matrices, the core operation inside AI models, how few multiplications can we use?</p>
-        <div class="mbars"><div class="mb "><span>The school method</span><i style="width:66.0%"></i><b>64</b></div><div class="mb "><span>Best known since 1969</span><i style="width:50.5%"></i><b>49</b></div><div class="mb new"><span>AlphaEvolve</span><i style="width:49.5%"></i><b>48</b></div><p>multiplications needed (fewer is faster)</p></div>
-        <div class="cyc"><div class="nd"><p>An LLM changes the program</p></div><i>→</i><div class="nd"><p>A computer checks it</p></div><i>→</i><div class="nd"><p>Keep the better ones</p></div></div>
-        <p class="back2">↺ thousands of times</p>
-        <p class="why"><b>Why it works:</b> a computer can check every attempt exactly. (The 48 is for complex-valued matrices.)</p>
+        <p class="task">A person says <b>what</b> counts as better; the LLM works out <b>how</b>.</p>
+        <figure class="fig aefig"><img src="assets/alphaevolve-method.webp" alt="AlphaEvolve overview: a human defines what to optimize; a prompt sampler, LLMs, evaluators and a program database work out how."></figure>
+        <p class="why"><b>One result:</b> multiplying two 4 × 4 matrices with <b>48</b> multiplications; the best known since 1969 was 49. (Complex-valued matrices.)</p>
       </div>
     </div>
   </div>
