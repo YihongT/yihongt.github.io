@@ -792,6 +792,12 @@ a.card.vis img{display:block;width:100%;height:auto}
 #treset{margin-right:.9rem}#treset[hidden]{display:none}
 .aefig{box-shadow:none;padding:0;justify-content:center;align-items:center;flex:1 1 0;min-height:0}
 .aefig>img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.brr{display:grid;grid-template-columns:10rem 1fr 2.5rem 1.25fr;align-items:center;column-gap:.8rem;padding:.42rem 0}
+.brr>span{color:var(--muted,#6b737c);font-size:1rem}.brr>p{margin:0;font-size:1.32rem}.brr>i{font-style:normal;color:#1d4f75;text-align:center}
+.brr>p.to{font-weight:500}
+.brhead{padding:0 1.6rem}.brhead b{color:#1d4f75;font-size:1.5rem;margin-right:.5rem}
+.card.brg{padding:.8rem 1.6rem}.card.brg h3{margin:0 0 .1rem}.card.brg .brr+.brr{border-top:1px solid rgba(20,30,45,.08)}
+.card.brg.add{background:#f4f7fa}
 
 .screen.focusing .para>div[data-f]:not(.fon)>span{opacity:.2}
 .para span{transition:opacity .35s}
@@ -963,6 +969,18 @@ html:fullscreen,html:fullscreen *{cursor:none!important}
         </ol>
         <div class="big-stat" data-f="5"><b>1,363 → 1,103</b><span>CPU cycles on Anthropic’s kernel task with four agents (lower is faster)</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- bridge -->
+<section class="screen v5" id="bridge" data-sec="mobevolve">
+  <div class="sheet">
+    <header><h2>From CORAL to MobEvolve: keep the way of working, add what a city needs</h2></header>
+    <div class="col grow mid" style="gap:1rem">
+      <div class="brr brhead"><span></span><p><b>CORAL</b> any task</p><i></i><p><b>MobEvolve</b> how people move</p></div>
+      <div class="card brg" data-f="1"><h3>Carried over</h3><div class="brr"><span>Who decides</span><p>Agents choose what to try</p><i>→</i><p class="to">An agent chooses which rule to change</p></div><div class="brr"><span>Memory</span><p>Attempts and lessons, saved as files</p><i>→</i><p class="to">Every trial and its lesson, failures too</p></div><div class="brr"><span>Fair test</span><p>Kept out of the agents’ reach</p><i>→</i><p class="to">Data and evaluator are frozen</p></div></div>
+      <div class="card brg add" data-f="2"><h3>Added for cities</h3><div class="brr"><span>Feedback</span><p>Test results and peers’ notes</p><i>→</i><p class="to"><mark>Which people, hours and activities</mark> are wrong</p></div><div class="brr"><span>Output</span><p>Any code that passes</p><i>→</i><p class="to"><mark>Rules a planner can read</mark></p></div><div class="brr"><span>Scale</span><p>Solve one task well</p><i>→</i><p class="to">A day for everyone in a city, <mark>7.65 ms</mark> each</p></div></div>
     </div>
   </div>
 </section>
@@ -1328,7 +1346,7 @@ html:fullscreen,html:fullscreen *{cursor:none!important}
     <div class="bot">
       <span id="hint" hidden></span>
       <button class="more" id="more" hidden></button>
-      <span class="ctl"><button id="timer" hidden title="Time since full screen began. Click to restart.">00:00 / 45:00</button><button id="treset" hidden title="Reset timer (R)" aria-label="Reset timer">↺ Reset</button><button id="prev" aria-label="Previous screen">←</button><span id="count">1 / 30</span><button id="nextb" aria-label="Next screen">→</button><button id="full">Full screen</button></span>
+      <span class="ctl"><button id="timer" hidden title="Time since full screen began. Click to restart.">00:00 / 45:00</button><button id="treset" hidden title="Reset timer (R)" aria-label="Reset timer">↺ Reset</button><button id="prev" aria-label="Previous screen">←</button><span id="count">1 / 31</span><button id="nextb" aria-label="Next screen">→</button><button id="full">Full screen</button></span>
     </div>
   </div>
 </div>
