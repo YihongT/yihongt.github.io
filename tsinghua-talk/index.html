@@ -1669,8 +1669,8 @@ html:fullscreen,html:fullscreen *{cursor:none!important}
   const STYLES = ['arrow', 'ring', 'dot', 'ink', 'laser', 'spot'];
   const NAMES = { arrow: 'Large arrow', ring: 'Thin ring', dot: 'Ink dot', ink: 'Fading pen', laser: 'Laser', spot: 'Spotlight' };
   const $ = (id) => document.getElementById(id), dot = $('pointer'), spot = $('ptrspot'), cv = $('ptrink'), name = $('ptrname'), cx = cv.getContext('2d');
-  let style = 'arrow', pts = [], raf = 0, hide = 0;
-  try { const s = localStorage.getItem('talkPointer'); if (STYLES.indexOf(s) >= 0) style = s; } catch (e) {}
+  let style = 'laser', pts = [], raf = 0, hide = 0;
+  try { const s = localStorage.getItem('talkPointer2'); if (STYLES.indexOf(s) >= 0) style = s; } catch (e) {}
   const live = () => !!document.fullscreenElement || !!window.pointerPreview;
   const off = () => { dot.classList.remove('on'); spot.classList.remove('on'); pts = []; };
   const paintClass = () => { dot.className = 'pointer st-' + style + (dot.classList.contains('on') ? ' on' : ''); };
@@ -1700,7 +1700,7 @@ html:fullscreen,html:fullscreen *{cursor:none!important}
   window.talkPointer = {
     styles: STYLES, get: () => style, off: off,
     set(s, keep) { style = s; pts = []; if (!raf) raf = requestAnimationFrame(draw); paintClass(); spot.classList.toggle('on', s === 'spot' && dot.classList.contains('on'));
-      if (keep) try { localStorage.setItem('talkPointer', s); } catch (e) {} }
+      if (keep) try { localStorage.setItem('talkPointer2', s); } catch (e) {} }
   };
   paintClass();
   document.addEventListener('pointermove', move, true);
