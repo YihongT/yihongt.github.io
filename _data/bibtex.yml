@@ -367,3 +367,11 @@
     doi={10.1016/j.trc.2026.106211},
     year={2027}
   }
+
+2026-polyphonic: |-
+  @article{tang2026polyphonic,
+    title={Polyphonic Agents: Scaling Multi-Agent Automated Discovery with Directive Divergence and Selective Convergence},
+    author={Tang, Yihong and Li, Guilong and Yang, Chunwei and Liang, Fengjie and He, Junlin and Qu, Ao and Deng, Weipeng and Zhuang, Dingyi and Wang, Zihan and Jin, Chuanyang and Wu, Haolun and Nie, Tong and Jiang, Sicong and Tang, Yu and Liu, Bang and Sun, Lijun and Laradji, Issam H. and Gella, Spandana},
+    journal={arXiv preprint arXiv:2612.30761},
+    year={2026}
+  }

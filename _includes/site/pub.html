@@ -34,7 +34,11 @@
 {%- assign sep = "" %}
 <li class="pub rv" id="pub-{{ item_key }}">
   <div class="fig">
-    {%- if item.cover -%}
+    {%- if item.cover_dark -%}
+    {%- comment %} an animated figure in two versions, one per theme; no small copy, and the hidden one is not downloaded {% endcomment -%}
+    <button class="cover on-light" type="button" data-full="{{ item.cover | relative_url }}" aria-label="Enlarge the figure"><img src="{{ item.cover | relative_url }}" alt="" loading="lazy" decoding="async"></button>
+    <button class="cover on-dark" type="button" data-full="{{ item.cover_dark | relative_url }}" aria-label="Enlarge the figure"><img src="{{ item.cover_dark | relative_url }}" alt="" loading="lazy" decoding="async"></button>
+    {%- elsif item.cover -%}
     {%- assign stem = item.cover | split: "/" | last | split: "." | first -%}
     {%- assign thumb = "/assets/images/covers/thumbs/" | append: stem | append: ".jpg" -%}
     <button class="cover" type="button" data-full="{{ item.cover | relative_url }}" aria-label="Enlarge the figure"><img src="{{ thumb | relative_url }}" alt=""{% if include.lazy %} loading="lazy"{% endif %} decoding="async" onerror="this.onerror=null;this.src=this.parentNode.dataset.full"></button>
