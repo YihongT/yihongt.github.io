@@ -823,6 +823,13 @@ svg.pt .ln{stroke:#7b8794;stroke-width:1.4}svg.pt .ln.up{stroke:#1d4f75;stroke-w
 .needrow .legend{margin-top:.35rem}
 .tline li.new b{color:#1d4f75}.tline li.new{background:#eef3f8}
 .tline li i{white-space:nowrap;min-width:3.6rem}
+.pop{position:absolute;left:3.6rem;right:3.6rem;top:3.4rem;bottom:3.2rem;margin:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;opacity:0;visibility:hidden;transform:scale(.97);transition:opacity .35s,transform .35s,visibility 0s .35s;pointer-events:none}
+.screen .pop.fon{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s;pointer-events:auto}
+.screen.focusing .pop:not(.fon){opacity:0}
+.pop img{max-width:100%;max-height:calc(100% - 2.4rem);min-height:0;border-radius:1rem;box-shadow:0 18px 60px rgba(15,25,40,.28)}
+.pop figcaption{font-size:1.2rem;color:#4a535d;background:rgba(255,255,255,.92);padding:.25rem .9rem;border-radius:2rem}
+#hk .sheet{position:relative}
+#hk.focusing .sheet>header,#hk.focusing .sheet>.row{opacity:.06;transition:opacity .35s}
 
 .screen.focusing .para>div[data-f]:not(.fon)>span{opacity:.2}
 .para span{transition:opacity .35s}
@@ -1132,6 +1139,7 @@ html:fullscreen,html:fullscreen *{cursor:none!important}
       </div>
       <div class="col grow mid"><div class="srcs"><div class="src-row hd"><b>Unstructured source</b><i></i><span>What ended up in the model</span></div><div class="src-row"><b>University paper<small>on campus footbridges</small></b><i>→</i><span>One footbridge is two spans: 64.26 m and 19.98 m</span></div><div class="src-row hot"><b>Student handbook<small></small></b><i>→</i><span>The swimming pool has 8 lanes (the map says 6)</span></div><div class="src-row"><b>Research report<small>on green decks</small></b><i>→</i><span>A footbridge walkway is about 5.3 m wide</span></div><div class="src-row"><b>Transport Department<small>design manual</small></b><i>→</i><span>Yellow box lines: 30 cm border, 20 cm diagonals</span></div><div class="src-row"><b>Government reply<small>Transport and Logistics Bureau</small></b><i>→</i><span>The tunnel entrance no longer has toll booths</span></div><div class="src-row"><b>Newspaper article<small>Oriental Daily</small></b><i>→</i><span>A residential block has wide windows</span></div><div class="src-row"><b>Development Bureau<small>building sample table</small></b><i>→</i><span>A podium has 5 floors; three towers have 30 each</span></div></div></div>
     </div>
+    <figure class="pop" data-f="1"><img src="assets/hk-aerial.webp" alt="Rendered aerial view of the reconstructed district in Hong Kong."><figcaption>The rebuilt area, seen from above</figcaption></figure><figure class="pop" data-f="2"><img src="assets/hk-station.webp" alt="Rendered view of Hung Hom station, bus shelters and railings."><figcaption>Hung Hom station and its bus terminus</figcaption></figure><figure class="pop" data-f="3"><img src="assets/hk-bridge.webp" alt="Rendered view along a covered footbridge with signs and tactile paving."><figcaption>Inside a footbridge</figcaption></figure>
   </div>
 </section>
 
