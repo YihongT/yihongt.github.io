@@ -800,6 +800,17 @@ a.card.vis img{display:block;width:100%;height:auto}
 .res{display:flex;gap:1rem;align-items:center}
 .res p{font-size:1.1rem;line-height:1.28}
 </style>
+<style>
+.pointer{position:fixed;left:0;top:0;width:0;height:0;z-index:200;pointer-events:none;opacity:0;transition:opacity .2s}
+.pointer.on{opacity:1}
+.pointer i{position:absolute;border-radius:50%;box-sizing:border-box}
+.pointer .halo{left:-1.35rem;top:-1.35rem;width:2.7rem;height:2.7rem;background:rgba(255,193,7,.34);border:1px solid rgba(204,138,0,.45);transition:transform .12s}
+.pointer.down .halo{transform:scale(.75)}
+.pointer .tip{left:-.4rem;top:-.4rem;width:.8rem;height:.8rem;background:#d98c00;border:.13rem solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pointer .ring{left:-1.35rem;top:-1.35rem;width:2.7rem;height:2.7rem;border:.16rem solid #e09a00;animation:ring .55s ease-out forwards}
+@keyframes ring{from{transform:scale(.6);opacity:.9}to{transform:scale(2.1);opacity:0}}
+html:fullscreen,html:fullscreen *{cursor:none!important}
+</style>
 </head>
 <body>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -1609,5 +1620,27 @@ a.card.vis img{display:block;width:100%;height:auto}
 </script>
 <script>/* video restart */[].forEach.call(document.getElementsByTagName('video'),function(v){new IntersectionObserver(function(e){if(e[0].isIntersecting){v.currentTime=0;v.play().catch(function(){})}},{threshold:.6}).observe(v.parentElement)});</script>
 <script>/* gif restart */document.querySelectorAll('img[src$=".gif"]').forEach(function(im){var u=im.getAttribute('src');new IntersectionObserver(function(e){if(e[0].isIntersecting){im.src='';im.src=u}},{threshold:.6}).observe(im.closest('.screen'))});</script>
+<div class="pointer" id="pointer" aria-hidden="true"><i class="halo"></i><i class="tip"></i></div>
+<script>/* talk pointer */
+(() => {
+  const dot = document.getElementById('pointer');
+  const move = (e) => {
+    if (!document.fullscreenElement || e.pointerType === 'touch') { dot.classList.remove('on'); return; }
+    dot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+    dot.classList.add('on');
+  };
+  document.addEventListener('pointermove', move, true);
+  document.addEventListener('pointerdown', (e) => {
+    move(e);
+    if (!dot.classList.contains('on')) return;
+    dot.classList.add('down');
+    const r = document.createElement('i'); r.className = 'ring'; dot.appendChild(r);
+    r.addEventListener('animationend', () => r.remove());
+  }, true);
+  document.addEventListener('pointerup', () => dot.classList.remove('down'), true);
+  document.documentElement.addEventListener('pointerleave', () => dot.classList.remove('on'));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) dot.classList.remove('on'); });
+})();
+</script>
 </body>
 </html>
