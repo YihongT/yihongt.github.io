@@ -884,6 +884,15 @@ a.card.vis img{display:block;width:100%;height:auto}
       </div>
     </div>
   </div>
+  <div class="detail" data-n="1" data-title="The method">
+    <header><h2>UrbanX: three modules, round after round</h2></header>
+    <figure class="fig grow" style="align-self:center;width:64rem;padding:.6rem"><img src="assets/urbanx-method.webp" alt="The three modules of UrbanX. Left: an LLM generates new hypotheses from a prompt that contains the previous hypotheses and their p-values. Centre: an MLLM answers the hypotheses on street view images sampled along the road network, which gives an embedding matrix. Right: interpretable models and a t-test give a p-value per hypothesis."></figure>
+    <div class="three">
+      <div class="card" data-f="1" data-r="0,0,33.3,100"><p><b>Hypothesis Generation.</b> An LLM proposes <mark>new hypotheses</mark>, guided by the previous ones and their p-values.</p></div>
+      <div class="card" data-f="2" data-r="33.8,0,41,100"><p><b>Embedding Construction.</b> An MLLM answers them on every image: an <mark>interpretable embedding matrix</mark>.</p></div>
+      <div class="card" data-f="3" data-r="75.2,0,24.8,100"><p><b>Hypothesis Assessment.</b> A regression with t-tests checks each one, and <mark>insignificant ones are pruned</mark>.</p></div>
+    </div>
+  </div>
 </section>
 
 <!-- factors -->
@@ -1350,10 +1359,11 @@ a.card.vis img{display:block;width:100%;height:auto}
   // them; pointing at a part or at its region previews it.
   const players = {};
   screens.forEach((screen, i) => {
-    const els = Array.from(screen.querySelectorAll('.sheet [data-f]'));
+    [screen.querySelector('.sheet')].concat(Array.from(screen.querySelectorAll('.detail'))).forEach((sheet) => {
+    const d = sheet.classList.contains('detail') ? +sheet.dataset.n : 0, own = { step: 0 }, S = () => d ? own : state[i];
+    const els = Array.from(sheet.querySelectorAll('[data-f]'));
     if (!els.length) return;
     const count = Math.max.apply(null, els.map((e) => +e.dataset.f));
-    const sheet = screen.querySelector('.sheet');
     const F = Array.from(sheet.querySelectorAll('.fig')).filter((f) => !f.hasAttribute('data-f')).map((fig) => ({ fig: fig, base: fig.querySelector('img'), top: null, zoom: fig.dataset.zoom ? +fig.dataset.zoom : 0 }));
     const rects = {}, figOf = {};
     els.forEach((e) => {
@@ -1405,9 +1415,9 @@ a.card.vis img{display:block;width:100%;height:auto}
       els.forEach((e) => e.classList.toggle('fon', +e.dataset.f === k));
       clip(k);
     }
-    const p = { count: count, show() { apply(state[i].step); }, layout() { clip(shown); }, set(k) { hover = 0; state[i].step = k; apply(k); } };
-    players[screen.id] = p;
-    els.forEach((e) => e.addEventListener('click', (ev) => { ev.stopPropagation(); p.set(state[i].step === +e.dataset.f ? 0 : +e.dataset.f); }));
+    const p = { count: count, step() { return S().step; }, show() { apply(S().step); }, layout() { clip(shown); }, set(k) { hover = 0; S().step = k; apply(k); } };
+    players[screen.id + (d ? ':' + d : '')] = p;
+    els.forEach((e) => e.addEventListener('click', (ev) => { ev.stopPropagation(); p.set(S().step === +e.dataset.f ? 0 : +e.dataset.f); }));
     let lx = -1, ly = -1;
     sheet.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse' || (e.clientX === lx && e.clientY === ly)) return;
@@ -1422,9 +1432,10 @@ a.card.vis img{display:block;width:100%;height:auto}
           Object.keys(rects).some((key) => rects[key].some((a) => { if (x >= a[0] && x <= a[0] + a[2] && y >= a[1] && y <= a[1] + a[3]) { k = +key; return true; } return false; }));
         }
       }
-      if (k !== hover) { hover = k; apply(k || state[i].step); }
+      if (k !== hover) { hover = k; apply(k || S().step); }
     });
-    sheet.addEventListener('pointerleave', () => { if (hover) { hover = 0; apply(state[i].step); } });
+    sheet.addEventListener('pointerleave', () => { if (hover) { hover = 0; apply(S().step); } });
+    });
   });
   function relayout() { Object.keys(players).forEach((id) => players[id].layout()); }
 
@@ -1434,6 +1445,11 @@ a.card.vis img{display:block;width:100%;height:auto}
   function render() {
     const s = screens[idx], st = state[idx], ds = details(idx);
     s.dataset.d = st.d;
+    if (st.d !== (+s.dataset.was || 0)) {
+      s.dataset.was = st.d;
+      const q = players[s.id + (st.d ? ':' + st.d : '')];
+      if (q) { if (st.d) q.set(0); else q.show(); requestAnimationFrame(q.layout); } else s.classList.remove('focusing');
+    }
     count.textContent = (idx + 1) + ' / ' + screens.length;
     chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', b.dataset.sec === s.dataset.sec ? 'true' : 'false'));
     pill();
@@ -1462,14 +1478,14 @@ a.card.vis img{display:block;width:100%;height:auto}
     settle(i);
   }
   function next() {
-    const st = state[idx], p = players[screens[idx].id];
-    if (st.d === 0 && p && st.step < p.count) { p.set(st.step + 1); return; }
+    const st = state[idx], p = players[screens[idx].id + (st.d ? ':' + st.d : '')];
+    if (p && p.step() < p.count) { p.set(p.step() + 1); return; }
     go(idx + 1);
   }
   function prev() {
-    const st = state[idx], p = players[screens[idx].id];
+    const st = state[idx], p = players[screens[idx].id + (st.d ? ':' + st.d : '')];
+    if (p && p.step() > 0) { p.set(p.step() - 1); return; }
     if (st.d > 0) { st.d = 0; render(); return; }
-    if (p && st.step > 0) { p.set(st.step - 1); return; }
     go(idx - 1);
   }
   function down() { const st = state[idx]; if (st.d < details(idx).length) { st.d += 1; render(); } }
