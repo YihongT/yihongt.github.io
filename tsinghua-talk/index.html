@@ -801,14 +801,22 @@ a.card.vis img{display:block;width:100%;height:auto}
 .res p{font-size:1.1rem;line-height:1.28}
 </style>
 <style>
-.pointer{position:fixed;left:0;top:0;width:0;height:0;z-index:200;pointer-events:none;opacity:0;transition:opacity .2s}
+.pointer{position:fixed;left:0;top:0;width:0;height:0;z-index:200;pointer-events:none;opacity:0}
 .pointer.on{opacity:1}
-.pointer i{position:absolute;border-radius:50%;box-sizing:border-box}
-.pointer .halo{left:-1.35rem;top:-1.35rem;width:2.7rem;height:2.7rem;background:rgba(255,193,7,.34);border:1px solid rgba(204,138,0,.45);transition:transform .12s}
-.pointer.down .halo{transform:scale(.75)}
-.pointer .tip{left:-.4rem;top:-.4rem;width:.8rem;height:.8rem;background:#d98c00;border:.13rem solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.pointer .ring{left:-1.35rem;top:-1.35rem;width:2.7rem;height:2.7rem;border:.16rem solid #e09a00;animation:ring .55s ease-out forwards}
-@keyframes ring{from{transform:scale(.6);opacity:.9}to{transform:scale(2.1);opacity:0}}
+.pointer>*{position:absolute;display:none;box-sizing:border-box}
+.pointer.st-arrow svg{display:block;left:-4px;top:-3px;width:2rem;height:2.6rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+.pointer.st-ring .ringo{display:block;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;border:1.5px solid #1d4f75;box-shadow:0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.85);transition:transform .12s}
+.pointer.st-ring .dot,.pointer.st-ink .dot{display:block;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#1d4f75;box-shadow:0 0 0 1.5px #fff}
+.pointer.st-ring.down .ringo{transform:scale(.62)}
+.pointer.st-dot .dot{display:block;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:rgba(17,24,32,.82);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);transition:transform .12s}
+.pointer.st-dot.down .dot{transform:scale(.72)}
+.pointer.st-laser .dot{display:block;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#e5322d;box-shadow:0 0 6px 2px rgba(229,50,45,.55)}
+.pointer.st-spot .dot{display:block;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+#ptrink{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:199;pointer-events:none}
+#ptrspot{position:fixed;inset:0;z-index:198;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle 11rem at var(--x,50%) var(--y,50%),transparent 0 68%,rgba(12,20,32,.42) 100%)}
+#ptrspot.on{opacity:1}
+#ptrname{position:fixed;left:50%;bottom:4.5rem;transform:translateX(-50%);z-index:201;pointer-events:none;background:rgba(17,24,32,.86);color:#fff;font:14px/1 Inter,system-ui,sans-serif;padding:.6rem .9rem;border-radius:2rem;opacity:0;transition:opacity .25s}
+#ptrname.on{opacity:1}
 html:fullscreen,html:fullscreen *{cursor:none!important}
 </style>
 </head>
@@ -1620,26 +1628,59 @@ html:fullscreen,html:fullscreen *{cursor:none!important}
 </script>
 <script>/* video restart */[].forEach.call(document.getElementsByTagName('video'),function(v){new IntersectionObserver(function(e){if(e[0].isIntersecting){v.currentTime=0;v.play().catch(function(){})}},{threshold:.6}).observe(v.parentElement)});</script>
 <script>/* gif restart */document.querySelectorAll('img[src$=".gif"]').forEach(function(im){var u=im.getAttribute('src');new IntersectionObserver(function(e){if(e[0].isIntersecting){im.src='';im.src=u}},{threshold:.6}).observe(im.closest('.screen'))});</script>
-<div class="pointer" id="pointer" aria-hidden="true"><i class="halo"></i><i class="tip"></i></div>
+<div id="ptrspot" aria-hidden="true"></div><canvas id="ptrink" aria-hidden="true"></canvas>
+<div class="pointer" id="pointer" aria-hidden="true"><svg viewBox="0 0 20 26"><path d="M2.5 2 L2.5 20.5 L7.2 16.4 L10.3 23.6 L13.8 22.1 L10.7 15.1 L17 14.8 Z" fill="#111820" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><i class="ringo"></i><i class="dot"></i></div>
+<div id="ptrname" aria-live="polite"></div>
 <script>/* talk pointer */
 (() => {
-  const dot = document.getElementById('pointer');
-  const move = (e) => {
-    if (!document.fullscreenElement || e.pointerType === 'touch') { dot.classList.remove('on'); return; }
+  const STYLES = ['arrow', 'ring', 'dot', 'ink', 'laser', 'spot'];
+  const NAMES = { arrow: 'Large arrow', ring: 'Thin ring', dot: 'Ink dot', ink: 'Fading pen', laser: 'Laser', spot: 'Spotlight' };
+  const $ = (id) => document.getElementById(id), dot = $('pointer'), spot = $('ptrspot'), cv = $('ptrink'), name = $('ptrname'), cx = cv.getContext('2d');
+  let style = 'arrow', pts = [], raf = 0, hide = 0;
+  try { const s = localStorage.getItem('talkPointer'); if (STYLES.indexOf(s) >= 0) style = s; } catch (e) {}
+  const live = () => !!document.fullscreenElement || !!window.pointerPreview;
+  const off = () => { dot.classList.remove('on'); spot.classList.remove('on'); pts = []; };
+  const paintClass = () => { dot.className = 'pointer st-' + style + (dot.classList.contains('on') ? ' on' : ''); };
+  function draw() {
+    const r = window.devicePixelRatio || 1, w = innerWidth, h = innerHeight;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    cx.setTransform(r, 0, 0, r, 0, 0); cx.clearRect(0, 0, w, h);
+    const life = style === 'ink' ? 900 : 180, now = performance.now();
+    pts = pts.filter((p) => now - p.t < life);
+    cx.lineCap = 'round'; cx.lineJoin = 'round';
+    for (let i = 1; i < pts.length; i++) {
+      const a = 1 - (now - pts[i].t) / life;
+      cx.strokeStyle = style === 'ink' ? 'rgba(29,79,117,' + (.75 * a) + ')' : 'rgba(229,50,45,' + (.55 * a) + ')';
+      cx.lineWidth = style === 'ink' ? 1.5 + 2.5 * a : 6 * a;
+      cx.beginPath(); cx.moveTo(pts[i - 1].x, pts[i - 1].y); cx.lineTo(pts[i].x, pts[i].y); cx.stroke();
+    }
+    raf = pts.length ? requestAnimationFrame(draw) : 0;
+  }
+  function move(e) {
+    if (!live() || e.pointerType === 'touch') { off(); return; }
+    paintClass(); dot.classList.add('on');
     dot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
-    dot.classList.add('on');
+    spot.classList.toggle('on', style === 'spot');
+    spot.style.setProperty('--x', e.clientX + 'px'); spot.style.setProperty('--y', e.clientY + 'px');
+    if (style === 'ink' || style === 'laser') { pts.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (!raf) raf = requestAnimationFrame(draw); }
+  }
+  window.talkPointer = {
+    styles: STYLES, get: () => style, off: off,
+    set(s, keep) { style = s; pts = []; if (!raf) raf = requestAnimationFrame(draw); paintClass(); spot.classList.toggle('on', s === 'spot' && dot.classList.contains('on'));
+      if (keep) try { localStorage.setItem('talkPointer', s); } catch (e) {} }
   };
+  paintClass();
   document.addEventListener('pointermove', move, true);
-  document.addEventListener('pointerdown', (e) => {
-    move(e);
-    if (!dot.classList.contains('on')) return;
-    dot.classList.add('down');
-    const r = document.createElement('i'); r.className = 'ring'; dot.appendChild(r);
-    r.addEventListener('animationend', () => r.remove());
-  }, true);
+  document.addEventListener('pointerdown', (e) => { move(e); dot.classList.add('down'); }, true);
   document.addEventListener('pointerup', () => dot.classList.remove('down'), true);
-  document.documentElement.addEventListener('pointerleave', () => dot.classList.remove('on'));
-  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) dot.classList.remove('on'); });
+  document.documentElement.addEventListener('pointerleave', off);
+  document.addEventListener('fullscreenchange', () => { if (!live()) off(); });
+  window.addEventListener('keydown', (e) => {
+    if (window.pointerPreview || e.metaKey || e.ctrlKey || e.altKey || (e.key !== 'c' && e.key !== 'C')) return;
+    window.talkPointer.set(STYLES[(STYLES.indexOf(style) + 1) % STYLES.length], true);
+    name.textContent = 'Pointer: ' + NAMES[style]; name.classList.add('on');
+    clearTimeout(hide); hide = setTimeout(() => name.classList.remove('on'), 1200);
+  });
 })();
 </script>
 </body>

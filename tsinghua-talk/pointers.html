@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>选一个指针</title>
+<style>
+body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;background:#f6f5f1;color:#111820;padding:2rem}
+h1{font-size:1.4rem;margin:0 0 .3rem} header p{margin:0 0 1.5rem;color:#5b6570}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:1.2rem;max-width:1280px}
+.tile{font:inherit;text-align:left;border:2px solid transparent;background:#fff;border-radius:14px;padding:0;overflow:hidden;box-shadow:0 2px 14px rgba(20,30,45,.08)}
+.tile.sel{border-color:#1d4f75}
+.mini{padding:1.4rem;height:190px;font-family:Georgia,serif}
+.mini h3{margin:0 0 .6rem;font-size:1.35rem;font-weight:500} .mini p{margin:0 0 1rem;color:#4a535d} .mini mark{background:#e3ebf3;color:#1d4f75;padding:0 .2em}
+.bar{height:44px;border-radius:8px;background:#1d2733}
+.cap{border-top:1px solid #ecebe6;padding:.8rem 1.2rem 1rem;display:flex;flex-direction:column} .cap span{color:#5b6570;font-size:.92rem}
+.cap em{font-style:normal;color:#1d4f75;font-size:.85rem;visibility:hidden;margin-top:.3rem} .sel .cap em{visibility:visible}
+</style>
+<style>
+.pointer{position:fixed;left:0;top:0;width:0;height:0;z-index:200;pointer-events:none;opacity:0}
+.pointer.on{opacity:1}
+.pointer>*{position:absolute;display:none;box-sizing:border-box}
+.pointer.st-arrow svg{display:block;left:-4px;top:-3px;width:2rem;height:2.6rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+.pointer.st-ring .ringo{display:block;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;border:1.5px solid #1d4f75;box-shadow:0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.85);transition:transform .12s}
+.pointer.st-ring .dot,.pointer.st-ink .dot{display:block;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#1d4f75;box-shadow:0 0 0 1.5px #fff}
+.pointer.st-ring.down .ringo{transform:scale(.62)}
+.pointer.st-dot .dot{display:block;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:rgba(17,24,32,.82);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);transition:transform .12s}
+.pointer.st-dot.down .dot{transform:scale(.72)}
+.pointer.st-laser .dot{display:block;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#e5322d;box-shadow:0 0 6px 2px rgba(229,50,45,.55)}
+.pointer.st-spot .dot{display:block;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+#ptrink{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:199;pointer-events:none}
+#ptrspot{position:fixed;inset:0;z-index:198;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle 11rem at var(--x,50%) var(--y,50%),transparent 0 68%,rgba(12,20,32,.42) 100%)}
+#ptrspot.on{opacity:1}
+#ptrname{position:fixed;left:50%;bottom:4.5rem;transform:translateX(-50%);z-index:201;pointer-events:none;background:rgba(17,24,32,.86);color:#fff;font:14px/1 Inter,system-ui,sans-serif;padding:.6rem .9rem;border-radius:2rem;opacity:0;transition:opacity .25s}
+#ptrname.on{opacity:1}
+.tile,.tile *{cursor:none!important}
+</style>
+</head><body>
+<header><h1>选一个演示时的指针</h1><p>把鼠标移到每个格子里试，点一下选中。同一个浏览器打开 slides 全屏时会用它；讲的时候按 C 也能切换。</p></header>
+<main class="grid"><button class="tile" data-s="arrow"><div class="mini"><h3>Models learn from feedback</h3><p>Better than the group average <mark>do more of this</mark></p><div class="bar"></div></div><div class="cap"><b>大号箭头</b><span>和系统箭头一样，只是大一号。最不抢戏。</span><em>✓ 正在使用</em></div></button><button class="tile" data-s="ring"><div class="mini"><h3>Models learn from feedback</h3><p>Better than the group average <mark>do more of this</mark></p><div class="bar"></div></div><div class="cap"><b>细环</b><span>深蓝细圈加小点，和页面同色。按下时收紧。</span><em>✓ 正在使用</em></div></button><button class="tile" data-s="dot"><div class="mini"><h3>Models learn from feedback</h3><p>Better than the group average <mark>do more of this</mark></p><div class="bar"></div></div><div class="cap"><b>墨点</b><span>一个深色小圆点。最简洁。</span><em>✓ 正在使用</em></div></button><button class="tile" data-s="ink"><div class="mini"><h3>Models learn from feedback</h3><p>Better than the group average <mark>do more of this</mark></p><div class="bar"></div></div><div class="cap"><b>渐隐笔迹</b><span>移动时留下一条会消失的细线，适合圈重点。</span><em>✓ 正在使用</em></div></button><button class="tile" data-s="laser"><div class="mini"><h3>Models learn from feedback</h3><p>Better than the group average <mark>do more of this</mark></p><div class="bar"></div></div><div class="cap"><b>激光笔</b><span>红点加很短的拖尾，像现场的激光笔。</span><em>✓ 正在使用</em></div></button><button class="tile" data-s="spot"><div class="mini"><h3>Models learn from feedback</h3><p>Better than the group average <mark>do more of this</mark></p><div class="bar"></div></div><div class="cap"><b>聚光灯</b><span>周围压暗，只照亮指的地方。</span><em>✓ 正在使用</em></div></button></main>
+<script>window.pointerPreview = true;</script>
+<div id="ptrspot" aria-hidden="true"></div><canvas id="ptrink" aria-hidden="true"></canvas>
+<div class="pointer" id="pointer" aria-hidden="true"><svg viewBox="0 0 20 26"><path d="M2.5 2 L2.5 20.5 L7.2 16.4 L10.3 23.6 L13.8 22.1 L10.7 15.1 L17 14.8 Z" fill="#111820" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><i class="ringo"></i><i class="dot"></i></div>
+<div id="ptrname" aria-live="polite"></div>
+<script>/* talk pointer */
+(() => {
+  const STYLES = ['arrow', 'ring', 'dot', 'ink', 'laser', 'spot'];
+  const NAMES = { arrow: 'Large arrow', ring: 'Thin ring', dot: 'Ink dot', ink: 'Fading pen', laser: 'Laser', spot: 'Spotlight' };
+  const $ = (id) => document.getElementById(id), dot = $('pointer'), spot = $('ptrspot'), cv = $('ptrink'), name = $('ptrname'), cx = cv.getContext('2d');
+  let style = 'arrow', pts = [], raf = 0, hide = 0;
+  try { const s = localStorage.getItem('talkPointer'); if (STYLES.indexOf(s) >= 0) style = s; } catch (e) {}
+  const live = () => !!document.fullscreenElement || !!window.pointerPreview;
+  const off = () => { dot.classList.remove('on'); spot.classList.remove('on'); pts = []; };
+  const paintClass = () => { dot.className = 'pointer st-' + style + (dot.classList.contains('on') ? ' on' : ''); };
+  function draw() {
+    const r = window.devicePixelRatio || 1, w = innerWidth, h = innerHeight;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    cx.setTransform(r, 0, 0, r, 0, 0); cx.clearRect(0, 0, w, h);
+    const life = style === 'ink' ? 900 : 180, now = performance.now();
+    pts = pts.filter((p) => now - p.t < life);
+    cx.lineCap = 'round'; cx.lineJoin = 'round';
+    for (let i = 1; i < pts.length; i++) {
+      const a = 1 - (now - pts[i].t) / life;
+      cx.strokeStyle = style === 'ink' ? 'rgba(29,79,117,' + (.75 * a) + ')' : 'rgba(229,50,45,' + (.55 * a) + ')';
+      cx.lineWidth = style === 'ink' ? 1.5 + 2.5 * a : 6 * a;
+      cx.beginPath(); cx.moveTo(pts[i - 1].x, pts[i - 1].y); cx.lineTo(pts[i].x, pts[i].y); cx.stroke();
+    }
+    raf = pts.length ? requestAnimationFrame(draw) : 0;
+  }
+  function move(e) {
+    if (!live() || e.pointerType === 'touch') { off(); return; }
+    paintClass(); dot.classList.add('on');
+    dot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+    spot.classList.toggle('on', style === 'spot');
+    spot.style.setProperty('--x', e.clientX + 'px'); spot.style.setProperty('--y', e.clientY + 'px');
+    if (style === 'ink' || style === 'laser') { pts.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (!raf) raf = requestAnimationFrame(draw); }
+  }
+  window.talkPointer = {
+    styles: STYLES, get: () => style, off: off,
+    set(s, keep) { style = s; pts = []; if (!raf) raf = requestAnimationFrame(draw); paintClass(); spot.classList.toggle('on', s === 'spot' && dot.classList.contains('on'));
+      if (keep) try { localStorage.setItem('talkPointer', s); } catch (e) {} }
+  };
+  paintClass();
+  document.addEventListener('pointermove', move, true);
+  document.addEventListener('pointerdown', (e) => { move(e); dot.classList.add('down'); }, true);
+  document.addEventListener('pointerup', () => dot.classList.remove('down'), true);
+  document.documentElement.addEventListener('pointerleave', off);
+  document.addEventListener('fullscreenchange', () => { if (!live()) off(); });
+  window.addEventListener('keydown', (e) => {
+    if (window.pointerPreview || e.metaKey || e.ctrlKey || e.altKey || (e.key !== 'c' && e.key !== 'C')) return;
+    window.talkPointer.set(STYLES[(STYLES.indexOf(style) + 1) % STYLES.length], true);
+    name.textContent = 'Pointer: ' + NAMES[style]; name.classList.add('on');
+    clearTimeout(hide); hide = setTimeout(() => name.classList.remove('on'), 1200);
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const P = window.talkPointer, tiles = Array.from(document.querySelectorAll('.tile'));
+  let chosen = P.get();
+  const mark = () => tiles.forEach((t) => t.classList.toggle('sel', t.dataset.s === chosen));
+  tiles.forEach((t) => {
+    t.addEventListener('pointerenter', () => P.set(t.dataset.s));
+    t.addEventListener('pointerleave', () => P.off());
+    t.addEventListener('click', () => { chosen = t.dataset.s; P.set(chosen, true); mark(); });
+  });
+  document.addEventListener('pointermove', (e) => { if (!e.target.closest('.tile')) P.off(); });
+  mark();
+})();
+</script>
+</body></html>
