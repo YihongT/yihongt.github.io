@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MobEvolve · AAAI-27 poster · Yihong Tang</title>
+<link rel="icon" href="../../favicon.ico">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="poster.css">
+</head><body>
+<nav class="bar"><a href="../../">← Yihong Tang</a><span>A0 portrait · 841 × 1189 mm</span><a class="dl" href="MobEvolve-AAAI27-poster.pdf" download>Download PDF</a></nav>
+<div class="stage"><main class="poster">
+
+<header>
+  <p class="venue"><b>AAAI-27</b> · AI for Social Impact Track · Montréal, February 2027</p>
+  <h1><b>MobEvolve</b>: An Agentic Self-Evolving Heuristic System for Interpretable Human Mobility Generation</h1>
+  <p class="au">Junlin He<sup>1*</sup>, <b>Yihong Tang</b><sup>2,7*</sup>, Tong Nie<sup>1</sup>, Ao Qu<sup>3</sup>, Yuebing Liang<sup>4</sup>, Hamzeh Alizadeh<sup>5</sup>, Bang Liu<sup>6,7</sup>, Wei Ma<sup>1†</sup>, Lijun Sun<sup>2†</sup></p>
+  <p class="af"><sup>1</sup>The Hong Kong Polytechnic University &nbsp; <sup>2</sup>McGill University &nbsp; <sup>3</sup>MIT &nbsp; <sup>4</sup>Tsinghua University<br><sup>5</sup>Autorité régionale de transport métropolitain &nbsp; <sup>6</sup>Université de Montréal &nbsp; <sup>7</sup>Mila – Quebec AI Institute &nbsp;&nbsp; <span>* equal contribution &nbsp; † corresponding</span></p>
+  <div class="logos"><img src="../../assets/images/logos/polyu.png" alt=""><img src="../../assets/images/logos/mcgill.png" alt=""><img src="../../assets/images/logos/mit.png" alt=""><img src="../../projects/mobevolve/affiliations/tsinghua.png" alt=""><img src="../../projects/mobevolve/affiliations/udem.png" alt=""><img src="../../assets/images/logos/mila.png" alt=""></div>
+</header>
+
+<section class="intro">
+  <div>
+    <h2>Why synthesize daily mobility?</h2>
+    <p>Planners test transit and land-use scenarios on <em>daily trip chains</em>, but observed traces are sparse and private. Individual features (age, household, access to a car) are far easier to get.</p>
+    <p><b>Task.</b> Given a person’s features, generate a 24-hour chain of activities and locations that is plausible for that person and matches the population as a whole.</p>
+    <p class="lead">Can an LLM agent improve a <em>readable</em> generator, instead of replacing it with a black box?</p>
+  </div>
+  <figure><img src="paradigms.svg" alt="Human mobility generation and how existing paradigms compare"></figure>
+</section>
+
+<section>
+  <h2>MobEvolve: heuristics that rewrite themselves</h2>
+  <figure><img src="method.svg" alt="The heuristic system and its self-evolution loop"></figure>
+  <ol class="steps">
+    <li><b>Start readable.</b> Four modules (participation, retrieval, adaptation, refinement) seeded from training data.</li>
+    <li><b>Attribute errors.</b> The agent finds which people, hours and places the generator gets wrong.</li>
+    <li><b>Edit and verify.</b> One targeted code change per round, kept only if validation improves.</li>
+    <li><b>Remember.</b> Accepted and rejected trials both guide later rounds. No model weights are trained.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Results on held-out people</h2>
+  <div class="big">
+    <p><b>34.1%</b><span>lower overall error than the best baseline, Singapore</span></p>
+    <p><b>10.8%</b><span>lower overall error, Montréal (activity and location)</span></p>
+    <p><b>7.65 ms</b><span>per person; LLM-based LLMob needs 2,200–3,200 ms</span></p>
+  </div>
+  <div class="two">
+    <div>
+      <table><thead><tr><th>Overall error (lower is better)</th><td>Singapore</td><td>Montréal</td></tr></thead><tbody><tr class=""><th>MNL</th><td>1.688</td><td>2.482</td></tr><tr class=""><th>Gaussian Copula</th><td>3.407</td><td>3.495</td></tr><tr class=""><th>TVAE</th><td>3.147</td><td>2.611</td></tr><tr class=""><th>Deep Behavior Choice</th><td>0.798</td><td>1.928</td></tr><tr class=""><th>AIRL Behavior Choice</th><td>0.785</td><td>1.879</td></tr><tr class=""><th>LLMob (few-shot)</th><td>1.496</td><td>3.798</td></tr><tr class="us"><th>MobEvolve</th><td><b>0.518</b></td><td><b>1.676</b></td></tr></tbody></table>
+      <p class="cap">32,246 diaries (Singapore) and 19,715 (Montréal).</p>
+  <div class="days">
+    <h3>One 55-year-old worker’s day, 00:00–23:00</h3>
+    <div><span>Observed</span><p><i class="a-h" style="flex:6">Home</i><i class="a-t" style="flex:1"></i><i class="a-w" style="flex:11">Work</i><i class="a-h" style="flex:6">Home</i></p></div>
+    <div><span>Deep Behavior Choice</span><p><i class="a-w" style="flex:8">Work</i><i class="a-t" style="flex:2"></i><i class="a-o" style="flex:9">Others</i><i class="a-t" style="flex:2"></i><i class="a-h" style="flex:3">Home</i></p></div>
+    <div class="us"><span>MobEvolve</span><p><i class="a-h" style="flex:6">Home</i><i class="a-t" style="flex:2"></i><i class="a-w" style="flex:10">Work</i><i class="a-h" style="flex:6">Home</i></p></div>
+    <small><i class="a-h"></i>Home <i class="a-w"></i>Work <i class="a-t"></i>Travel <i class="a-o"></i>Others</small>
+  </div>
+
+    </div>
+    <figure><img src="evolution.svg" alt="Validation score over 400 rounds of self-evolution"><figcaption>Singapore validation error falls 40.6%; every accepted step is a readable rule.</figcaption></figure>
+  </div>
+</section>
+
+<section class="impact">
+  <h2>Social impact: planning for people who are easy to miss</h2>
+  <div class="three">
+    <div><h3>Transport-disadvantaged residents</h3><p class="num">11.8%</p><p>lower error than Deep Behavior Choice for Montréalers with no car, no licence and not in school (175 people).</p></div>
+    <div><h3>Morning-peak travel demand</h3><p class="num">48.1 → 10.1%</p><p>error (MAPE) in trips bound downtown, 07:00–09:00; on the ten busiest origin–destination pairs, 53.8 → 35.3%.</p></div>
+    <div><h3>Rules a planner can audit</h3><p class="num">163 → 16</p><p>evolved rules after pruning, with slightly <em>lower</em> test error (1.676 → 1.664). Singapore rules also help in Montréal.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="take">
+    <h2>Takeaway</h2>
+    <p>A coding agent can turn population-level errors into small, auditable rule changes, giving accuracy, plausibility, speed and interpretability in one generator.</p>
+    <p class="mail">yihong.tang@mail.mcgill.ca</p>
+  </div>
+  <figure class="qr"><img src="qr-project.svg" alt="QR code: project page"><figcaption><b>Project &amp; code</b><br>yihongt.github.io/projects/mobevolve</figcaption></figure>
+  <figure class="qr"><img src="qr-home.svg" alt="QR code: Yihong Tang's homepage"><figcaption><b>Yihong Tang</b><br>yihongt.github.io</figcaption></figure>
+</footer>
+</main></div>
+<script>
+const s=document.querySelector('.stage'),p=document.querySelector('.poster');
+function fit(){const k=Math.min(1,(innerWidth-24)/p.offsetWidth);p.style.transform=`scale(${k})`;p.style.marginLeft=Math.max(0,(s.clientWidth-p.offsetWidth*k)/2)+'px';s.style.height=p.offsetHeight*k+'px'}
+addEventListener('resize',fit);addEventListener('load',fit);fit();
+</script>
+</body></html>

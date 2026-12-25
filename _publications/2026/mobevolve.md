@@ -23,6 +23,7 @@ links:
   Paper: https://arxiv.org/pdf/2606.01640
   Code: https://github.com/YihongT/MobEvolve
   Project: /projects/mobevolve/
+  Poster: /posters/mobevolve/
 
 topics:
   - DS
