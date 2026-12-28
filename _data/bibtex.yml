@@ -377,9 +377,9 @@
   }
 
 2026-metacognition: |-
-  @inproceedings{li2026thinking,
+  @article{li2026thinking,
     title={Thinking with Metacognition: Rebalanced Exploration-Exploitation in LLMs},
     author={Li, Guilong and Liao, Qionghua and Tang, Yihong and He, Junlin and Yang, Binyu and Wei, Chunyu and Lu, Yuhuan and Sun, Lijun and Ma, Wei},
-    booktitle={International Conference on Learning Representations (ICLR)},
-    year={2027}
+    journal={arXiv preprint arXiv:2612.40806},
+    year={2026}
   }
