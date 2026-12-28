@@ -41,6 +41,7 @@
     {%- elsif item.cover -%}
     {%- assign stem = item.cover | split: "/" | last | split: "." | first -%}
     {%- assign thumb = "/assets/images/covers/thumbs/" | append: stem | append: ".jpg" -%}
+    {%- assign ext = item.cover | split: "." | last -%}{%- if ext == "svg" -%}{%- assign thumb = item.cover -%}{%- endif -%}
     <button class="cover" type="button" data-full="{{ item.cover | relative_url }}" aria-label="Enlarge the figure"><img src="{{ thumb | relative_url }}" alt=""{% if include.lazy %} loading="lazy"{% endif %} decoding="async" onerror="this.onerror=null;this.src=this.parentNode.dataset.full"></button>
     {%- endif -%}
   </div>
