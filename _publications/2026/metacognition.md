@@ -1,6 +1,6 @@
 ---
 title:          "Thinking with Metacognition: Rebalanced Exploration-Exploitation in LLMs"
-date:           2026-12-24 00:01:00 +0800
+date:           2026-12-16 00:01:00 +0800
 selected:       true
 pub:            "International Conference on Learning Representations (ICLR)"
 pub_date:       "2027"
